@@ -46,7 +46,6 @@ body { background:#fff; }
 
         <h1 class="landing-split__heading">
             <?php echo ossn_print('landing:connect:with:people'); ?><br>
-            with the people<br>
             <span class="text-highlight"><?php echo ossn_print('landing:people:you:love'); ?></span>
         </h1>
 
