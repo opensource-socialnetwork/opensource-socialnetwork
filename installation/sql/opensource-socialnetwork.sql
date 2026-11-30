@@ -55,7 +55,8 @@ INSERT INTO `ossn_components` (`id`, `com_id`, `active`) VALUES
 (25, 'OssnGoLive', 1),
 (26, 'OssnTodos', 1),
 (27, 'OssnAddressBook', 1),
-(28, 'OssnVault', 1);
+(28, 'OssnVault', 1),
+(29, 'OssnExpenses', 1);
 
 -- --------------------------------------------------------
 
@@ -357,7 +358,7 @@ ALTER TABLE `ossn_annotations`
 -- AUTO_INCREMENT for table `ossn_components`
 --
 ALTER TABLE `ossn_components`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `ossn_entities`
