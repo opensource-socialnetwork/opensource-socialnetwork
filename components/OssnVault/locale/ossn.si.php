@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$si = array(
+		'ossnvault:menu'                   => 'සුරක්ෂිත කුට්ටිය',
+		'ossnvault:title'                  => 'සුරක්ෂිත කුට්ටිය',
+		'ossnvault:subtitle:items'         => 'අයිතම',
+		'ossnvault:subtitle:encrypted'     => 'බ්‍රව්සරයේ අන්ත-සිට-අන්ත සංකේතනය (AES-256)',
+		'ossnvault:privacy:badge'          => 'ශුන්‍ය-දැනුම් සංකේතනය',
+		'ossnvault:privacy:note:setup'     => 'ඔබේ රහස් සුරැකීමට පෙර AES-256 භාවිතයෙන් ඔබේ බ්‍රව්සරය තුළම සංකේතනය කෙරේ. ඔබේ සුරක්ෂිත කුට්ටි PIN අංකය කිසි විටෙකත් ඔබේ උපාංගයෙන් පිටතට නොයයි—එනම් අඩවි පරිපාලකයාට හෝ සේවාදායක කාර්ය මණ්ඩලයට ඔබේ සටහන් බැලිය නොහැක. අමතක වූ PIN අංක සුරක්ෂිත කුට්ටිය හිස් කිරීමෙන් තොරව යළි සැකසිය නොහැකි බැවින් ඔබේ PIN අංකයේ ආරක්ෂිත පිටපතක් තබාගන්න.',
+		'ossnvault:privacy:note:unlock'    => 'සේවාලාභී පාර්ශ්වයේ AES-256 සංකේතනයෙන් ආරක්ෂා කර ඇත. ඔබේ සුරක්ෂිත කුට්ටි PIN අංකය ඔබේ බ්‍රව්සරය තුළ දේශීයව සැකසෙන අතර කිසි විටෙකත් සේවාදායකයට යවන හෝ එහි ගබඩා නොකෙරේ.',
+		'ossnvault:privacy:note:banner'    => 'සේවාලාභී පාර්ශ්වයේ AES-256 සංකේතනය සක්‍රියයි — රහස් සහ සටහන් විසංකේතනය වන්නේ ඔබේ බ්‍රව්සරය තුළ පමණි.',
+		'ossnvault:setup:heading'          => 'ඔබේ සුරක්ෂිත කුට්ටි PIN අංකය / මුරපදය සාදන්න',
+		'ossnvault:setup:subheading'       => 'ඔබේ සුරක්ෂිත කුට්ටිය අගුළු දමා සංකේතනය කිරීමට පුද්ගලික PIN අංකයක් හෝ මුරපදයක් (අවම අක්ෂර 4ක්) තෝරන්න.',
+		'ossnvault:setup:pin'              => 'සුරක්ෂිත කුට්ටි PIN අංකය හෝ මුරපදය ඇතුළත් කරන්න',
+		'ossnvault:setup:confirm'          => 'සුරක්ෂිත කුට්ටි PIN අංකය හෝ මුරපදය තහවුරු කරන්න',
+		'ossnvault:setup:btn'              => 'සුරක්ෂිත කුට්ටිය සාදා අගුළු හරින්න',
+		'ossnvault:setup:mismatch'         => 'PIN අංක නොගැලපේ. කරුණාකර ක්ෂේත්‍ර දෙකෙහිම එකම PIN අංකය ඇතුළත් කරන්න.',
+		'ossnvault:setup:short'            => 'ඔබේ සුරක්ෂිත කුට්ටි PIN අංකය සඳහා අවම අක්ෂර 4ක් ඇතුළත් කරන්න.',
+		'ossnvault:setup:error'            => 'සුරක්ෂිත කුට්ටිය ආරම්භ කළ නොහැක.',
+		'ossnvault:unlock:heading'         => 'සුරක්ෂිත කුට්ටිය අගුළු දමා ඇත',
+		'ossnvault:unlock:subheading'      => 'ඔබේ සුරැකි සටහන් විසංකේතනය කර බැලීමට සුරක්ෂිත කුට්ටි PIN අංකය හෝ මුරපදය ඇතුළත් කරන්න.',
+		'ossnvault:unlock:pin'             => 'සුරක්ෂිත කුට්ටි PIN අංකය හෝ මුරපදය ඇතුළත් කරන්න',
+		'ossnvault:unlock:btn'             => 'සුරක්ෂිත කුට්ටිය අගුළු හරින්න',
+		'ossnvault:unlock:wrong'           => 'සුරක්ෂිත කුට්ටි PIN අංකය වැරදිය. කරුණාකර නැවත උත්සාහ කරන්න.',
+		'ossnvault:https:warning'          => 'සුරක්ෂිත කුට්ටි අයිතම සංකේතනය හා විසංකේතනය කිරීමට Web Crypto API සඳහා ආරක්ෂිත HTTPS සම්බන්ධතාවයක් (හෝ localhost) අවශ්‍ය වේ.',
+		'ossnvault:lock'                   => 'අගුළු දමන්න',
+		'ossnvault:export'                 => 'CSV අපනයනය',
+		'ossnvault:export:confirm'         => 'ඔබේ සුරක්ෂිත කුට්ටි අයිතම ඔබේ බ්‍රව්සරය තුළ දේශීයව විසංකේතනය කර සරල-පෙළ CSV ගොනුවක් ලෙස බාගත වේ. ගොනුව ආරක්ෂිතව තබා අවසන් වූ පසු මකා දමන්න. ඉදිරියට යන්නද?',
+		'ossnvault:add:toggle'             => 'නව අයිතමය',
+		'ossnvault:add'                    => 'සුරක්ෂිත කුට්ටියට සුරකින්න',
+		'ossnvault:title:placeholder'      => 'මාතෘකාව / සේවාවේ නම * (උදා: Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'පරිශීලක නාමය, ඊමේල් හෝ URL (විකල්ප)',
+		'ossnvault:secret:placeholder'     => 'මුරපදය, PIN අංකය හෝ රහස් යතුර *',
+		'ossnvault:tags:placeholder'       => 'ටැග් (ටයිප් කර Enter හෝ කොමාව ඔබන්න, උදා: රැකියා, බැංකු, 2fa)',
+		'ossnvault:note:placeholder'       => 'අමතර විස්තර, ප්‍රතිසාධන කේත හෝ ආරක්ෂක සටහන් (සංකේතිත, විකල්ප)...',
+		'ossnvault:generate'               => 'ශක්තිමත් මුරපදයක් ජනනය කරන්න',
+		'ossnvault:search:placeholder'     => 'මාතෘකාව, පරිශීලක නාමය හෝ ටැගය අනුව සොයන්න...',
+		'ossnvault:filter:all'             => 'සියල්ල',
+		'ossnvault:filter:favorites'       => 'ප්‍රියතම',
+		'ossnvault:copy:secret'            => 'මුරපදය පිටපත් කරන්න',
+		'ossnvault:copy:username'          => 'පරිශීලක නාමය පිටපත් කරන්න',
+		'ossnvault:copied'                 => 'පිටපත් කළා!',
+		'ossnvault:reveal'                 => 'පෙන්වන්න',
+		'ossnvault:hide'                   => 'සඟවන්න',
+		'ossnvault:has:notes'              => 'සංකේතිත සටහන්',
+		'ossnvault:favorite'               => 'ප්‍රියතම',
+		'ossnvault:edit'                   => 'සංස්කරණය',
+		'ossnvault:save'                   => 'වෙනස්කම් සුරකින්න',
+		'ossnvault:cancel'                 => 'අවලංගු කරන්න',
+		'ossnvault:delete'                 => 'මකන්න',
+		'ossnvault:reset:link'             => 'PIN අංකය අමතකද? සුරක්ෂිත කුට්ටිය යළි සකසා හිස් කරන්න',
+		'ossnvault:reset:confirm'          => 'මෙය ඔබේ සුරක්ෂිත කුට්ටියේ ඇති සියලුම සංකේතිත අයිතම ස්ථිරවම මකා දමන අතර ඔබට නව PIN අංකයක් සැකසිය හැක. ඉදිරියට යන්නද?',
+		'ossnvault:empty'                  => 'ඔබේ සුරක්ෂිත කුට්ටිය හිස්ය. ඔබේ පළමු සංකේතිත සටහන සුරැකීමට ඉහත "නව අයිතමය" ක්ලික් කරන්න.',
+		'ossnvault:add:error'              => 'අයිතමය සුරැකිය නොහැකි විය. කරුණාකර මාතෘකාවක් සහ රහසක් ඇතුළත් කරන්න.',
+		'ossnvault:edit:error'             => 'අයිතමය යාවත්කාලීන කළ නොහැකි විය.',
+		'ossnvault:delete:error'           => 'අයිතමය මකා දැමිය නොහැකි විය.',
+		'ossnvault:reset:title'            => 'සුරක්ෂිත කුට්ටිය යළි සකසා හිස් කරන්නද?',
+		'ossnvault:reset:confirm:btn'      => 'ඔව්, සුරක්ෂිත කුට්ටිය යළි සකසන්න',
+		'ossnvault:export:title'           => 'සංකේතනය නොකළ CSV අපනයනය කරන්නද?',
+		'ossnvault:export:confirm:btn'     => 'CSV බාගන්න',
+);
+ossn_register_languages('si', $si);

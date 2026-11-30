@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$it = array(
+		'ossnvault:menu'                   => 'Cassaforte',
+		'ossnvault:title'                  => 'Cassaforte',
+		'ossnvault:subtitle:items'         => 'elementi',
+		'ossnvault:subtitle:encrypted'     => 'Crittografia end-to-end nel browser (AES-256)',
+		'ossnvault:privacy:badge'          => 'Crittografia Zero-Knowledge',
+		'ossnvault:privacy:note:setup'     => 'I tuoi segreti vengono crittografati direttamente nel browser con AES-256 prima del salvataggio. Il PIN della Cassaforte non lascia mai il tuo dispositivo: ciò significa che né l\'amministratore del sito né il personale del server possono vedere le tue voci. Conserva una copia sicura del PIN, perché un PIN dimenticato non può essere reimpostato senza svuotare la cassaforte.',
+		'ossnvault:privacy:note:unlock'    => 'Protetto con crittografia AES-256 lato client. Il PIN della Cassaforte viene elaborato localmente nel browser e non viene mai trasmesso né memorizzato sul server.',
+		'ossnvault:privacy:note:banner'    => 'La crittografia AES-256 lato client è attiva: segreti e note vengono decifrati solo nel tuo browser.',
+		'ossnvault:setup:heading'          => 'Crea il PIN / la passphrase della Cassaforte',
+		'ossnvault:setup:subheading'       => 'Scegli un PIN o una passphrase personale (almeno 4 caratteri) per bloccare e crittografare la cassaforte.',
+		'ossnvault:setup:pin'              => 'Inserisci il PIN o la passphrase della Cassaforte',
+		'ossnvault:setup:confirm'          => 'Conferma il PIN o la passphrase della Cassaforte',
+		'ossnvault:setup:btn'              => 'Crea e Sblocca la Cassaforte',
+		'ossnvault:setup:mismatch'         => 'I PIN non corrispondono. Inserisci lo stesso PIN in entrambi i campi.',
+		'ossnvault:setup:short'            => 'Inserisci almeno 4 caratteri per il PIN della Cassaforte.',
+		'ossnvault:setup:error'            => 'Impossibile inizializzare la cassaforte.',
+		'ossnvault:unlock:heading'         => 'Cassaforte Bloccata',
+		'ossnvault:unlock:subheading'      => 'Inserisci il PIN o la passphrase della Cassaforte per decifrare e visualizzare le voci salvate.',
+		'ossnvault:unlock:pin'             => 'Inserisci il PIN o la passphrase della Cassaforte',
+		'ossnvault:unlock:btn'             => 'Sblocca la Cassaforte',
+		'ossnvault:unlock:wrong'           => 'PIN della Cassaforte errato. Riprova.',
+		'ossnvault:https:warning'          => 'La Web Crypto API richiede una connessione HTTPS sicura (o localhost) per crittografare e decifrare gli elementi della cassaforte.',
+		'ossnvault:lock'                   => 'Blocca',
+		'ossnvault:export'                 => 'Esporta CSV',
+		'ossnvault:export:confirm'         => 'Gli elementi della cassaforte verranno decifrati localmente nel browser e scaricati come file CSV in chiaro. Conserva il file in modo sicuro ed eliminalo al termine. Continuare?',
+		'ossnvault:add:toggle'             => 'Nuovo Elemento',
+		'ossnvault:add'                    => 'Salva nella Cassaforte',
+		'ossnvault:title:placeholder'      => 'Titolo / Nome del servizio * (es. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Nome utente, email o URL (facoltativo)',
+		'ossnvault:secret:placeholder'     => 'Password, PIN o chiave segreta *',
+		'ossnvault:tags:placeholder'       => 'Tag (digita e premi Invio o virgola, es. lavoro, banca, 2fa)',
+		'ossnvault:note:placeholder'       => 'Dettagli aggiuntivi, codici di recupero o note di sicurezza (crittografati, facoltativo)...',
+		'ossnvault:generate'               => 'Genera Password Sicura',
+		'ossnvault:search:placeholder'     => 'Cerca per titolo, nome utente o tag...',
+		'ossnvault:filter:all'             => 'Tutti',
+		'ossnvault:filter:favorites'       => 'Preferiti',
+		'ossnvault:copy:secret'            => 'Copia Password',
+		'ossnvault:copy:username'          => 'Copia Nome Utente',
+		'ossnvault:copied'                 => 'Copiato!',
+		'ossnvault:reveal'                 => 'Mostra',
+		'ossnvault:hide'                   => 'Nascondi',
+		'ossnvault:has:notes'              => 'Note crittografate',
+		'ossnvault:favorite'               => 'Preferito',
+		'ossnvault:edit'                   => 'Modifica',
+		'ossnvault:save'                   => 'Salva Modifiche',
+		'ossnvault:cancel'                 => 'Annulla',
+		'ossnvault:delete'                 => 'Elimina',
+		'ossnvault:reset:link'             => 'PIN dimenticato? Reimposta e Svuota la Cassaforte',
+		'ossnvault:reset:confirm'          => 'Questa azione eliminerà definitivamente tutti gli elementi crittografati nella cassaforte, così potrai impostare un nuovo PIN. Continuare?',
+		'ossnvault:empty'                  => 'La tua cassaforte è vuota. Clicca su "Nuovo Elemento" qui sopra per salvare la tua prima voce crittografata.',
+		'ossnvault:add:error'              => 'Impossibile salvare l\'elemento. Inserisci un titolo e un segreto.',
+		'ossnvault:edit:error'             => 'Impossibile aggiornare l\'elemento.',
+		'ossnvault:delete:error'           => 'Impossibile eliminare l\'elemento.',
+		'ossnvault:reset:title'            => 'Reimpostare e Svuotare la Cassaforte?',
+		'ossnvault:reset:confirm:btn'      => 'Sì, Reimposta la Cassaforte',
+		'ossnvault:export:title'           => 'Esportare CSV non crittografato?',
+		'ossnvault:export:confirm:btn'     => 'Scarica CSV',
+);
+ossn_register_languages('it', $it);

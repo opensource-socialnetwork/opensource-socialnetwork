@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$el = array(
+		'ossnvault:menu'                   => 'Χρηματοκιβώτιο',
+		'ossnvault:title'                  => 'Χρηματοκιβώτιο',
+		'ossnvault:subtitle:items'         => 'στοιχεία',
+		'ossnvault:subtitle:encrypted'     => 'Κρυπτογράφηση από άκρο σε άκρο στο πρόγραμμα περιήγησης (AES-256)',
+		'ossnvault:privacy:badge'          => 'Κρυπτογράφηση Μηδενικής Γνώσης',
+		'ossnvault:privacy:note:setup'     => 'Τα μυστικά σας κρυπτογραφούνται απευθείας στο πρόγραμμα περιήγησής σας με AES-256 πριν αποθηκευτούν. Το PIN του χρηματοκιβωτίου σας δεν φεύγει ποτέ από τη συσκευή σας – πράγμα που σημαίνει ότι ούτε ο διαχειριστής του ιστότοπου ούτε το προσωπικό του διακομιστή μπορούν να δουν τις καταχωρήσεις σας. Φυλάξτε ένα ασφαλές αντίγραφο του PIN σας, καθώς τα ξεχασμένα PIN δεν μπορούν να επαναφερθούν χωρίς εκκαθάριση του χρηματοκιβωτίου.',
+		'ossnvault:privacy:note:unlock'    => 'Προστατεύεται με κρυπτογράφηση AES-256 από την πλευρά του πελάτη. Το PIN του χρηματοκιβωτίου σας επεξεργάζεται τοπικά στο πρόγραμμα περιήγησής σας και δεν αποστέλλεται ούτε αποθηκεύεται ποτέ στον διακομιστή.',
+		'ossnvault:privacy:note:banner'    => 'Η κρυπτογράφηση AES-256 από την πλευρά του πελάτη είναι ενεργή – τα μυστικά και οι σημειώσεις αποκρυπτογραφούνται μόνο στο πρόγραμμα περιήγησής σας.',
+		'ossnvault:setup:heading'          => 'Δημιουργήστε το PIN / φράση πρόσβασης του χρηματοκιβωτίου σας',
+		'ossnvault:setup:subheading'       => 'Επιλέξτε ένα προσωπικό PIN ή φράση πρόσβασης (τουλάχιστον 4 χαρακτήρες) για να κλειδώσετε και να κρυπτογραφήσετε το χρηματοκιβώτιό σας.',
+		'ossnvault:setup:pin'              => 'Εισαγάγετε το PIN ή τη φράση πρόσβασης του χρηματοκιβωτίου',
+		'ossnvault:setup:confirm'          => 'Επιβεβαιώστε το PIN ή τη φράση πρόσβασης του χρηματοκιβωτίου',
+		'ossnvault:setup:btn'              => 'Δημιουργία και Ξεκλείδωμα Χρηματοκιβωτίου',
+		'ossnvault:setup:mismatch'         => 'Τα PIN δεν ταιριάζουν. Εισαγάγετε το ίδιο PIN και στα δύο πεδία.',
+		'ossnvault:setup:short'            => 'Εισαγάγετε τουλάχιστον 4 χαρακτήρες για το PIN του χρηματοκιβωτίου σας.',
+		'ossnvault:setup:error'            => 'Αδυναμία αρχικοποίησης του χρηματοκιβωτίου.',
+		'ossnvault:unlock:heading'         => 'Το Χρηματοκιβώτιο Είναι Κλειδωμένο',
+		'ossnvault:unlock:subheading'      => 'Εισαγάγετε το PIN ή τη φράση πρόσβασης του χρηματοκιβωτίου για να αποκρυπτογραφήσετε και να δείτε τις αποθηκευμένες καταχωρήσεις σας.',
+		'ossnvault:unlock:pin'             => 'Εισαγάγετε το PIN ή τη φράση πρόσβασης του χρηματοκιβωτίου',
+		'ossnvault:unlock:btn'             => 'Ξεκλείδωμα Χρηματοκιβωτίου',
+		'ossnvault:unlock:wrong'           => 'Λάθος PIN χρηματοκιβωτίου. Δοκιμάστε ξανά.',
+		'ossnvault:https:warning'          => 'Το Web Crypto API απαιτεί ασφαλή σύνδεση HTTPS (ή localhost) για την κρυπτογράφηση και αποκρυπτογράφηση των στοιχείων του χρηματοκιβωτίου.',
+		'ossnvault:lock'                   => 'Κλείδωμα',
+		'ossnvault:export'                 => 'Εξαγωγή CSV',
+		'ossnvault:export:confirm'         => 'Τα στοιχεία του χρηματοκιβωτίου σας θα αποκρυπτογραφηθούν τοπικά στο πρόγραμμα περιήγησής σας και θα γίνει λήψη τους ως αρχείο CSV απλού κειμένου. Αποθηκεύστε το αρχείο με ασφάλεια και διαγράψτε το όταν τελειώσετε. Συνέχεια;',
+		'ossnvault:add:toggle'             => 'Νέο Στοιχείο',
+		'ossnvault:add'                    => 'Αποθήκευση στο Χρηματοκιβώτιο',
+		'ossnvault:title:placeholder'      => 'Τίτλος / Όνομα υπηρεσίας * (π.χ. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Όνομα χρήστη, email ή URL (προαιρετικό)',
+		'ossnvault:secret:placeholder'     => 'Κωδικός πρόσβασης, PIN ή μυστικό κλειδί *',
+		'ossnvault:tags:placeholder'       => 'Ετικέτες (πληκτρολογήστε και πατήστε Enter ή κόμμα, π.χ. εργασία, τράπεζα, 2fa)',
+		'ossnvault:note:placeholder'       => 'Πρόσθετες λεπτομέρειες, κωδικοί ανάκτησης ή σημειώσεις ασφαλείας (κρυπτογραφημένες, προαιρετικό)...',
+		'ossnvault:generate'               => 'Δημιουργία Ισχυρού Κωδικού',
+		'ossnvault:search:placeholder'     => 'Αναζήτηση κατά τίτλο, όνομα χρήστη ή ετικέτα...',
+		'ossnvault:filter:all'             => 'Όλα',
+		'ossnvault:filter:favorites'       => 'Αγαπημένα',
+		'ossnvault:copy:secret'            => 'Αντιγραφή Κωδικού',
+		'ossnvault:copy:username'          => 'Αντιγραφή Ονόματος Χρήστη',
+		'ossnvault:copied'                 => 'Αντιγράφηκε!',
+		'ossnvault:reveal'                 => 'Εμφάνιση',
+		'ossnvault:hide'                   => 'Απόκρυψη',
+		'ossnvault:has:notes'              => 'Κρυπτογραφημένες σημειώσεις',
+		'ossnvault:favorite'               => 'Αγαπημένο',
+		'ossnvault:edit'                   => 'Επεξεργασία',
+		'ossnvault:save'                   => 'Αποθήκευση Αλλαγών',
+		'ossnvault:cancel'                 => 'Ακύρωση',
+		'ossnvault:delete'                 => 'Διαγραφή',
+		'ossnvault:reset:link'             => 'Ξεχάσατε το PIN; Επαναφορά και Εκκαθάριση Χρηματοκιβωτίου',
+		'ossnvault:reset:confirm'          => 'Αυτό θα διαγράψει οριστικά όλα τα κρυπτογραφημένα στοιχεία του χρηματοκιβωτίου σας, ώστε να ορίσετε νέο PIN. Συνέχεια;',
+		'ossnvault:empty'                  => 'Το χρηματοκιβώτιό σας είναι άδειο. Κάντε κλικ στο "Νέο Στοιχείο" παραπάνω για να αποθηκεύσετε την πρώτη σας κρυπτογραφημένη καταχώρηση.',
+		'ossnvault:add:error'              => 'Δεν ήταν δυνατή η αποθήκευση του στοιχείου. Εισαγάγετε έναν τίτλο και ένα μυστικό.',
+		'ossnvault:edit:error'             => 'Δεν ήταν δυνατή η ενημέρωση του στοιχείου.',
+		'ossnvault:delete:error'           => 'Δεν ήταν δυνατή η διαγραφή του στοιχείου.',
+		'ossnvault:reset:title'            => 'Επαναφορά και Εκκαθάριση Χρηματοκιβωτίου;',
+		'ossnvault:reset:confirm:btn'      => 'Ναι, Επαναφορά Χρηματοκιβωτίου',
+		'ossnvault:export:title'           => 'Εξαγωγή Μη Κρυπτογραφημένου CSV;',
+		'ossnvault:export:confirm:btn'     => 'Λήψη CSV',
+);
+ossn_register_languages('el', $el);

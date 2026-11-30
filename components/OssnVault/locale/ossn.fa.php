@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$fa = array(
+		'ossnvault:menu'                   => 'گاوصندوق',
+		'ossnvault:title'                  => 'گاوصندوق',
+		'ossnvault:subtitle:items'         => 'مورد',
+		'ossnvault:subtitle:encrypted'     => 'رمزگذاری سرتاسری در مرورگر (AES-256)',
+		'ossnvault:privacy:badge'          => 'رمزگذاری با دانش صفر',
+		'ossnvault:privacy:note:setup'     => 'رازهای شما پیش از ذخیره‌سازی مستقیماً در مرورگرتان با AES-256 رمزگذاری می‌شوند. پین گاوصندوق شما هرگز دستگاهتان را ترک نمی‌کند؛ یعنی نه مدیر سایت و نه کارکنان سرور نمی‌توانند ورودی‌های شما را ببینند. لطفاً یک نسخه امن از پین خود نگه دارید، زیرا پین فراموش‌شده بدون پاک‌کردن گاوصندوق قابل بازنشانی نیست.',
+		'ossnvault:privacy:note:unlock'    => 'محافظت‌شده با رمزگذاری AES-256 سمت کاربر. پین گاوصندوق شما به‌صورت محلی در مرورگرتان پردازش می‌شود و هرگز به سرور ارسال یا روی آن ذخیره نمی‌شود.',
+		'ossnvault:privacy:note:banner'    => 'رمزگذاری AES-256 سمت کاربر فعال است — رازها و یادداشت‌ها فقط در مرورگر شما رمزگشایی می‌شوند.',
+		'ossnvault:setup:heading'          => 'پین / عبارت عبور گاوصندوق خود را بسازید',
+		'ossnvault:setup:subheading'       => 'یک پین یا عبارت عبور شخصی (حداقل ۴ نویسه) برای قفل و رمزگذاری گاوصندوق انتخاب کنید.',
+		'ossnvault:setup:pin'              => 'پین یا عبارت عبور گاوصندوق را وارد کنید',
+		'ossnvault:setup:confirm'          => 'پین یا عبارت عبور گاوصندوق را تأیید کنید',
+		'ossnvault:setup:btn'              => 'ایجاد و باز کردن گاوصندوق',
+		'ossnvault:setup:mismatch'         => 'پین‌ها مطابقت ندارند. لطفاً در هر دو فیلد همان پین را وارد کنید.',
+		'ossnvault:setup:short'            => 'لطفاً حداقل ۴ نویسه برای پین گاوصندوق وارد کنید.',
+		'ossnvault:setup:error'            => 'راه‌اندازی گاوصندوق ممکن نیست.',
+		'ossnvault:unlock:heading'         => 'گاوصندوق قفل است',
+		'ossnvault:unlock:subheading'      => 'پین یا عبارت عبور گاوصندوق را وارد کنید تا ورودی‌های ذخیره‌شده رمزگشایی و نمایش داده شوند.',
+		'ossnvault:unlock:pin'             => 'پین یا عبارت عبور گاوصندوق را وارد کنید',
+		'ossnvault:unlock:btn'             => 'باز کردن گاوصندوق',
+		'ossnvault:unlock:wrong'           => 'پین گاوصندوق نادرست است. لطفاً دوباره تلاش کنید.',
+		'ossnvault:https:warning'          => 'Web Crypto API برای رمزگذاری و رمزگشایی موارد گاوصندوق به اتصال امن HTTPS (یا localhost) نیاز دارد.',
+		'ossnvault:lock'                   => 'قفل',
+		'ossnvault:export'                 => 'برون‌بری CSV',
+		'ossnvault:export:confirm'         => 'موارد گاوصندوق شما به‌صورت محلی در مرورگرتان رمزگشایی و به‌صورت فایل CSV متن ساده دانلود می‌شوند. فایل را به‌طور امن نگه دارید و پس از اتمام حذف کنید. ادامه می‌دهید؟',
+		'ossnvault:add:toggle'             => 'مورد جدید',
+		'ossnvault:add'                    => 'ذخیره در گاوصندوق',
+		'ossnvault:title:placeholder'      => 'عنوان / نام سرویس * (مثلاً Gmail، Server Root)',
+		'ossnvault:username:placeholder'   => 'نام کاربری، ایمیل یا URL (اختیاری)',
+		'ossnvault:secret:placeholder'     => 'گذرواژه، پین یا کلید مخفی *',
+		'ossnvault:tags:placeholder'       => 'برچسب‌ها (تایپ کنید و Enter یا ویرگول بزنید، مثلاً کار، بانک، 2fa)',
+		'ossnvault:note:placeholder'       => 'جزئیات بیشتر، کدهای بازیابی یا یادداشت‌های امنیتی (رمزگذاری‌شده، اختیاری)...',
+		'ossnvault:generate'               => 'تولید گذرواژه قوی',
+		'ossnvault:search:placeholder'     => 'جستجو بر اساس عنوان، نام کاربری یا برچسب...',
+		'ossnvault:filter:all'             => 'همه',
+		'ossnvault:filter:favorites'       => 'علاقه‌مندی‌ها',
+		'ossnvault:copy:secret'            => 'کپی گذرواژه',
+		'ossnvault:copy:username'          => 'کپی نام کاربری',
+		'ossnvault:copied'                 => 'کپی شد!',
+		'ossnvault:reveal'                 => 'نمایش',
+		'ossnvault:hide'                   => 'پنهان کردن',
+		'ossnvault:has:notes'              => 'یادداشت‌های رمزگذاری‌شده',
+		'ossnvault:favorite'               => 'مورد علاقه',
+		'ossnvault:edit'                   => 'ویرایش',
+		'ossnvault:save'                   => 'ذخیره تغییرات',
+		'ossnvault:cancel'                 => 'لغو',
+		'ossnvault:delete'                 => 'حذف',
+		'ossnvault:reset:link'             => 'پین را فراموش کرده‌اید؟ بازنشانی و پاک‌کردن گاوصندوق',
+		'ossnvault:reset:confirm'          => 'این کار همه موارد رمزگذاری‌شده گاوصندوق شما را برای همیشه حذف می‌کند تا بتوانید پین جدیدی تعیین کنید. ادامه می‌دهید؟',
+		'ossnvault:empty'                  => 'گاوصندوق شما خالی است. روی «مورد جدید» در بالا کلیک کنید تا اولین ورودی رمزگذاری‌شده خود را ذخیره کنید.',
+		'ossnvault:add:error'              => 'ذخیره مورد ممکن نبود. لطفاً عنوان و رمز را وارد کنید.',
+		'ossnvault:edit:error'             => 'به‌روزرسانی مورد ممکن نبود.',
+		'ossnvault:delete:error'           => 'حذف مورد ممکن نبود.',
+		'ossnvault:reset:title'            => 'بازنشانی و پاک‌کردن گاوصندوق؟',
+		'ossnvault:reset:confirm:btn'      => 'بله، گاوصندوق بازنشانی شود',
+		'ossnvault:export:title'           => 'برون‌بری CSV رمزگذاری‌نشده؟',
+		'ossnvault:export:confirm:btn'     => 'دانلود CSV',
+);
+ossn_register_languages('fa', $fa);

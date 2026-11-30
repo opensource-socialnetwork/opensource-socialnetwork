@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$ko = array(
+		'ossnvault:menu'                   => '보관함',
+		'ossnvault:title'                  => '보관함',
+		'ossnvault:subtitle:items'         => '개 항목',
+		'ossnvault:subtitle:encrypted'     => '브라우저 종단 간 암호화 (AES-256)',
+		'ossnvault:privacy:badge'          => '제로 지식 암호화',
+		'ossnvault:privacy:note:setup'     => '비밀 정보는 저장 전에 브라우저에서 직접 AES-256으로 암호화됩니다. 보관함 PIN은 기기를 벗어나지 않으므로 사이트 관리자나 서버 직원도 항목을 볼 수 없습니다. 잊어버린 PIN은 보관함을 초기화하지 않고는 재설정할 수 없으니 PIN을 안전하게 보관하세요.',
+		'ossnvault:privacy:note:unlock'    => '클라이언트 측 AES-256 암호화로 보호됩니다. 보관함 PIN은 브라우저에서 로컬로 처리되며 서버로 전송되거나 서버에 저장되지 않습니다.',
+		'ossnvault:privacy:note:banner'    => '클라이언트 측 AES-256 암호화가 활성화되어 있습니다. 비밀 정보와 메모는 브라우저에서만 복호화됩니다.',
+		'ossnvault:setup:heading'          => '보관함 PIN / 암호 문구 만들기',
+		'ossnvault:setup:subheading'       => '보관함을 잠그고 암호화할 개인 PIN 또는 암호 문구(4자 이상)를 선택하세요.',
+		'ossnvault:setup:pin'              => '보관함 PIN 또는 암호 문구 입력',
+		'ossnvault:setup:confirm'          => '보관함 PIN 또는 암호 문구 확인',
+		'ossnvault:setup:btn'              => '보관함 만들기 및 잠금 해제',
+		'ossnvault:setup:mismatch'         => 'PIN이 일치하지 않습니다. 두 입력란에 같은 PIN을 입력해 주세요.',
+		'ossnvault:setup:short'            => '보관함 PIN을 4자 이상 입력해 주세요.',
+		'ossnvault:setup:error'            => '보관함을 초기화할 수 없습니다.',
+		'ossnvault:unlock:heading'         => '보관함이 잠겨 있습니다',
+		'ossnvault:unlock:subheading'      => '저장된 항목을 복호화하여 보려면 보관함 PIN 또는 암호 문구를 입력하세요.',
+		'ossnvault:unlock:pin'             => '보관함 PIN 또는 암호 문구 입력',
+		'ossnvault:unlock:btn'             => '보관함 잠금 해제',
+		'ossnvault:unlock:wrong'           => '보관함 PIN이 올바르지 않습니다. 다시 시도해 주세요.',
+		'ossnvault:https:warning'          => '보관함 항목을 암호화 및 복호화하려면 Web Crypto API에 보안 HTTPS 연결(또는 localhost)이 필요합니다.',
+		'ossnvault:lock'                   => '잠금',
+		'ossnvault:export'                 => 'CSV 내보내기',
+		'ossnvault:export:confirm'         => '보관함 항목이 브라우저에서 로컬로 복호화되어 일반 텍스트 CSV 파일로 다운로드됩니다. 파일을 안전하게 보관하고 사용 후 삭제하세요. 계속하시겠습니까?',
+		'ossnvault:add:toggle'             => '새 항목',
+		'ossnvault:add'                    => '보관함에 저장',
+		'ossnvault:title:placeholder'      => '제목 / 서비스 이름 * (예: Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => '사용자 이름, 이메일 또는 URL (선택 사항)',
+		'ossnvault:secret:placeholder'     => '비밀번호, PIN 또는 비밀 키 *',
+		'ossnvault:tags:placeholder'       => '태그 (입력 후 Enter 또는 쉼표 누르기, 예: 업무, 은행, 2fa)',
+		'ossnvault:note:placeholder'       => '추가 세부 정보, 복구 코드 또는 보안 메모 (암호화됨, 선택 사항)...',
+		'ossnvault:generate'               => '강력한 비밀번호 생성',
+		'ossnvault:search:placeholder'     => '제목, 사용자 이름 또는 태그로 검색...',
+		'ossnvault:filter:all'             => '전체',
+		'ossnvault:filter:favorites'       => '즐겨찾기',
+		'ossnvault:copy:secret'            => '비밀번호 복사',
+		'ossnvault:copy:username'          => '사용자 이름 복사',
+		'ossnvault:copied'                 => '복사됨!',
+		'ossnvault:reveal'                 => '표시',
+		'ossnvault:hide'                   => '숨기기',
+		'ossnvault:has:notes'              => '암호화된 메모',
+		'ossnvault:favorite'               => '즐겨찾기',
+		'ossnvault:edit'                   => '편집',
+		'ossnvault:save'                   => '변경 사항 저장',
+		'ossnvault:cancel'                 => '취소',
+		'ossnvault:delete'                 => '삭제',
+		'ossnvault:reset:link'             => 'PIN을 잊으셨나요? 보관함 재설정 및 초기화',
+		'ossnvault:reset:confirm'          => '보관함의 모든 암호화된 항목이 영구적으로 삭제되어 새 PIN을 설정할 수 있습니다. 계속하시겠습니까?',
+		'ossnvault:empty'                  => '보관함이 비어 있습니다. 위의 "새 항목"을 클릭하여 첫 번째 암호화된 항목을 저장하세요.',
+		'ossnvault:add:error'              => '항목을 저장할 수 없습니다. 제목과 비밀 정보를 입력해 주세요.',
+		'ossnvault:edit:error'             => '항목을 업데이트할 수 없습니다.',
+		'ossnvault:delete:error'           => '항목을 삭제할 수 없습니다.',
+		'ossnvault:reset:title'            => '보관함을 재설정하고 초기화할까요?',
+		'ossnvault:reset:confirm:btn'      => '예, 보관함 재설정',
+		'ossnvault:export:title'           => '암호화되지 않은 CSV를 내보낼까요?',
+		'ossnvault:export:confirm:btn'     => 'CSV 다운로드',
+);
+ossn_register_languages('ko', $ko);

@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$he = array(
+		'ossnvault:menu'                   => 'כספת',
+		'ossnvault:title'                  => 'כספת',
+		'ossnvault:subtitle:items'         => 'פריטים',
+		'ossnvault:subtitle:encrypted'     => 'הצפנה מקצה לקצה בדפדפן (AES-256)',
+		'ossnvault:privacy:badge'          => 'הצפנת אפס ידע',
+		'ossnvault:privacy:note:setup'     => 'הסודות שלך מוצפנים ישירות בדפדפן באמצעות AES-256 לפני השמירה. קוד ה-PIN של הכספת לעולם אינו יוצא מהמכשיר שלך, כלומר גם מנהל האתר וגם צוות השרת אינם יכולים לראות את הרשומות שלך. אנא שמרו עותק בטוח של ה-PIN, שכן לא ניתן לאפס PIN שנשכח מבלי לנקות את הכספת.',
+		'ossnvault:privacy:note:unlock'    => 'מוגן בהצפנת AES-256 בצד הלקוח. קוד ה-PIN של הכספת מעובד מקומית בדפדפן שלך ואינו נשלח לשרת או נשמר בו לעולם.',
+		'ossnvault:privacy:note:banner'    => 'הצפנת AES-256 בצד הלקוח פעילה — סודות והערות מפוענחים רק בדפדפן שלך.',
+		'ossnvault:setup:heading'          => 'צרו את ה-PIN / ביטוי הסיסמה של הכספת',
+		'ossnvault:setup:subheading'       => 'בחרו PIN או ביטוי סיסמה אישי (לפחות 4 תווים) כדי לנעול ולהצפין את הכספת.',
+		'ossnvault:setup:pin'              => 'הזינו את ה-PIN או ביטוי הסיסמה של הכספת',
+		'ossnvault:setup:confirm'          => 'אשרו את ה-PIN או ביטוי הסיסמה של הכספת',
+		'ossnvault:setup:btn'              => 'יצירה ופתיחה של הכספת',
+		'ossnvault:setup:mismatch'         => 'קודי ה-PIN אינם תואמים. אנא הזינו את אותו PIN בשני השדות.',
+		'ossnvault:setup:short'            => 'אנא הזינו לפחות 4 תווים עבור ה-PIN של הכספת.',
+		'ossnvault:setup:error'            => 'לא ניתן לאתחל את הכספת.',
+		'ossnvault:unlock:heading'         => 'הכספת נעולה',
+		'ossnvault:unlock:subheading'      => 'הזינו את ה-PIN או ביטוי הסיסמה של הכספת כדי לפענח ולצפות ברשומות השמורות שלכם.',
+		'ossnvault:unlock:pin'             => 'הזינו את ה-PIN או ביטוי הסיסמה של הכספת',
+		'ossnvault:unlock:btn'             => 'פתיחת הכספת',
+		'ossnvault:unlock:wrong'           => 'ה-PIN של הכספת שגוי. אנא נסו שוב.',
+		'ossnvault:https:warning'          => 'Web Crypto API דורש חיבור HTTPS מאובטח (או localhost) כדי להצפין ולפענח פריטי כספת.',
+		'ossnvault:lock'                   => 'נעילה',
+		'ossnvault:export'                 => 'ייצוא CSV',
+		'ossnvault:export:confirm'         => 'פריטי הכספת שלכם יפוענחו מקומית בדפדפן ויורדו כקובץ CSV בטקסט גלוי. שמרו את הקובץ במקום בטוח ומחקו אותו בסיום. להמשיך?',
+		'ossnvault:add:toggle'             => 'פריט חדש',
+		'ossnvault:add'                    => 'שמירה בכספת',
+		'ossnvault:title:placeholder'      => 'כותרת / שם שירות * (למשל Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'שם משתמש, אימייל או URL (אופציונלי)',
+		'ossnvault:secret:placeholder'     => 'סיסמה, PIN או מפתח סודי *',
+		'ossnvault:tags:placeholder'       => 'תגיות (הקלידו ולחצו Enter או פסיק, למשל עבודה, בנק, 2fa)',
+		'ossnvault:note:placeholder'       => 'פרטים נוספים, קודי שחזור או הערות אבטחה (מוצפן, אופציונלי)...',
+		'ossnvault:generate'               => 'יצירת סיסמה חזקה',
+		'ossnvault:search:placeholder'     => 'חיפוש לפי כותרת, שם משתמש או תגית...',
+		'ossnvault:filter:all'             => 'הכול',
+		'ossnvault:filter:favorites'       => 'מועדפים',
+		'ossnvault:copy:secret'            => 'העתקת סיסמה',
+		'ossnvault:copy:username'          => 'העתקת שם משתמש',
+		'ossnvault:copied'                 => 'הועתק!',
+		'ossnvault:reveal'                 => 'הצגה',
+		'ossnvault:hide'                   => 'הסתרה',
+		'ossnvault:has:notes'              => 'הערות מוצפנות',
+		'ossnvault:favorite'               => 'מועדף',
+		'ossnvault:edit'                   => 'עריכה',
+		'ossnvault:save'                   => 'שמירת שינויים',
+		'ossnvault:cancel'                 => 'ביטול',
+		'ossnvault:delete'                 => 'מחיקה',
+		'ossnvault:reset:link'             => 'שכחתם PIN? איפוס וניקוי הכספת',
+		'ossnvault:reset:confirm'          => 'פעולה זו תמחק לצמיתות את כל הפריטים המוצפנים בכספת כדי שתוכלו להגדיר PIN חדש. להמשיך?',
+		'ossnvault:empty'                  => 'הכספת שלכם ריקה. לחצו על "פריט חדש" למעלה כדי לשמור את הרשומה המוצפנת הראשונה שלכם.',
+		'ossnvault:add:error'              => 'לא ניתן היה לשמור את הפריט. אנא הזינו כותרת וסוד.',
+		'ossnvault:edit:error'             => 'לא ניתן היה לעדכן את הפריט.',
+		'ossnvault:delete:error'           => 'לא ניתן היה למחוק את הפריט.',
+		'ossnvault:reset:title'            => 'לאפס ולנקות את הכספת?',
+		'ossnvault:reset:confirm:btn'      => 'כן, אפס את הכספת',
+		'ossnvault:export:title'           => 'לייצא CSV לא מוצפן?',
+		'ossnvault:export:confirm:btn'     => 'הורדת CSV',
+);
+ossn_register_languages('he', $he);

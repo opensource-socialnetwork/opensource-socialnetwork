@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$ro = array(
+		'ossnvault:menu'                   => 'Seif',
+		'ossnvault:title'                  => 'Seif',
+		'ossnvault:subtitle:items'         => 'elemente',
+		'ossnvault:subtitle:encrypted'     => 'Criptat end-to-end în browser (AES-256)',
+		'ossnvault:privacy:badge'          => 'Criptare Zero-Knowledge',
+		'ossnvault:privacy:note:setup'     => 'Secretele tale sunt criptate direct în browser cu AES-256 înainte de salvare. PIN-ul Seifului nu părăsește niciodată dispozitivul tău — ceea ce înseamnă că nici administratorul site-ului, nici personalul serverului nu pot vedea intrările tale. Păstrează o copie sigură a PIN-ului, deoarece un PIN uitat nu poate fi resetat fără a goli seiful.',
+		'ossnvault:privacy:note:unlock'    => 'Protejat cu criptare AES-256 pe partea clientului. PIN-ul Seifului este procesat local în browser și nu este niciodată transmis sau stocat pe server.',
+		'ossnvault:privacy:note:banner'    => 'Criptarea AES-256 pe partea clientului este activă — secretele și notițele sunt decriptate doar în browserul tău.',
+		'ossnvault:setup:heading'          => 'Creează PIN-ul / fraza de acces a Seifului',
+		'ossnvault:setup:subheading'       => 'Alege un PIN sau o frază de acces personală (cel puțin 4 caractere) pentru a bloca și cripta seiful.',
+		'ossnvault:setup:pin'              => 'Introdu PIN-ul sau fraza de acces a Seifului',
+		'ossnvault:setup:confirm'          => 'Confirmă PIN-ul sau fraza de acces a Seifului',
+		'ossnvault:setup:btn'              => 'Creează și deblochează Seiful',
+		'ossnvault:setup:mismatch'         => 'PIN-urile nu se potrivesc. Introdu același PIN în ambele câmpuri.',
+		'ossnvault:setup:short'            => 'Introdu cel puțin 4 caractere pentru PIN-ul Seifului.',
+		'ossnvault:setup:error'            => 'Seiful nu a putut fi inițializat.',
+		'ossnvault:unlock:heading'         => 'Seiful este blocat',
+		'ossnvault:unlock:subheading'      => 'Introdu PIN-ul sau fraza de acces a Seifului pentru a decripta și a vedea intrările salvate.',
+		'ossnvault:unlock:pin'             => 'Introdu PIN-ul sau fraza de acces a Seifului',
+		'ossnvault:unlock:btn'             => 'Deblochează Seiful',
+		'ossnvault:unlock:wrong'           => 'PIN incorect pentru Seif. Încearcă din nou.',
+		'ossnvault:https:warning'          => 'Web Crypto API necesită o conexiune HTTPS securizată (sau localhost) pentru a cripta și decripta elementele seifului.',
+		'ossnvault:lock'                   => 'Blochează',
+		'ossnvault:export'                 => 'Exportă CSV',
+		'ossnvault:export:confirm'         => 'Elementele seifului tău vor fi decriptate local în browser și descărcate ca fișier CSV în text simplu. Păstrează fișierul în siguranță și șterge-l după ce termini. Continui?',
+		'ossnvault:add:toggle'             => 'Element nou',
+		'ossnvault:add'                    => 'Salvează în Seif',
+		'ossnvault:title:placeholder'      => 'Titlu / Nume serviciu * (ex. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Nume de utilizator, e-mail sau URL (opțional)',
+		'ossnvault:secret:placeholder'     => 'Parolă, PIN sau cheie secretă *',
+		'ossnvault:tags:placeholder'       => 'Etichete (scrie și apasă Enter sau virgulă, ex. serviciu, bancă, 2fa)',
+		'ossnvault:note:placeholder'       => 'Detalii suplimentare, coduri de recuperare sau notițe de securitate (criptate, opțional)...',
+		'ossnvault:generate'               => 'Generează o parolă puternică',
+		'ossnvault:search:placeholder'     => 'Caută după titlu, nume de utilizator sau etichetă...',
+		'ossnvault:filter:all'             => 'Toate',
+		'ossnvault:filter:favorites'       => 'Favorite',
+		'ossnvault:copy:secret'            => 'Copiază parola',
+		'ossnvault:copy:username'          => 'Copiază numele de utilizator',
+		'ossnvault:copied'                 => 'Copiat!',
+		'ossnvault:reveal'                 => 'Arată',
+		'ossnvault:hide'                   => 'Ascunde',
+		'ossnvault:has:notes'              => 'Notițe criptate',
+		'ossnvault:favorite'               => 'Favorit',
+		'ossnvault:edit'                   => 'Editează',
+		'ossnvault:save'                   => 'Salvează modificările',
+		'ossnvault:cancel'                 => 'Anulează',
+		'ossnvault:delete'                 => 'Șterge',
+		'ossnvault:reset:link'             => 'Ai uitat PIN-ul? Resetează și golește Seiful',
+		'ossnvault:reset:confirm'          => 'Aceasta va șterge definitiv toate elementele criptate din seif, pentru a putea seta un PIN nou. Continui?',
+		'ossnvault:empty'                  => 'Seiful tău este gol. Apasă pe „Element nou” de mai sus pentru a salva prima ta intrare criptată.',
+		'ossnvault:add:error'              => 'Elementul nu a putut fi salvat. Introdu un titlu și un secret.',
+		'ossnvault:edit:error'             => 'Elementul nu a putut fi actualizat.',
+		'ossnvault:delete:error'           => 'Elementul nu a putut fi șters.',
+		'ossnvault:reset:title'            => 'Resetezi și golești Seiful?',
+		'ossnvault:reset:confirm:btn'      => 'Da, resetează Seiful',
+		'ossnvault:export:title'           => 'Exporți CSV necriptat?',
+		'ossnvault:export:confirm:btn'     => 'Descarcă CSV',
+);
+ossn_register_languages('ro', $ro);

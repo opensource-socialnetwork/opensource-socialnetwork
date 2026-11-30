@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$es = array(
+		'ossnvault:menu'                   => 'Bóveda',
+		'ossnvault:title'                  => 'Bóveda',
+		'ossnvault:subtitle:items'         => 'elementos',
+		'ossnvault:subtitle:encrypted'     => 'Cifrado de extremo a extremo en el navegador (AES-256)',
+		'ossnvault:privacy:badge'          => 'Cifrado de Conocimiento Cero',
+		'ossnvault:privacy:note:setup'     => 'Tus secretos se cifran directamente en tu navegador con AES-256 antes de guardarse. Tu PIN de la Bóveda nunca sale de tu dispositivo, lo que significa que ni el administrador del sitio ni el personal del servidor pueden ver tus entradas. Guarda una copia segura de tu PIN, ya que los PIN olvidados no pueden restablecerse sin borrar la bóveda.',
+		'ossnvault:privacy:note:unlock'    => 'Protegido con cifrado AES-256 del lado del cliente. Tu PIN de la Bóveda se procesa localmente en tu navegador y nunca se transmite ni se almacena en el servidor.',
+		'ossnvault:privacy:note:banner'    => 'El cifrado AES-256 del lado del cliente está activo: los secretos y las notas solo se descifran en tu navegador.',
+		'ossnvault:setup:heading'          => 'Crea tu PIN / frase de contraseña de la Bóveda',
+		'ossnvault:setup:subheading'       => 'Elige un PIN o frase de contraseña personal (al menos 4 caracteres) para bloquear y cifrar tu bóveda.',
+		'ossnvault:setup:pin'              => 'Introduce el PIN o frase de contraseña de la Bóveda',
+		'ossnvault:setup:confirm'          => 'Confirma el PIN o frase de contraseña de la Bóveda',
+		'ossnvault:setup:btn'              => 'Crear y Desbloquear Bóveda',
+		'ossnvault:setup:mismatch'         => 'Los PIN no coinciden. Introduce el mismo PIN en ambos campos.',
+		'ossnvault:setup:short'            => 'Introduce al menos 4 caracteres para el PIN de tu Bóveda.',
+		'ossnvault:setup:error'            => 'No se pudo inicializar la bóveda.',
+		'ossnvault:unlock:heading'         => 'Bóveda Bloqueada',
+		'ossnvault:unlock:subheading'      => 'Introduce el PIN o frase de contraseña de tu Bóveda para descifrar y ver tus entradas guardadas.',
+		'ossnvault:unlock:pin'             => 'Introduce el PIN o frase de contraseña de la Bóveda',
+		'ossnvault:unlock:btn'             => 'Desbloquear Bóveda',
+		'ossnvault:unlock:wrong'           => 'PIN de la Bóveda incorrecto. Inténtalo de nuevo.',
+		'ossnvault:https:warning'          => 'La API Web Crypto requiere una conexión HTTPS segura (o localhost) para cifrar y descifrar los elementos de la bóveda.',
+		'ossnvault:lock'                   => 'Bloquear',
+		'ossnvault:export'                 => 'Exportar CSV',
+		'ossnvault:export:confirm'         => 'Los elementos de tu bóveda se descifrarán localmente en tu navegador y se descargarán como un archivo CSV de texto sin formato. Guarda el archivo de forma segura y elimínalo cuando termines. ¿Continuar?',
+		'ossnvault:add:toggle'             => 'Nuevo Elemento',
+		'ossnvault:add'                    => 'Guardar en la Bóveda',
+		'ossnvault:title:placeholder'      => 'Título / Nombre del servicio * (p. ej. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Nombre de usuario, correo o URL (opcional)',
+		'ossnvault:secret:placeholder'     => 'Contraseña, PIN o clave secreta *',
+		'ossnvault:tags:placeholder'       => 'Etiquetas (escribe y pulsa Enter o coma, p. ej. trabajo, banco, 2fa)',
+		'ossnvault:note:placeholder'       => 'Detalles adicionales, códigos de recuperación o notas de seguridad (cifrado, opcional)...',
+		'ossnvault:generate'               => 'Generar Contraseña Segura',
+		'ossnvault:search:placeholder'     => 'Buscar por título, nombre de usuario o etiqueta...',
+		'ossnvault:filter:all'             => 'Todos',
+		'ossnvault:filter:favorites'       => 'Favoritos',
+		'ossnvault:copy:secret'            => 'Copiar Contraseña',
+		'ossnvault:copy:username'          => 'Copiar Usuario',
+		'ossnvault:copied'                 => '¡Copiado!',
+		'ossnvault:reveal'                 => 'Mostrar',
+		'ossnvault:hide'                   => 'Ocultar',
+		'ossnvault:has:notes'              => 'Notas cifradas',
+		'ossnvault:favorite'               => 'Favorito',
+		'ossnvault:edit'                   => 'Editar',
+		'ossnvault:save'                   => 'Guardar Cambios',
+		'ossnvault:cancel'                 => 'Cancelar',
+		'ossnvault:delete'                 => 'Eliminar',
+		'ossnvault:reset:link'             => '¿Olvidaste el PIN? Restablecer y Borrar Bóveda',
+		'ossnvault:reset:confirm'          => 'Esto eliminará permanentemente todos los elementos cifrados de tu bóveda para que puedas establecer un nuevo PIN. ¿Continuar?',
+		'ossnvault:empty'                  => 'Tu bóveda está vacía. Haz clic en "Nuevo Elemento" arriba para guardar tu primera entrada cifrada.',
+		'ossnvault:add:error'              => 'No se pudo guardar el elemento. Introduce un título y un secreto.',
+		'ossnvault:edit:error'             => 'No se pudo actualizar el elemento.',
+		'ossnvault:delete:error'           => 'No se pudo eliminar el elemento.',
+		'ossnvault:reset:title'            => '¿Restablecer y Borrar la Bóveda?',
+		'ossnvault:reset:confirm:btn'      => 'Sí, Restablecer Bóveda',
+		'ossnvault:export:title'           => '¿Exportar CSV sin cifrar?',
+		'ossnvault:export:confirm:btn'     => 'Descargar CSV',
+);
+ossn_register_languages('es', $es);

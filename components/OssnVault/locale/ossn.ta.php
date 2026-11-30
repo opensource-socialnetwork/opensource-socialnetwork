@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$ta = array(
+		'ossnvault:menu'                   => 'பெட்டகம்',
+		'ossnvault:title'                  => 'பெட்டகம்',
+		'ossnvault:subtitle:items'         => 'உருப்படிகள்',
+		'ossnvault:subtitle:encrypted'     => 'உலாவியில் முழுமையான குறியாக்கம் (AES-256)',
+		'ossnvault:privacy:badge'          => 'பூஜ்ஜிய-அறிவு குறியாக்கம்',
+		'ossnvault:privacy:note:setup'     => 'உங்கள் ரகசியங்கள் சேமிக்கப்படுவதற்கு முன் AES-256 மூலம் உங்கள் உலாவியிலேயே குறியாக்கம் செய்யப்படுகின்றன. உங்கள் பெட்டக PIN உங்கள் சாதனத்தை விட்டு வெளியேறாது—அதாவது தள நிர்வாகியோ சேவையகப் பணியாளர்களோ உங்கள் பதிவுகளைப் பார்க்க முடியாது. மறந்த PIN-ஐ பெட்டகத்தை அழிக்காமல் மீட்டமைக்க இயலாது என்பதால், உங்கள் PIN-இன் பாதுகாப்பான நகலை வைத்திருக்கவும்.',
+		'ossnvault:privacy:note:unlock'    => 'கிளையன்ட் பக்க AES-256 குறியாக்கத்தால் பாதுகாக்கப்படுகிறது. உங்கள் பெட்டக PIN உங்கள் உலாவியில் உள்ளூரிலேயே செயலாக்கப்படுகிறது; அது சேவையகத்திற்கு அனுப்பப்படுவதோ சேமிக்கப்படுவதோ இல்லை.',
+		'ossnvault:privacy:note:banner'    => 'கிளையன்ட் பக்க AES-256 குறியாக்கம் செயலில் உள்ளது — ரகசியங்களும் குறிப்புகளும் உங்கள் உலாவியில் மட்டுமே மறைகுறி நீக்கப்படுகின்றன.',
+		'ossnvault:setup:heading'          => 'உங்கள் பெட்டக PIN / கடவுச்சொற்றொடரை உருவாக்குக',
+		'ossnvault:setup:subheading'       => 'உங்கள் பெட்டகத்தைப் பூட்டி குறியாக்க தனிப்பட்ட PIN அல்லது கடவுச்சொற்றொடரைத் (குறைந்தது 4 எழுத்துகள்) தேர்ந்தெடுக்கவும்.',
+		'ossnvault:setup:pin'              => 'பெட்டக PIN அல்லது கடவுச்சொற்றொடரை உள்ளிடவும்',
+		'ossnvault:setup:confirm'          => 'பெட்டக PIN அல்லது கடவுச்சொற்றொடரை உறுதிப்படுத்தவும்',
+		'ossnvault:setup:btn'              => 'பெட்டகத்தை உருவாக்கித் திற',
+		'ossnvault:setup:mismatch'         => 'PIN-கள் பொருந்தவில்லை. இரண்டு புலங்களிலும் ஒரே PIN-ஐ உள்ளிடவும்.',
+		'ossnvault:setup:short'            => 'உங்கள் பெட்டக PIN-க்கு குறைந்தது 4 எழுத்துகளை உள்ளிடவும்.',
+		'ossnvault:setup:error'            => 'பெட்டகத்தை துவக்க இயலவில்லை.',
+		'ossnvault:unlock:heading'         => 'பெட்டகம் பூட்டப்பட்டுள்ளது',
+		'ossnvault:unlock:subheading'      => 'சேமித்த பதிவுகளை மறைகுறி நீக்கிப் பார்க்க உங்கள் பெட்டக PIN அல்லது கடவுச்சொற்றொடரை உள்ளிடவும்.',
+		'ossnvault:unlock:pin'             => 'பெட்டக PIN அல்லது கடவுச்சொற்றொடரை உள்ளிடவும்',
+		'ossnvault:unlock:btn'             => 'பெட்டகத்தைத் திற',
+		'ossnvault:unlock:wrong'           => 'பெட்டக PIN தவறானது. மீண்டும் முயலவும்.',
+		'ossnvault:https:warning'          => 'பெட்டக உருப்படிகளைக் குறியாக்கவும் மறைகுறி நீக்கவும் Web Crypto API-க்கு பாதுகாப்பான HTTPS இணைப்பு (அல்லது localhost) தேவை.',
+		'ossnvault:lock'                   => 'பூட்டு',
+		'ossnvault:export'                 => 'CSV ஏற்றுமதி',
+		'ossnvault:export:confirm'         => 'உங்கள் பெட்டக உருப்படிகள் உங்கள் உலாவியில் உள்ளூரிலேயே மறைகுறி நீக்கப்பட்டு எளிய உரை CSV கோப்பாகப் பதிவிறக்கப்படும். கோப்பைப் பாதுகாப்பாக வைத்து, முடிந்ததும் நீக்கிவிடவும். தொடரவா?',
+		'ossnvault:add:toggle'             => 'புதிய உருப்படி',
+		'ossnvault:add'                    => 'பெட்டகத்தில் சேமி',
+		'ossnvault:title:placeholder'      => 'தலைப்பு / சேவையின் பெயர் * (எ.கா. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'பயனர்பெயர், மின்னஞ்சல் அல்லது URL (விருப்பத்தேர்வு)',
+		'ossnvault:secret:placeholder'     => 'கடவுச்சொல், PIN அல்லது ரகசிய விசை *',
+		'ossnvault:tags:placeholder'       => 'குறிச்சொற்கள் (தட்டச்சு செய்து Enter அல்லது கமா அழுத்தவும், எ.கா. வேலை, வங்கி, 2fa)',
+		'ossnvault:note:placeholder'       => 'கூடுதல் விவரங்கள், மீட்புக் குறியீடுகள் அல்லது பாதுகாப்புக் குறிப்புகள் (குறியாக்கப்பட்டவை, விருப்பத்தேர்வு)...',
+		'ossnvault:generate'               => 'வலுவான கடவுச்சொல்லை உருவாக்கு',
+		'ossnvault:search:placeholder'     => 'தலைப்பு, பயனர்பெயர் அல்லது குறிச்சொல் மூலம் தேடு...',
+		'ossnvault:filter:all'             => 'அனைத்தும்',
+		'ossnvault:filter:favorites'       => 'பிடித்தவை',
+		'ossnvault:copy:secret'            => 'கடவுச்சொல்லை நகலெடு',
+		'ossnvault:copy:username'          => 'பயனர்பெயரை நகலெடு',
+		'ossnvault:copied'                 => 'நகலெடுக்கப்பட்டது!',
+		'ossnvault:reveal'                 => 'காட்டு',
+		'ossnvault:hide'                   => 'மறை',
+		'ossnvault:has:notes'              => 'குறியாக்கப்பட்ட குறிப்புகள்',
+		'ossnvault:favorite'               => 'பிடித்தது',
+		'ossnvault:edit'                   => 'திருத்து',
+		'ossnvault:save'                   => 'மாற்றங்களைச் சேமி',
+		'ossnvault:cancel'                 => 'ரத்துசெய்',
+		'ossnvault:delete'                 => 'நீக்கு',
+		'ossnvault:reset:link'             => 'PIN மறந்துவிட்டதா? பெட்டகத்தை மீட்டமைத்து அழி',
+		'ossnvault:reset:confirm'          => 'புதிய PIN அமைக்க, இது உங்கள் பெட்டகத்திலுள்ள அனைத்து குறியாக்கப்பட்ட உருப்படிகளையும் நிரந்தரமாக நீக்கும். தொடரவா?',
+		'ossnvault:empty'                  => 'உங்கள் பெட்டகம் காலியாக உள்ளது. உங்கள் முதல் குறியாக்கப்பட்ட பதிவைச் சேமிக்க மேலே உள்ள "புதிய உருப்படி" என்பதைக் கிளிக் செய்யவும்.',
+		'ossnvault:add:error'              => 'உருப்படியைச் சேமிக்க இயலவில்லை. தலைப்பையும் ரகசியத்தையும் உள்ளிடவும்.',
+		'ossnvault:edit:error'             => 'உருப்படியைப் புதுப்பிக்க இயலவில்லை.',
+		'ossnvault:delete:error'           => 'உருப்படியை நீக்க இயலவில்லை.',
+		'ossnvault:reset:title'            => 'பெட்டகத்தை மீட்டமைத்து அழிக்கவா?',
+		'ossnvault:reset:confirm:btn'      => 'ஆம், பெட்டகத்தை மீட்டமை',
+		'ossnvault:export:title'           => 'குறியாக்கம் செய்யப்படாத CSV-ஐ ஏற்றுமதி செய்யவா?',
+		'ossnvault:export:confirm:btn'     => 'CSV பதிவிறக்கு',
+);
+ossn_register_languages('ta', $ta);

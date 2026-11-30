@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$id = array(
+		'ossnvault:menu'                   => 'Brankas',
+		'ossnvault:title'                  => 'Brankas',
+		'ossnvault:subtitle:items'         => 'item',
+		'ossnvault:subtitle:encrypted'     => 'Dienkripsi ujung-ke-ujung di browser (AES-256)',
+		'ossnvault:privacy:badge'          => 'Enkripsi Zero-Knowledge',
+		'ossnvault:privacy:note:setup'     => 'Rahasia Anda dienkripsi langsung di browser menggunakan AES-256 sebelum disimpan. PIN Brankas Anda tidak pernah meninggalkan perangkat Anda—artinya baik administrator situs maupun staf server tidak dapat melihat entri Anda. Harap simpan salinan PIN Anda dengan aman, karena PIN yang terlupa tidak dapat diatur ulang tanpa mengosongkan brankas.',
+		'ossnvault:privacy:note:unlock'    => 'Dilindungi dengan enkripsi AES-256 sisi klien. PIN Brankas Anda diproses secara lokal di browser dan tidak pernah dikirim ke atau disimpan di server.',
+		'ossnvault:privacy:note:banner'    => 'Enkripsi AES-256 sisi klien aktif — rahasia dan catatan hanya didekripsi di browser Anda.',
+		'ossnvault:setup:heading'          => 'Buat PIN / Frasa Sandi Brankas Anda',
+		'ossnvault:setup:subheading'       => 'Pilih PIN atau frasa sandi pribadi (minimal 4 karakter) untuk mengunci dan mengenkripsi brankas Anda.',
+		'ossnvault:setup:pin'              => 'Masukkan PIN atau Frasa Sandi Brankas',
+		'ossnvault:setup:confirm'          => 'Konfirmasi PIN atau Frasa Sandi Brankas',
+		'ossnvault:setup:btn'              => 'Buat & Buka Brankas',
+		'ossnvault:setup:mismatch'         => 'PIN tidak cocok. Silakan masukkan PIN yang sama di kedua kolom.',
+		'ossnvault:setup:short'            => 'Silakan masukkan minimal 4 karakter untuk PIN Brankas Anda.',
+		'ossnvault:setup:error'            => 'Tidak dapat menginisialisasi brankas.',
+		'ossnvault:unlock:heading'         => 'Brankas Terkunci',
+		'ossnvault:unlock:subheading'      => 'Masukkan PIN atau frasa sandi Brankas Anda untuk mendekripsi dan melihat entri yang tersimpan.',
+		'ossnvault:unlock:pin'             => 'Masukkan PIN atau Frasa Sandi Brankas',
+		'ossnvault:unlock:btn'             => 'Buka Brankas',
+		'ossnvault:unlock:wrong'           => 'PIN Brankas salah. Silakan coba lagi.',
+		'ossnvault:https:warning'          => 'Web Crypto API memerlukan koneksi HTTPS yang aman (atau localhost) untuk mengenkripsi dan mendekripsi item brankas.',
+		'ossnvault:lock'                   => 'Kunci',
+		'ossnvault:export'                 => 'Ekspor CSV',
+		'ossnvault:export:confirm'         => 'Item brankas Anda akan didekripsi secara lokal di browser dan diunduh sebagai file CSV teks biasa. Simpan file dengan aman dan hapus setelah selesai. Lanjutkan?',
+		'ossnvault:add:toggle'             => 'Item Baru',
+		'ossnvault:add'                    => 'Simpan ke Brankas',
+		'ossnvault:title:placeholder'      => 'Judul / Nama Layanan * (mis. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Nama pengguna, email, atau URL (opsional)',
+		'ossnvault:secret:placeholder'     => 'Kata sandi, PIN, atau kunci rahasia *',
+		'ossnvault:tags:placeholder'       => 'Tag (ketik lalu tekan Enter atau koma, mis. kerja, bank, 2fa)',
+		'ossnvault:note:placeholder'       => 'Detail tambahan, kode pemulihan, atau catatan keamanan (terenkripsi, opsional)...',
+		'ossnvault:generate'               => 'Buat Kata Sandi Kuat',
+		'ossnvault:search:placeholder'     => 'Cari berdasarkan judul, nama pengguna, atau tag...',
+		'ossnvault:filter:all'             => 'Semua',
+		'ossnvault:filter:favorites'       => 'Favorit',
+		'ossnvault:copy:secret'            => 'Salin Kata Sandi',
+		'ossnvault:copy:username'          => 'Salin Nama Pengguna',
+		'ossnvault:copied'                 => 'Disalin!',
+		'ossnvault:reveal'                 => 'Tampilkan',
+		'ossnvault:hide'                   => 'Sembunyikan',
+		'ossnvault:has:notes'              => 'Catatan terenkripsi',
+		'ossnvault:favorite'               => 'Favorit',
+		'ossnvault:edit'                   => 'Edit',
+		'ossnvault:save'                   => 'Simpan Perubahan',
+		'ossnvault:cancel'                 => 'Batal',
+		'ossnvault:delete'                 => 'Hapus',
+		'ossnvault:reset:link'             => 'Lupa PIN? Atur Ulang & Kosongkan Brankas',
+		'ossnvault:reset:confirm'          => 'Ini akan menghapus permanen semua item terenkripsi di brankas Anda agar Anda dapat mengatur PIN baru. Lanjutkan?',
+		'ossnvault:empty'                  => 'Brankas Anda kosong. Klik "Item Baru" di atas untuk menyimpan entri terenkripsi pertama Anda.',
+		'ossnvault:add:error'              => 'Tidak dapat menyimpan item. Silakan masukkan judul dan rahasia.',
+		'ossnvault:edit:error'             => 'Tidak dapat memperbarui item.',
+		'ossnvault:delete:error'           => 'Tidak dapat menghapus item.',
+		'ossnvault:reset:title'            => 'Atur Ulang & Kosongkan Brankas?',
+		'ossnvault:reset:confirm:btn'      => 'Ya, Atur Ulang Brankas',
+		'ossnvault:export:title'           => 'Ekspor CSV Tidak Terenkripsi?',
+		'ossnvault:export:confirm:btn'     => 'Unduh CSV',
+);
+ossn_register_languages('id', $id);

@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$eo = array(
+		'ossnvault:menu'                   => 'Trezorejo',
+		'ossnvault:title'                  => 'Trezorejo',
+		'ossnvault:subtitle:items'         => 'eroj',
+		'ossnvault:subtitle:encrypted'     => 'Fin-al-fine ĉifrita en la retumilo (AES-256)',
+		'ossnvault:privacy:badge'          => 'Nul-scia ĉifrado',
+		'ossnvault:privacy:note:setup'     => 'Viaj sekretoj estas ĉifritaj rekte en via retumilo per AES-256 antaŭ konservado. Via PIN de la trezorejo neniam forlasas vian aparaton – tio signifas, ke nek la retejestro nek la servila personaro povas vidi viajn enskribojn. Bonvolu konservi sekuran kopion de via PIN, ĉar forgesitaj PIN-oj ne povas esti restarigitaj sen malplenigo de la trezorejo.',
+		'ossnvault:privacy:note:unlock'    => 'Protektita per klient-flanka AES-256-ĉifrado. Via PIN de la trezorejo estas prilaborata loke en via retumilo kaj neniam estas sendata al la servilo nek konservata sur ĝi.',
+		'ossnvault:privacy:note:banner'    => 'Klient-flanka AES-256-ĉifrado estas aktiva – sekretoj kaj notoj estas deĉifrataj nur en via retumilo.',
+		'ossnvault:setup:heading'          => 'Kreu vian PIN / pasfrazon de la trezorejo',
+		'ossnvault:setup:subheading'       => 'Elektu personan PIN aŭ pasfrazon (almenaŭ 4 signoj) por ŝlosi kaj ĉifri vian trezorejon.',
+		'ossnvault:setup:pin'              => 'Enigu PIN aŭ pasfrazon de la trezorejo',
+		'ossnvault:setup:confirm'          => 'Konfirmu PIN aŭ pasfrazon de la trezorejo',
+		'ossnvault:setup:btn'              => 'Krei kaj malŝlosi trezorejon',
+		'ossnvault:setup:mismatch'         => 'La PIN-oj ne kongruas. Bonvolu enigi la saman PIN en ambaŭ kampoj.',
+		'ossnvault:setup:short'            => 'Bonvolu enigi almenaŭ 4 signojn por via PIN de la trezorejo.',
+		'ossnvault:setup:error'            => 'Ne eblas pretigi la trezorejon.',
+		'ossnvault:unlock:heading'         => 'Trezorejo ŝlosita',
+		'ossnvault:unlock:subheading'      => 'Enigu vian PIN aŭ pasfrazon de la trezorejo por deĉifri kaj vidi viajn konservitajn enskribojn.',
+		'ossnvault:unlock:pin'             => 'Enigu PIN aŭ pasfrazon de la trezorejo',
+		'ossnvault:unlock:btn'             => 'Malŝlosi trezorejon',
+		'ossnvault:unlock:wrong'           => 'Malĝusta PIN de la trezorejo. Bonvolu provi denove.',
+		'ossnvault:https:warning'          => 'La Web Crypto API postulas sekuran HTTPS-konekton (aŭ localhost) por ĉifri kaj deĉifri erojn de la trezorejo.',
+		'ossnvault:lock'                   => 'Ŝlosi',
+		'ossnvault:export'                 => 'Eksporti CSV',
+		'ossnvault:export:confirm'         => 'Viaj eroj de la trezorejo estos deĉifritaj loke en via retumilo kaj elŝutitaj kiel simpla-teksta CSV-dosiero. Konservu la dosieron sekure kaj forigu ĝin kiam vi finos. Ĉu daŭrigi?',
+		'ossnvault:add:toggle'             => 'Nova ero',
+		'ossnvault:add'                    => 'Konservi en trezorejo',
+		'ossnvault:title:placeholder'      => 'Titolo / Nomo de servo * (ekz. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Uzantnomo, retpoŝto aŭ URL (laŭvole)',
+		'ossnvault:secret:placeholder'     => 'Pasvorto, PIN aŭ sekreta ŝlosilo *',
+		'ossnvault:tags:placeholder'       => 'Etikedoj (tajpu kaj premu Enter aŭ komon, ekz. laboro, banko, 2fa)',
+		'ossnvault:note:placeholder'       => 'Pliaj detaloj, restarigaj kodoj aŭ sekurecaj notoj (ĉifritaj, laŭvole)...',
+		'ossnvault:generate'               => 'Generi fortan pasvorton',
+		'ossnvault:search:placeholder'     => 'Serĉi laŭ titolo, uzantnomo aŭ etikedo...',
+		'ossnvault:filter:all'             => 'Ĉiuj',
+		'ossnvault:filter:favorites'       => 'Favoratoj',
+		'ossnvault:copy:secret'            => 'Kopii pasvorton',
+		'ossnvault:copy:username'          => 'Kopii uzantnomon',
+		'ossnvault:copied'                 => 'Kopiite!',
+		'ossnvault:reveal'                 => 'Montri',
+		'ossnvault:hide'                   => 'Kaŝi',
+		'ossnvault:has:notes'              => 'Ĉifritaj notoj',
+		'ossnvault:favorite'               => 'Favorato',
+		'ossnvault:edit'                   => 'Redakti',
+		'ossnvault:save'                   => 'Konservi ŝanĝojn',
+		'ossnvault:cancel'                 => 'Nuligi',
+		'ossnvault:delete'                 => 'Forigi',
+		'ossnvault:reset:link'             => 'Forgesis PIN? Restarigi kaj malplenigi trezorejon',
+		'ossnvault:reset:confirm'          => 'Ĉi tio por ĉiam forigos ĉiujn ĉifritajn erojn en via trezorejo por ke vi povu agordi novan PIN. Ĉu daŭrigi?',
+		'ossnvault:empty'                  => 'Via trezorejo estas malplena. Klaku "Nova ero" supre por konservi vian unuan ĉifritan enskribon.',
+		'ossnvault:add:error'              => 'Ne eblis konservi la eron. Bonvolu enigi titolon kaj sekreton.',
+		'ossnvault:edit:error'             => 'Ne eblis ĝisdatigi la eron.',
+		'ossnvault:delete:error'           => 'Ne eblis forigi la eron.',
+		'ossnvault:reset:title'            => 'Restarigi kaj malplenigi trezorejon?',
+		'ossnvault:reset:confirm:btn'      => 'Jes, restarigi trezorejon',
+		'ossnvault:export:title'           => 'Eksporti neĉifritan CSV?',
+		'ossnvault:export:confirm:btn'     => 'Elŝuti CSV',
+);
+ossn_register_languages('eo', $eo);

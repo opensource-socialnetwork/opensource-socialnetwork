@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$ja = array(
+		'ossnvault:menu'                   => '金庫',
+		'ossnvault:title'                  => '金庫',
+		'ossnvault:subtitle:items'         => '件',
+		'ossnvault:subtitle:encrypted'     => 'ブラウザでのエンドツーエンド暗号化 (AES-256)',
+		'ossnvault:privacy:badge'          => 'ゼロ知識暗号化',
+		'ossnvault:privacy:note:setup'     => '機密情報は、保存前にブラウザ内で直接 AES-256 により暗号化されます。金庫のPINはお使いのデバイスから外部に出ることはなく、サイト管理者やサーバー担当者もエントリーを閲覧できません。忘れたPINは金庫を消去しない限りリセットできないため、PINの控えを安全な場所に保管してください。',
+		'ossnvault:privacy:note:unlock'    => 'クライアント側の AES-256 暗号化で保護されています。金庫のPINはブラウザ内でローカルに処理され、サーバーへ送信・保存されることはありません。',
+		'ossnvault:privacy:note:banner'    => 'クライアント側の AES-256 暗号化が有効です。機密情報とメモはブラウザ内でのみ復号されます。',
+		'ossnvault:setup:heading'          => '金庫のPIN／パスフレーズを作成',
+		'ossnvault:setup:subheading'       => '金庫をロックして暗号化するための、個人用のPINまたはパスフレーズ（4文字以上）を設定してください。',
+		'ossnvault:setup:pin'              => '金庫のPINまたはパスフレーズを入力',
+		'ossnvault:setup:confirm'          => '金庫のPINまたはパスフレーズを再入力',
+		'ossnvault:setup:btn'              => '金庫を作成してロック解除',
+		'ossnvault:setup:mismatch'         => 'PINが一致しません。両方の欄に同じPINを入力してください。',
+		'ossnvault:setup:short'            => '金庫のPINは4文字以上で入力してください。',
+		'ossnvault:setup:error'            => '金庫を初期化できません。',
+		'ossnvault:unlock:heading'         => '金庫はロックされています',
+		'ossnvault:unlock:subheading'      => '保存されたエントリーを復号して表示するには、金庫のPINまたはパスフレーズを入力してください。',
+		'ossnvault:unlock:pin'             => '金庫のPINまたはパスフレーズを入力',
+		'ossnvault:unlock:btn'             => '金庫のロックを解除',
+		'ossnvault:unlock:wrong'           => '金庫のPINが正しくありません。もう一度お試しください。',
+		'ossnvault:https:warning'          => '金庫の項目を暗号化・復号するには、Web Crypto API に安全な HTTPS 接続（または localhost）が必要です。',
+		'ossnvault:lock'                   => 'ロック',
+		'ossnvault:export'                 => 'CSVをエクスポート',
+		'ossnvault:export:confirm'         => '金庫の項目はブラウザ内でローカルに復号され、平文のCSVファイルとしてダウンロードされます。ファイルは安全に保管し、使い終わったら削除してください。続行しますか？',
+		'ossnvault:add:toggle'             => '新規項目',
+		'ossnvault:add'                    => '金庫に保存',
+		'ossnvault:title:placeholder'      => 'タイトル / サービス名 *（例: Gmail、Server Root）',
+		'ossnvault:username:placeholder'   => 'ユーザー名、メール、またはURL（任意）',
+		'ossnvault:secret:placeholder'     => 'パスワード、PIN、またはシークレットキー *',
+		'ossnvault:tags:placeholder'       => 'タグ（入力してEnterまたはカンマを押す。例: 仕事、銀行、2fa）',
+		'ossnvault:note:placeholder'       => '追加の詳細、リカバリーコード、セキュリティメモ（暗号化・任意）...',
+		'ossnvault:generate'               => '強力なパスワードを生成',
+		'ossnvault:search:placeholder'     => 'タイトル、ユーザー名、タグで検索...',
+		'ossnvault:filter:all'             => 'すべて',
+		'ossnvault:filter:favorites'       => 'お気に入り',
+		'ossnvault:copy:secret'            => 'パスワードをコピー',
+		'ossnvault:copy:username'          => 'ユーザー名をコピー',
+		'ossnvault:copied'                 => 'コピーしました！',
+		'ossnvault:reveal'                 => '表示',
+		'ossnvault:hide'                   => '非表示',
+		'ossnvault:has:notes'              => '暗号化されたメモ',
+		'ossnvault:favorite'               => 'お気に入り',
+		'ossnvault:edit'                   => '編集',
+		'ossnvault:save'                   => '変更を保存',
+		'ossnvault:cancel'                 => 'キャンセル',
+		'ossnvault:delete'                 => '削除',
+		'ossnvault:reset:link'             => 'PINを忘れましたか？金庫をリセットして消去',
+		'ossnvault:reset:confirm'          => '金庫内の暗号化された項目がすべて完全に削除され、新しいPINを設定できるようになります。続行しますか？',
+		'ossnvault:empty'                  => '金庫は空です。上の「新規項目」をクリックして、最初の暗号化エントリーを保存しましょう。',
+		'ossnvault:add:error'              => '項目を保存できませんでした。タイトルとシークレットを入力してください。',
+		'ossnvault:edit:error'             => '項目を更新できませんでした。',
+		'ossnvault:delete:error'           => '項目を削除できませんでした。',
+		'ossnvault:reset:title'            => '金庫をリセットして消去しますか？',
+		'ossnvault:reset:confirm:btn'      => 'はい、金庫をリセット',
+		'ossnvault:export:title'           => '暗号化されていないCSVをエクスポートしますか？',
+		'ossnvault:export:confirm:btn'     => 'CSVをダウンロード',
+);
+ossn_register_languages('ja', $ja);

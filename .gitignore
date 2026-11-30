@@ -41,6 +41,7 @@ error_log
 !/components/OssnExpenses
 !/components/OssnTodos
 !/components/OssnAddressBook
+!/components/OssnVault
 
 #do not ignore config files
 !/.scrutinizer.yml

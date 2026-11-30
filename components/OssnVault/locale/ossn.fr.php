@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$fr = array(
+		'ossnvault:menu'                   => 'Coffre-fort',
+		'ossnvault:title'                  => 'Coffre-fort',
+		'ossnvault:subtitle:items'         => 'éléments',
+		'ossnvault:subtitle:encrypted'     => 'Chiffrement de bout en bout dans le navigateur (AES-256)',
+		'ossnvault:privacy:badge'          => 'Chiffrement à connaissance nulle',
+		'ossnvault:privacy:note:setup'     => 'Vos secrets sont chiffrés directement dans votre navigateur avec AES-256 avant l\'enregistrement. Votre code PIN du coffre-fort ne quitte jamais votre appareil, ce qui signifie que ni l\'administrateur du site ni le personnel du serveur ne peuvent consulter vos entrées. Conservez une copie sécurisée de votre PIN, car un PIN oublié ne peut pas être réinitialisé sans vider le coffre-fort.',
+		'ossnvault:privacy:note:unlock'    => 'Protégé par un chiffrement AES-256 côté client. Votre PIN du coffre-fort est traité localement dans votre navigateur et n\'est jamais transmis ni stocké sur le serveur.',
+		'ossnvault:privacy:note:banner'    => 'Le chiffrement AES-256 côté client est actif : les secrets et les notes ne sont déchiffrés que dans votre navigateur.',
+		'ossnvault:setup:heading'          => 'Créez votre PIN / phrase secrète du coffre-fort',
+		'ossnvault:setup:subheading'       => 'Choisissez un PIN ou une phrase secrète personnelle (au moins 4 caractères) pour verrouiller et chiffrer votre coffre-fort.',
+		'ossnvault:setup:pin'              => 'Saisissez le PIN ou la phrase secrète du coffre-fort',
+		'ossnvault:setup:confirm'          => 'Confirmez le PIN ou la phrase secrète du coffre-fort',
+		'ossnvault:setup:btn'              => 'Créer et déverrouiller le coffre-fort',
+		'ossnvault:setup:mismatch'         => 'Les PIN ne correspondent pas. Veuillez saisir le même PIN dans les deux champs.',
+		'ossnvault:setup:short'            => 'Veuillez saisir au moins 4 caractères pour votre PIN du coffre-fort.',
+		'ossnvault:setup:error'            => 'Impossible d\'initialiser le coffre-fort.',
+		'ossnvault:unlock:heading'         => 'Coffre-fort verrouillé',
+		'ossnvault:unlock:subheading'      => 'Saisissez votre PIN ou phrase secrète pour déchiffrer et consulter vos entrées enregistrées.',
+		'ossnvault:unlock:pin'             => 'Saisissez le PIN ou la phrase secrète du coffre-fort',
+		'ossnvault:unlock:btn'             => 'Déverrouiller le coffre-fort',
+		'ossnvault:unlock:wrong'           => 'PIN du coffre-fort incorrect. Veuillez réessayer.',
+		'ossnvault:https:warning'          => 'L\'API Web Crypto nécessite une connexion HTTPS sécurisée (ou localhost) pour chiffrer et déchiffrer les éléments du coffre-fort.',
+		'ossnvault:lock'                   => 'Verrouiller',
+		'ossnvault:export'                 => 'Exporter en CSV',
+		'ossnvault:export:confirm'         => 'Les éléments de votre coffre-fort seront déchiffrés localement dans votre navigateur et téléchargés sous forme de fichier CSV en clair. Conservez le fichier en lieu sûr et supprimez-le une fois terminé. Continuer ?',
+		'ossnvault:add:toggle'             => 'Nouvel élément',
+		'ossnvault:add'                    => 'Enregistrer dans le coffre-fort',
+		'ossnvault:title:placeholder'      => 'Titre / Nom du service * (ex. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Nom d\'utilisateur, e-mail ou URL (facultatif)',
+		'ossnvault:secret:placeholder'     => 'Mot de passe, PIN ou clé secrète *',
+		'ossnvault:tags:placeholder'       => 'Étiquettes (saisissez puis appuyez sur Entrée ou virgule, ex. travail, banque, 2fa)',
+		'ossnvault:note:placeholder'       => 'Détails supplémentaires, codes de récupération ou notes de sécurité (chiffrés, facultatif)...',
+		'ossnvault:generate'               => 'Générer un mot de passe fort',
+		'ossnvault:search:placeholder'     => 'Rechercher par titre, nom d\'utilisateur ou étiquette...',
+		'ossnvault:filter:all'             => 'Tous',
+		'ossnvault:filter:favorites'       => 'Favoris',
+		'ossnvault:copy:secret'            => 'Copier le mot de passe',
+		'ossnvault:copy:username'          => 'Copier le nom d\'utilisateur',
+		'ossnvault:copied'                 => 'Copié !',
+		'ossnvault:reveal'                 => 'Afficher',
+		'ossnvault:hide'                   => 'Masquer',
+		'ossnvault:has:notes'              => 'Notes chiffrées',
+		'ossnvault:favorite'               => 'Favori',
+		'ossnvault:edit'                   => 'Modifier',
+		'ossnvault:save'                   => 'Enregistrer les modifications',
+		'ossnvault:cancel'                 => 'Annuler',
+		'ossnvault:delete'                 => 'Supprimer',
+		'ossnvault:reset:link'             => 'PIN oublié ? Réinitialiser et vider le coffre-fort',
+		'ossnvault:reset:confirm'          => 'Cela supprimera définitivement tous les éléments chiffrés de votre coffre-fort afin que vous puissiez définir un nouveau PIN. Continuer ?',
+		'ossnvault:empty'                  => 'Votre coffre-fort est vide. Cliquez sur « Nouvel élément » ci-dessus pour enregistrer votre première entrée chiffrée.',
+		'ossnvault:add:error'              => 'Impossible d\'enregistrer l\'élément. Veuillez saisir un titre et un secret.',
+		'ossnvault:edit:error'             => 'Impossible de mettre à jour l\'élément.',
+		'ossnvault:delete:error'           => 'Impossible de supprimer l\'élément.',
+		'ossnvault:reset:title'            => 'Réinitialiser et vider le coffre-fort ?',
+		'ossnvault:reset:confirm:btn'      => 'Oui, réinitialiser le coffre-fort',
+		'ossnvault:export:title'           => 'Exporter un CSV non chiffré ?',
+		'ossnvault:export:confirm:btn'     => 'Télécharger le CSV',
+);
+ossn_register_languages('fr', $fr);

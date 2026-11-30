@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$ru = array(
+		'ossnvault:menu'                   => 'Хранилище',
+		'ossnvault:title'                  => 'Хранилище',
+		'ossnvault:subtitle:items'         => 'элементов',
+		'ossnvault:subtitle:encrypted'     => 'Сквозное шифрование в браузере (AES-256)',
+		'ossnvault:privacy:badge'          => 'Шифрование с нулевым разглашением',
+		'ossnvault:privacy:note:setup'     => 'Ваши секреты шифруются непосредственно в браузере с помощью AES-256 перед сохранением. PIN-код хранилища никогда не покидает ваше устройство — это означает, что ни администратор сайта, ни персонал сервера не могут просматривать ваши записи. Сохраните резервную копию PIN-кода в надёжном месте: забытый PIN-код нельзя сбросить без очистки хранилища.',
+		'ossnvault:privacy:note:unlock'    => 'Защищено шифрованием AES-256 на стороне клиента. PIN-код хранилища обрабатывается локально в вашем браузере и никогда не передаётся и не хранится на сервере.',
+		'ossnvault:privacy:note:banner'    => 'Шифрование AES-256 на стороне клиента включено — секреты и заметки расшифровываются только в вашем браузере.',
+		'ossnvault:setup:heading'          => 'Создайте PIN-код / парольную фразу хранилища',
+		'ossnvault:setup:subheading'       => 'Выберите личный PIN-код или парольную фразу (не менее 4 символов) для блокировки и шифрования хранилища.',
+		'ossnvault:setup:pin'              => 'Введите PIN-код или парольную фразу хранилища',
+		'ossnvault:setup:confirm'          => 'Подтвердите PIN-код или парольную фразу хранилища',
+		'ossnvault:setup:btn'              => 'Создать и разблокировать хранилище',
+		'ossnvault:setup:mismatch'         => 'PIN-коды не совпадают. Введите одинаковый PIN-код в оба поля.',
+		'ossnvault:setup:short'            => 'Введите не менее 4 символов для PIN-кода хранилища.',
+		'ossnvault:setup:error'            => 'Не удалось инициализировать хранилище.',
+		'ossnvault:unlock:heading'         => 'Хранилище заблокировано',
+		'ossnvault:unlock:subheading'      => 'Введите PIN-код или парольную фразу хранилища, чтобы расшифровать и просмотреть сохранённые записи.',
+		'ossnvault:unlock:pin'             => 'Введите PIN-код или парольную фразу хранилища',
+		'ossnvault:unlock:btn'             => 'Разблокировать хранилище',
+		'ossnvault:unlock:wrong'           => 'Неверный PIN-код хранилища. Попробуйте ещё раз.',
+		'ossnvault:https:warning'          => 'Для шифрования и расшифровки элементов хранилища Web Crypto API требует защищённого HTTPS-соединения (или localhost).',
+		'ossnvault:lock'                   => 'Заблокировать',
+		'ossnvault:export'                 => 'Экспорт в CSV',
+		'ossnvault:export:confirm'         => 'Элементы хранилища будут расшифрованы локально в вашем браузере и загружены как CSV-файл в открытом виде. Храните файл в безопасном месте и удалите его после использования. Продолжить?',
+		'ossnvault:add:toggle'             => 'Новый элемент',
+		'ossnvault:add'                    => 'Сохранить в хранилище',
+		'ossnvault:title:placeholder'      => 'Название / Имя сервиса * (напр. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Имя пользователя, e-mail или URL (необязательно)',
+		'ossnvault:secret:placeholder'     => 'Пароль, PIN-код или секретный ключ *',
+		'ossnvault:tags:placeholder'       => 'Теги (введите и нажмите Enter или запятую, напр. работа, банк, 2fa)',
+		'ossnvault:note:placeholder'       => 'Дополнительные сведения, коды восстановления или заметки по безопасности (зашифровано, необязательно)...',
+		'ossnvault:generate'               => 'Сгенерировать надёжный пароль',
+		'ossnvault:search:placeholder'     => 'Поиск по названию, имени пользователя или тегу...',
+		'ossnvault:filter:all'             => 'Все',
+		'ossnvault:filter:favorites'       => 'Избранные',
+		'ossnvault:copy:secret'            => 'Копировать пароль',
+		'ossnvault:copy:username'          => 'Копировать имя пользователя',
+		'ossnvault:copied'                 => 'Скопировано!',
+		'ossnvault:reveal'                 => 'Показать',
+		'ossnvault:hide'                   => 'Скрыть',
+		'ossnvault:has:notes'              => 'Зашифрованные заметки',
+		'ossnvault:favorite'               => 'Избранное',
+		'ossnvault:edit'                   => 'Редактировать',
+		'ossnvault:save'                   => 'Сохранить изменения',
+		'ossnvault:cancel'                 => 'Отмена',
+		'ossnvault:delete'                 => 'Удалить',
+		'ossnvault:reset:link'             => 'Забыли PIN-код? Сбросить и очистить хранилище',
+		'ossnvault:reset:confirm'          => 'Все зашифрованные элементы в хранилище будут удалены безвозвратно, чтобы вы могли задать новый PIN-код. Продолжить?',
+		'ossnvault:empty'                  => 'Ваше хранилище пусто. Нажмите «Новый элемент» выше, чтобы сохранить первую зашифрованную запись.',
+		'ossnvault:add:error'              => 'Не удалось сохранить элемент. Введите название и секрет.',
+		'ossnvault:edit:error'             => 'Не удалось обновить элемент.',
+		'ossnvault:delete:error'           => 'Не удалось удалить элемент.',
+		'ossnvault:reset:title'            => 'Сбросить и очистить хранилище?',
+		'ossnvault:reset:confirm:btn'      => 'Да, сбросить хранилище',
+		'ossnvault:export:title'           => 'Экспортировать незашифрованный CSV?',
+		'ossnvault:export:confirm:btn'     => 'Скачать CSV',
+);
+ossn_register_languages('ru', $ru);

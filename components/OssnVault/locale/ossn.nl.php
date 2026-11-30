@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$nl = array(
+		'ossnvault:menu'                   => 'Kluis',
+		'ossnvault:title'                  => 'Kluis',
+		'ossnvault:subtitle:items'         => 'items',
+		'ossnvault:subtitle:encrypted'     => 'End-to-end versleuteld in de browser (AES-256)',
+		'ossnvault:privacy:badge'          => 'Zero-knowledge-versleuteling',
+		'ossnvault:privacy:note:setup'     => 'Uw geheimen worden vóór het opslaan rechtstreeks in uw browser versleuteld met AES-256. Uw kluispincode verlaat nooit uw apparaat, wat betekent dat noch de sitebeheerder noch het serverpersoneel uw items kan bekijken. Bewaar een veilige kopie van uw pincode, want een vergeten pincode kan niet worden gereset zonder de kluis te wissen.',
+		'ossnvault:privacy:note:unlock'    => 'Beveiligd met AES-256-versleuteling aan de clientzijde. Uw kluispincode wordt lokaal in uw browser verwerkt en wordt nooit naar de server verzonden of daar opgeslagen.',
+		'ossnvault:privacy:note:banner'    => 'AES-256-versleuteling aan de clientzijde is actief: geheimen en notities worden alleen in uw browser ontsleuteld.',
+		'ossnvault:setup:heading'          => 'Maak uw kluispincode / wachtzin aan',
+		'ossnvault:setup:subheading'       => 'Kies een persoonlijke pincode of wachtzin (minstens 4 tekens) om uw kluis te vergrendelen en te versleutelen.',
+		'ossnvault:setup:pin'              => 'Voer kluispincode of wachtzin in',
+		'ossnvault:setup:confirm'          => 'Bevestig kluispincode of wachtzin',
+		'ossnvault:setup:btn'              => 'Kluis aanmaken en ontgrendelen',
+		'ossnvault:setup:mismatch'         => 'De pincodes komen niet overeen. Voer in beide velden dezelfde pincode in.',
+		'ossnvault:setup:short'            => 'Voer minstens 4 tekens in voor uw kluispincode.',
+		'ossnvault:setup:error'            => 'Kan de kluis niet initialiseren.',
+		'ossnvault:unlock:heading'         => 'Kluis vergrendeld',
+		'ossnvault:unlock:subheading'      => 'Voer uw kluispincode of wachtzin in om uw opgeslagen items te ontsleutelen en te bekijken.',
+		'ossnvault:unlock:pin'             => 'Voer kluispincode of wachtzin in',
+		'ossnvault:unlock:btn'             => 'Kluis ontgrendelen',
+		'ossnvault:unlock:wrong'           => 'Onjuiste kluispincode. Probeer het opnieuw.',
+		'ossnvault:https:warning'          => 'De Web Crypto API vereist een beveiligde HTTPS-verbinding (of localhost) om kluisitems te versleutelen en te ontsleutelen.',
+		'ossnvault:lock'                   => 'Vergrendelen',
+		'ossnvault:export'                 => 'CSV exporteren',
+		'ossnvault:export:confirm'         => 'Uw kluisitems worden lokaal in uw browser ontsleuteld en gedownload als een CSV-bestand in platte tekst. Bewaar het bestand veilig en verwijder het wanneer u klaar bent. Doorgaan?',
+		'ossnvault:add:toggle'             => 'Nieuw item',
+		'ossnvault:add'                    => 'Opslaan in kluis',
+		'ossnvault:title:placeholder'      => 'Titel / Servicenaam * (bijv. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Gebruikersnaam, e-mail of URL (optioneel)',
+		'ossnvault:secret:placeholder'     => 'Wachtwoord, pincode of geheime sleutel *',
+		'ossnvault:tags:placeholder'       => 'Tags (typ en druk op Enter of komma, bijv. werk, bank, 2fa)',
+		'ossnvault:note:placeholder'       => 'Aanvullende details, herstelcodes of beveiligingsnotities (versleuteld, optioneel)...',
+		'ossnvault:generate'               => 'Sterk wachtwoord genereren',
+		'ossnvault:search:placeholder'     => 'Zoeken op titel, gebruikersnaam of tag...',
+		'ossnvault:filter:all'             => 'Alle',
+		'ossnvault:filter:favorites'       => 'Favorieten',
+		'ossnvault:copy:secret'            => 'Wachtwoord kopiëren',
+		'ossnvault:copy:username'          => 'Gebruikersnaam kopiëren',
+		'ossnvault:copied'                 => 'Gekopieerd!',
+		'ossnvault:reveal'                 => 'Tonen',
+		'ossnvault:hide'                   => 'Verbergen',
+		'ossnvault:has:notes'              => 'Versleutelde notities',
+		'ossnvault:favorite'               => 'Favoriet',
+		'ossnvault:edit'                   => 'Bewerken',
+		'ossnvault:save'                   => 'Wijzigingen opslaan',
+		'ossnvault:cancel'                 => 'Annuleren',
+		'ossnvault:delete'                 => 'Verwijderen',
+		'ossnvault:reset:link'             => 'Pincode vergeten? Kluis resetten en wissen',
+		'ossnvault:reset:confirm'          => 'Hiermee worden alle versleutelde items in uw kluis permanent verwijderd, zodat u een nieuwe pincode kunt instellen. Doorgaan?',
+		'ossnvault:empty'                  => 'Uw kluis is leeg. Klik hierboven op "Nieuw item" om uw eerste versleutelde item op te slaan.',
+		'ossnvault:add:error'              => 'Kan item niet opslaan. Voer een titel en een geheim in.',
+		'ossnvault:edit:error'             => 'Kan item niet bijwerken.',
+		'ossnvault:delete:error'           => 'Kan item niet verwijderen.',
+		'ossnvault:reset:title'            => 'Kluis resetten en wissen?',
+		'ossnvault:reset:confirm:btn'      => 'Ja, kluis resetten',
+		'ossnvault:export:title'           => 'Onversleutelde CSV exporteren?',
+		'ossnvault:export:confirm:btn'     => 'CSV downloaden',
+);
+ossn_register_languages('nl', $nl);

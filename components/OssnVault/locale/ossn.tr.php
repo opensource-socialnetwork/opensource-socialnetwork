@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$tr = array(
+		'ossnvault:menu'                   => 'Kasa',
+		'ossnvault:title'                  => 'Kasa',
+		'ossnvault:subtitle:items'         => 'öğe',
+		'ossnvault:subtitle:encrypted'     => 'Tarayıcıda uçtan uca şifreli (AES-256)',
+		'ossnvault:privacy:badge'          => 'Sıfır Bilgi Şifrelemesi',
+		'ossnvault:privacy:note:setup'     => 'Sırlarınız kaydedilmeden önce doğrudan tarayıcınızda AES-256 ile şifrelenir. Kasa PIN\'iniz cihazınızdan asla çıkmaz; bu, ne site yöneticisinin ne de sunucu personelinin girdilerinizi görebileceği anlamına gelir. Unutulan PIN\'ler kasa temizlenmeden sıfırlanamayacağından, PIN\'inizin güvenli bir kopyasını saklayın.',
+		'ossnvault:privacy:note:unlock'    => 'İstemci tarafı AES-256 şifrelemesiyle korunur. Kasa PIN\'iniz tarayıcınızda yerel olarak işlenir ve sunucuya asla iletilmez veya sunucuda saklanmaz.',
+		'ossnvault:privacy:note:banner'    => 'İstemci tarafı AES-256 şifrelemesi etkin — sırlar ve notlar yalnızca tarayıcınızda çözülür.',
+		'ossnvault:setup:heading'          => 'Kasa PIN\'inizi / parolanızı oluşturun',
+		'ossnvault:setup:subheading'       => 'Kasanızı kilitlemek ve şifrelemek için kişisel bir PIN veya parola (en az 4 karakter) seçin.',
+		'ossnvault:setup:pin'              => 'Kasa PIN\'ini veya parolasını girin',
+		'ossnvault:setup:confirm'          => 'Kasa PIN\'ini veya parolasını doğrulayın',
+		'ossnvault:setup:btn'              => 'Kasayı Oluştur ve Kilidini Aç',
+		'ossnvault:setup:mismatch'         => 'PIN\'ler eşleşmiyor. Lütfen her iki alana da aynı PIN\'i girin.',
+		'ossnvault:setup:short'            => 'Lütfen Kasa PIN\'iniz için en az 4 karakter girin.',
+		'ossnvault:setup:error'            => 'Kasa başlatılamadı.',
+		'ossnvault:unlock:heading'         => 'Kasa Kilitli',
+		'ossnvault:unlock:subheading'      => 'Kayıtlı girdilerinizi çözmek ve görüntülemek için Kasa PIN\'inizi veya parolanızı girin.',
+		'ossnvault:unlock:pin'             => 'Kasa PIN\'ini veya parolasını girin',
+		'ossnvault:unlock:btn'             => 'Kasanın Kilidini Aç',
+		'ossnvault:unlock:wrong'           => 'Kasa PIN\'i yanlış. Lütfen tekrar deneyin.',
+		'ossnvault:https:warning'          => 'Web Crypto API, kasa öğelerini şifrelemek ve çözmek için güvenli bir HTTPS bağlantısı (veya localhost) gerektirir.',
+		'ossnvault:lock'                   => 'Kilitle',
+		'ossnvault:export'                 => 'CSV Olarak Dışa Aktar',
+		'ossnvault:export:confirm'         => 'Kasa öğeleriniz tarayıcınızda yerel olarak çözülecek ve düz metin CSV dosyası olarak indirilecektir. Dosyayı güvenli bir yerde saklayın ve işiniz bitince silin. Devam edilsin mi?',
+		'ossnvault:add:toggle'             => 'Yeni Öğe',
+		'ossnvault:add'                    => 'Kasaya Kaydet',
+		'ossnvault:title:placeholder'      => 'Başlık / Hizmet Adı * (ör. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Kullanıcı adı, e-posta veya URL (isteğe bağlı)',
+		'ossnvault:secret:placeholder'     => 'Parola, PIN veya gizli anahtar *',
+		'ossnvault:tags:placeholder'       => 'Etiketler (yazıp Enter veya virgül tuşuna basın, ör. iş, banka, 2fa)',
+		'ossnvault:note:placeholder'       => 'Ek ayrıntılar, kurtarma kodları veya güvenlik notları (şifreli, isteğe bağlı)...',
+		'ossnvault:generate'               => 'Güçlü Parola Oluştur',
+		'ossnvault:search:placeholder'     => 'Başlık, kullanıcı adı veya etikete göre ara...',
+		'ossnvault:filter:all'             => 'Tümü',
+		'ossnvault:filter:favorites'       => 'Favoriler',
+		'ossnvault:copy:secret'            => 'Parolayı Kopyala',
+		'ossnvault:copy:username'          => 'Kullanıcı Adını Kopyala',
+		'ossnvault:copied'                 => 'Kopyalandı!',
+		'ossnvault:reveal'                 => 'Göster',
+		'ossnvault:hide'                   => 'Gizle',
+		'ossnvault:has:notes'              => 'Şifreli notlar',
+		'ossnvault:favorite'               => 'Favori',
+		'ossnvault:edit'                   => 'Düzenle',
+		'ossnvault:save'                   => 'Değişiklikleri Kaydet',
+		'ossnvault:cancel'                 => 'İptal',
+		'ossnvault:delete'                 => 'Sil',
+		'ossnvault:reset:link'             => 'PIN\'i unuttunuz mu? Kasayı Sıfırla ve Temizle',
+		'ossnvault:reset:confirm'          => 'Bu işlem, yeni bir PIN belirleyebilmeniz için kasanızdaki tüm şifreli öğeleri kalıcı olarak silecektir. Devam edilsin mi?',
+		'ossnvault:empty'                  => 'Kasanız boş. İlk şifreli girdinizi kaydetmek için yukarıdaki "Yeni Öğe"ye tıklayın.',
+		'ossnvault:add:error'              => 'Öğe kaydedilemedi. Lütfen bir başlık ve bir sır girin.',
+		'ossnvault:edit:error'             => 'Öğe güncellenemedi.',
+		'ossnvault:delete:error'           => 'Öğe silinemedi.',
+		'ossnvault:reset:title'            => 'Kasa Sıfırlansın ve Temizlensin mi?',
+		'ossnvault:reset:confirm:btn'      => 'Evet, Kasayı Sıfırla',
+		'ossnvault:export:title'           => 'Şifrelenmemiş CSV Dışa Aktarılsın mı?',
+		'ossnvault:export:confirm:btn'     => 'CSV\'yi İndir',
+);
+ossn_register_languages('tr', $tr);

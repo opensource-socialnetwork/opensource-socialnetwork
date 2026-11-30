@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$de = array(
+		'ossnvault:menu'                   => 'Tresor',
+		'ossnvault:title'                  => 'Tresor',
+		'ossnvault:subtitle:items'         => 'Einträge',
+		'ossnvault:subtitle:encrypted'     => 'Ende-zu-Ende-verschlüsselt im Browser (AES-256)',
+		'ossnvault:privacy:badge'          => 'Zero-Knowledge-verschlüsselt',
+		'ossnvault:privacy:note:setup'     => 'Ihre Geheimnisse werden vor dem Speichern direkt in Ihrem Browser mit AES-256 verschlüsselt. Ihre Tresor-PIN verlässt niemals Ihr Gerät – das bedeutet, dass weder der Website-Administrator noch das Serverpersonal Ihre Einträge einsehen kann. Bitte bewahren Sie eine sichere Kopie Ihrer PIN auf, da vergessene PINs nicht zurückgesetzt werden können, ohne den Tresor zu leeren.',
+		'ossnvault:privacy:note:unlock'    => 'Geschützt durch clientseitige AES-256-Verschlüsselung. Ihre Tresor-PIN wird lokal in Ihrem Browser verarbeitet und weder an den Server übertragen noch dort gespeichert.',
+		'ossnvault:privacy:note:banner'    => 'Clientseitige AES-256-Verschlüsselung ist aktiv – Geheimnisse und Notizen werden nur in Ihrem Browser entschlüsselt.',
+		'ossnvault:setup:heading'          => 'Tresor-PIN / Passphrase erstellen',
+		'ossnvault:setup:subheading'       => 'Wählen Sie eine persönliche PIN oder Passphrase (mindestens 4 Zeichen), um Ihren Tresor zu sperren und zu verschlüsseln.',
+		'ossnvault:setup:pin'              => 'Tresor-PIN oder Passphrase eingeben',
+		'ossnvault:setup:confirm'          => 'Tresor-PIN oder Passphrase bestätigen',
+		'ossnvault:setup:btn'              => 'Tresor erstellen und entsperren',
+		'ossnvault:setup:mismatch'         => 'Die PINs stimmen nicht überein. Bitte geben Sie in beiden Feldern dieselbe PIN ein.',
+		'ossnvault:setup:short'            => 'Bitte geben Sie mindestens 4 Zeichen für Ihre Tresor-PIN ein.',
+		'ossnvault:setup:error'            => 'Der Tresor konnte nicht initialisiert werden.',
+		'ossnvault:unlock:heading'         => 'Tresor gesperrt',
+		'ossnvault:unlock:subheading'      => 'Geben Sie Ihre Tresor-PIN oder Passphrase ein, um Ihre gespeicherten Einträge zu entschlüsseln und anzuzeigen.',
+		'ossnvault:unlock:pin'             => 'Tresor-PIN oder Passphrase eingeben',
+		'ossnvault:unlock:btn'             => 'Tresor entsperren',
+		'ossnvault:unlock:wrong'           => 'Falsche Tresor-PIN. Bitte versuchen Sie es erneut.',
+		'ossnvault:https:warning'          => 'Die Web Crypto API erfordert eine sichere HTTPS-Verbindung (oder localhost), um Tresor-Einträge zu ver- und entschlüsseln.',
+		'ossnvault:lock'                   => 'Sperren',
+		'ossnvault:export'                 => 'CSV exportieren',
+		'ossnvault:export:confirm'         => 'Ihre Tresor-Einträge werden lokal in Ihrem Browser entschlüsselt und als Klartext-CSV-Datei heruntergeladen. Bewahren Sie die Datei sicher auf und löschen Sie sie nach Gebrauch. Fortfahren?',
+		'ossnvault:add:toggle'             => 'Neuer Eintrag',
+		'ossnvault:add'                    => 'Im Tresor speichern',
+		'ossnvault:title:placeholder'      => 'Titel / Dienstname * (z. B. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Benutzername, E-Mail oder URL (optional)',
+		'ossnvault:secret:placeholder'     => 'Passwort, PIN oder geheimer Schlüssel *',
+		'ossnvault:tags:placeholder'       => 'Tags (eingeben und Enter oder Komma drücken, z. B. Arbeit, Bank, 2fa)',
+		'ossnvault:note:placeholder'       => 'Zusätzliche Details, Wiederherstellungscodes oder Sicherheitsnotizen (verschlüsselt, optional)...',
+		'ossnvault:generate'               => 'Starkes Passwort generieren',
+		'ossnvault:search:placeholder'     => 'Nach Titel, Benutzername oder Tag suchen...',
+		'ossnvault:filter:all'             => 'Alle',
+		'ossnvault:filter:favorites'       => 'Favoriten',
+		'ossnvault:copy:secret'            => 'Passwort kopieren',
+		'ossnvault:copy:username'          => 'Benutzernamen kopieren',
+		'ossnvault:copied'                 => 'Kopiert!',
+		'ossnvault:reveal'                 => 'Anzeigen',
+		'ossnvault:hide'                   => 'Verbergen',
+		'ossnvault:has:notes'              => 'Verschlüsselte Notizen',
+		'ossnvault:favorite'               => 'Favorit',
+		'ossnvault:edit'                   => 'Bearbeiten',
+		'ossnvault:save'                   => 'Änderungen speichern',
+		'ossnvault:cancel'                 => 'Abbrechen',
+		'ossnvault:delete'                 => 'Löschen',
+		'ossnvault:reset:link'             => 'PIN vergessen? Tresor zurücksetzen und leeren',
+		'ossnvault:reset:confirm'          => 'Dadurch werden alle verschlüsselten Einträge in Ihrem Tresor dauerhaft gelöscht, damit Sie eine neue PIN festlegen können. Fortfahren?',
+		'ossnvault:empty'                  => 'Ihr Tresor ist leer. Klicken Sie oben auf „Neuer Eintrag“, um Ihren ersten verschlüsselten Eintrag zu speichern.',
+		'ossnvault:add:error'              => 'Der Eintrag konnte nicht gespeichert werden. Bitte geben Sie einen Titel und ein Geheimnis ein.',
+		'ossnvault:edit:error'             => 'Der Eintrag konnte nicht aktualisiert werden.',
+		'ossnvault:delete:error'           => 'Der Eintrag konnte nicht gelöscht werden.',
+		'ossnvault:reset:title'            => 'Tresor zurücksetzen und leeren?',
+		'ossnvault:reset:confirm:btn'      => 'Ja, Tresor zurücksetzen',
+		'ossnvault:export:title'           => 'Unverschlüsselte CSV exportieren?',
+		'ossnvault:export:confirm:btn'     => 'CSV herunterladen',
+);
+ossn_register_languages('de', $de);

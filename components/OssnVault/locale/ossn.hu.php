@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$hu = array(
+		'ossnvault:menu'                   => 'Széf',
+		'ossnvault:title'                  => 'Széf',
+		'ossnvault:subtitle:items'         => 'elem',
+		'ossnvault:subtitle:encrypted'     => 'Végpontok közötti titkosítás a böngészőben (AES-256)',
+		'ossnvault:privacy:badge'          => 'Zéró tudású titkosítás',
+		'ossnvault:privacy:note:setup'     => 'Titkai mentés előtt közvetlenül a böngészőjében, AES-256-tal titkosítódnak. A Széf PIN-kódja soha nem hagyja el az eszközét – ez azt jelenti, hogy sem az oldal adminisztrátora, sem a szerver személyzete nem láthatja a bejegyzéseit. Kérjük, őrizze meg biztonságos helyen a PIN-kódját, mert az elfelejtett PIN a széf törlése nélkül nem állítható vissza.',
+		'ossnvault:privacy:note:unlock'    => 'Kliensoldali AES-256 titkosítással védett. A Széf PIN-kódját a böngészője helyben dolgozza fel, és soha nem továbbítja vagy tárolja a szerveren.',
+		'ossnvault:privacy:note:banner'    => 'A kliensoldali AES-256 titkosítás aktív – a titkok és jegyzetek csak az Ön böngészőjében fejtődnek vissza.',
+		'ossnvault:setup:heading'          => 'Hozza létre a Széf PIN-kódját / jelmondatát',
+		'ossnvault:setup:subheading'       => 'Válasszon egy személyes PIN-kódot vagy jelmondatot (legalább 4 karakter) a széf zárolásához és titkosításához.',
+		'ossnvault:setup:pin'              => 'Adja meg a Széf PIN-kódját vagy jelmondatát',
+		'ossnvault:setup:confirm'          => 'Erősítse meg a Széf PIN-kódját vagy jelmondatát',
+		'ossnvault:setup:btn'              => 'Széf létrehozása és feloldása',
+		'ossnvault:setup:mismatch'         => 'A PIN-kódok nem egyeznek. Kérjük, mindkét mezőbe ugyanazt a PIN-kódot írja.',
+		'ossnvault:setup:short'            => 'Kérjük, adjon meg legalább 4 karaktert a Széf PIN-kódjához.',
+		'ossnvault:setup:error'            => 'A széf inicializálása nem sikerült.',
+		'ossnvault:unlock:heading'         => 'A széf zárolva van',
+		'ossnvault:unlock:subheading'      => 'Adja meg a Széf PIN-kódját vagy jelmondatát a mentett bejegyzések visszafejtéséhez és megtekintéséhez.',
+		'ossnvault:unlock:pin'             => 'Adja meg a Széf PIN-kódját vagy jelmondatát',
+		'ossnvault:unlock:btn'             => 'Széf feloldása',
+		'ossnvault:unlock:wrong'           => 'Helytelen Széf PIN-kód. Kérjük, próbálja újra.',
+		'ossnvault:https:warning'          => 'A Web Crypto API biztonságos HTTPS-kapcsolatot (vagy localhostot) igényel a széf elemeinek titkosításához és visszafejtéséhez.',
+		'ossnvault:lock'                   => 'Zárolás',
+		'ossnvault:export'                 => 'CSV exportálása',
+		'ossnvault:export:confirm'         => 'A széf elemei helyben, a böngészőben lesznek visszafejtve, és egyszerű szöveges CSV-fájlként töltődnek le. Tárolja a fájlt biztonságosan, és törölje, ha végzett. Folytatja?',
+		'ossnvault:add:toggle'             => 'Új elem',
+		'ossnvault:add'                    => 'Mentés a Széfbe',
+		'ossnvault:title:placeholder'      => 'Cím / Szolgáltatás neve * (pl. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Felhasználónév, e-mail vagy URL (nem kötelező)',
+		'ossnvault:secret:placeholder'     => 'Jelszó, PIN vagy titkos kulcs *',
+		'ossnvault:tags:placeholder'       => 'Címkék (írja be, majd nyomjon Entert vagy vesszőt, pl. munka, bank, 2fa)',
+		'ossnvault:note:placeholder'       => 'További részletek, helyreállítási kódok vagy biztonsági jegyzetek (titkosított, nem kötelező)...',
+		'ossnvault:generate'               => 'Erős jelszó generálása',
+		'ossnvault:search:placeholder'     => 'Keresés cím, felhasználónév vagy címke alapján...',
+		'ossnvault:filter:all'             => 'Összes',
+		'ossnvault:filter:favorites'       => 'Kedvencek',
+		'ossnvault:copy:secret'            => 'Jelszó másolása',
+		'ossnvault:copy:username'          => 'Felhasználónév másolása',
+		'ossnvault:copied'                 => 'Átmásolva!',
+		'ossnvault:reveal'                 => 'Megjelenítés',
+		'ossnvault:hide'                   => 'Elrejtés',
+		'ossnvault:has:notes'              => 'Titkosított jegyzetek',
+		'ossnvault:favorite'               => 'Kedvenc',
+		'ossnvault:edit'                   => 'Szerkesztés',
+		'ossnvault:save'                   => 'Módosítások mentése',
+		'ossnvault:cancel'                 => 'Mégse',
+		'ossnvault:delete'                 => 'Törlés',
+		'ossnvault:reset:link'             => 'Elfelejtette a PIN-kódot? Visszaállítás és a széf törlése',
+		'ossnvault:reset:confirm'          => 'Ez véglegesen törli a széf összes titkosított elemét, hogy új PIN-kódot állíthasson be. Folytatja?',
+		'ossnvault:empty'                  => 'A széfje üres. Kattintson fent az „Új elem” gombra az első titkosított bejegyzés mentéséhez.',
+		'ossnvault:add:error'              => 'Az elemet nem sikerült menteni. Kérjük, adjon meg címet és titkot.',
+		'ossnvault:edit:error'             => 'Az elemet nem sikerült frissíteni.',
+		'ossnvault:delete:error'           => 'Az elemet nem sikerült törölni.',
+		'ossnvault:reset:title'            => 'Visszaállítja és törli a széfet?',
+		'ossnvault:reset:confirm:btn'      => 'Igen, széf visszaállítása',
+		'ossnvault:export:title'           => 'Titkosítatlan CSV exportálása?',
+		'ossnvault:export:confirm:btn'     => 'CSV letöltése',
+);
+ossn_register_languages('hu', $hu);

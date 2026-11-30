@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$da = array(
+		'ossnvault:menu'                   => 'Boks',
+		'ossnvault:title'                  => 'Boks',
+		'ossnvault:subtitle:items'         => 'elementer',
+		'ossnvault:subtitle:encrypted'     => 'Ende-til-ende-krypteret i browseren (AES-256)',
+		'ossnvault:privacy:badge'          => 'Zero-Knowledge-krypteret',
+		'ossnvault:privacy:note:setup'     => 'Dine hemmeligheder krypteres direkte i din browser med AES-256, før de gemmes. Din boks-PIN forlader aldrig din enhed – det betyder, at hverken webstedets administrator eller serverens personale kan se dine poster. Opbevar en sikker kopi af din PIN, da glemte PIN-koder ikke kan nulstilles uden at rydde boksen.',
+		'ossnvault:privacy:note:unlock'    => 'Beskyttet med AES-256-kryptering på klientsiden. Din boks-PIN behandles lokalt i din browser og sendes aldrig til eller gemmes på serveren.',
+		'ossnvault:privacy:note:banner'    => 'Kryptering på klientsiden med AES-256 er aktiv – hemmeligheder og noter dekrypteres kun i din browser.',
+		'ossnvault:setup:heading'          => 'Opret din boks-PIN / adgangssætning',
+		'ossnvault:setup:subheading'       => 'Vælg en personlig PIN eller adgangssætning (mindst 4 tegn) for at låse og kryptere din boks.',
+		'ossnvault:setup:pin'              => 'Indtast boks-PIN eller adgangssætning',
+		'ossnvault:setup:confirm'          => 'Bekræft boks-PIN eller adgangssætning',
+		'ossnvault:setup:btn'              => 'Opret og lås boksen op',
+		'ossnvault:setup:mismatch'         => 'PIN-koderne er ikke ens. Indtast den samme PIN i begge felter.',
+		'ossnvault:setup:short'            => 'Indtast mindst 4 tegn til din boks-PIN.',
+		'ossnvault:setup:error'            => 'Boksen kunne ikke initialiseres.',
+		'ossnvault:unlock:heading'         => 'Boksen er låst',
+		'ossnvault:unlock:subheading'      => 'Indtast din boks-PIN eller adgangssætning for at dekryptere og se dine gemte poster.',
+		'ossnvault:unlock:pin'             => 'Indtast boks-PIN eller adgangssætning',
+		'ossnvault:unlock:btn'             => 'Lås boksen op',
+		'ossnvault:unlock:wrong'           => 'Forkert boks-PIN. Prøv igen.',
+		'ossnvault:https:warning'          => 'Web Crypto API kræver en sikker HTTPS-forbindelse (eller localhost) for at kryptere og dekryptere boksens elementer.',
+		'ossnvault:lock'                   => 'Lås',
+		'ossnvault:export'                 => 'Eksporter CSV',
+		'ossnvault:export:confirm'         => 'Dine bokselementer dekrypteres lokalt i din browser og downloades som en CSV-fil i klartekst. Opbevar filen sikkert, og slet den, når du er færdig. Fortsæt?',
+		'ossnvault:add:toggle'             => 'Nyt element',
+		'ossnvault:add'                    => 'Gem i boksen',
+		'ossnvault:title:placeholder'      => 'Titel / tjenestenavn * (f.eks. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Brugernavn, e-mail eller URL (valgfrit)',
+		'ossnvault:secret:placeholder'     => 'Adgangskode, PIN eller hemmelig nøgle *',
+		'ossnvault:tags:placeholder'       => 'Tags (skriv og tryk Enter eller komma, f.eks. arbejde, bank, 2fa)',
+		'ossnvault:note:placeholder'       => 'Yderligere oplysninger, gendannelseskoder eller sikkerhedsnoter (krypteret, valgfrit)...',
+		'ossnvault:generate'               => 'Generer stærk adgangskode',
+		'ossnvault:search:placeholder'     => 'Søg efter titel, brugernavn eller tag...',
+		'ossnvault:filter:all'             => 'Alle',
+		'ossnvault:filter:favorites'       => 'Favoritter',
+		'ossnvault:copy:secret'            => 'Kopiér adgangskode',
+		'ossnvault:copy:username'          => 'Kopiér brugernavn',
+		'ossnvault:copied'                 => 'Kopieret!',
+		'ossnvault:reveal'                 => 'Vis',
+		'ossnvault:hide'                   => 'Skjul',
+		'ossnvault:has:notes'              => 'Krypterede noter',
+		'ossnvault:favorite'               => 'Favorit',
+		'ossnvault:edit'                   => 'Rediger',
+		'ossnvault:save'                   => 'Gem ændringer',
+		'ossnvault:cancel'                 => 'Annuller',
+		'ossnvault:delete'                 => 'Slet',
+		'ossnvault:reset:link'             => 'Glemt PIN? Nulstil og ryd boksen',
+		'ossnvault:reset:confirm'          => 'Dette sletter permanent alle krypterede elementer i din boks, så du kan angive en ny PIN. Fortsæt?',
+		'ossnvault:empty'                  => 'Din boks er tom. Klik på "Nyt element" ovenfor for at gemme din første krypterede post.',
+		'ossnvault:add:error'              => 'Elementet kunne ikke gemmes. Indtast en titel og en hemmelighed.',
+		'ossnvault:edit:error'             => 'Elementet kunne ikke opdateres.',
+		'ossnvault:delete:error'           => 'Elementet kunne ikke slettes.',
+		'ossnvault:reset:title'            => 'Nulstil og ryd boksen?',
+		'ossnvault:reset:confirm:btn'      => 'Ja, nulstil boksen',
+		'ossnvault:export:title'           => 'Eksporter ukrypteret CSV?',
+		'ossnvault:export:confirm:btn'     => 'Download CSV',
+);
+ossn_register_languages('da', $da);

@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$pt = array(
+		'ossnvault:menu'                   => 'Cofre',
+		'ossnvault:title'                  => 'Cofre',
+		'ossnvault:subtitle:items'         => 'itens',
+		'ossnvault:subtitle:encrypted'     => 'Cifrado de ponta a ponta no navegador (AES-256)',
+		'ossnvault:privacy:badge'          => 'Cifragem de Conhecimento Zero',
+		'ossnvault:privacy:note:setup'     => 'Os seus segredos são cifrados diretamente no navegador com AES-256 antes de serem guardados. O PIN do Cofre nunca sai do seu dispositivo, o que significa que nem o administrador do site nem o pessoal do servidor podem ver as suas entradas. Guarde uma cópia segura do PIN, pois um PIN esquecido não pode ser redefinido sem limpar o cofre.',
+		'ossnvault:privacy:note:unlock'    => 'Protegido com cifragem AES-256 do lado do cliente. O PIN do Cofre é processado localmente no navegador e nunca é transmitido nem armazenado no servidor.',
+		'ossnvault:privacy:note:banner'    => 'A cifragem AES-256 do lado do cliente está ativa — os segredos e as notas só são decifrados no seu navegador.',
+		'ossnvault:setup:heading'          => 'Crie o PIN / frase-passe do seu Cofre',
+		'ossnvault:setup:subheading'       => 'Escolha um PIN ou frase-passe pessoal (pelo menos 4 caracteres) para bloquear e cifrar o seu cofre.',
+		'ossnvault:setup:pin'              => 'Introduza o PIN ou frase-passe do Cofre',
+		'ossnvault:setup:confirm'          => 'Confirme o PIN ou frase-passe do Cofre',
+		'ossnvault:setup:btn'              => 'Criar e Desbloquear Cofre',
+		'ossnvault:setup:mismatch'         => 'Os PINs não coincidem. Introduza o mesmo PIN em ambos os campos.',
+		'ossnvault:setup:short'            => 'Introduza pelo menos 4 caracteres para o PIN do Cofre.',
+		'ossnvault:setup:error'            => 'Não foi possível inicializar o cofre.',
+		'ossnvault:unlock:heading'         => 'Cofre Bloqueado',
+		'ossnvault:unlock:subheading'      => 'Introduza o PIN ou frase-passe do Cofre para decifrar e ver as suas entradas guardadas.',
+		'ossnvault:unlock:pin'             => 'Introduza o PIN ou frase-passe do Cofre',
+		'ossnvault:unlock:btn'             => 'Desbloquear Cofre',
+		'ossnvault:unlock:wrong'           => 'PIN do Cofre incorreto. Tente novamente.',
+		'ossnvault:https:warning'          => 'A Web Crypto API requer uma ligação HTTPS segura (ou localhost) para cifrar e decifrar os itens do cofre.',
+		'ossnvault:lock'                   => 'Bloquear',
+		'ossnvault:export'                 => 'Exportar CSV',
+		'ossnvault:export:confirm'         => 'Os itens do cofre serão decifrados localmente no navegador e transferidos como um ficheiro CSV em texto simples. Guarde o ficheiro em segurança e elimine-o quando terminar. Continuar?',
+		'ossnvault:add:toggle'             => 'Novo Item',
+		'ossnvault:add'                    => 'Guardar no Cofre',
+		'ossnvault:title:placeholder'      => 'Título / Nome do serviço * (ex. Gmail, Server Root)',
+		'ossnvault:username:placeholder'   => 'Nome de utilizador, e-mail ou URL (opcional)',
+		'ossnvault:secret:placeholder'     => 'Palavra-passe, PIN ou chave secreta *',
+		'ossnvault:tags:placeholder'       => 'Etiquetas (escreva e prima Enter ou vírgula, ex. trabalho, banco, 2fa)',
+		'ossnvault:note:placeholder'       => 'Detalhes adicionais, códigos de recuperação ou notas de segurança (cifrado, opcional)...',
+		'ossnvault:generate'               => 'Gerar Palavra-passe Forte',
+		'ossnvault:search:placeholder'     => 'Pesquisar por título, nome de utilizador ou etiqueta...',
+		'ossnvault:filter:all'             => 'Todos',
+		'ossnvault:filter:favorites'       => 'Favoritos',
+		'ossnvault:copy:secret'            => 'Copiar Palavra-passe',
+		'ossnvault:copy:username'          => 'Copiar Nome de Utilizador',
+		'ossnvault:copied'                 => 'Copiado!',
+		'ossnvault:reveal'                 => 'Mostrar',
+		'ossnvault:hide'                   => 'Ocultar',
+		'ossnvault:has:notes'              => 'Notas cifradas',
+		'ossnvault:favorite'               => 'Favorito',
+		'ossnvault:edit'                   => 'Editar',
+		'ossnvault:save'                   => 'Guardar Alterações',
+		'ossnvault:cancel'                 => 'Cancelar',
+		'ossnvault:delete'                 => 'Eliminar',
+		'ossnvault:reset:link'             => 'Esqueceu-se do PIN? Repor e Limpar Cofre',
+		'ossnvault:reset:confirm'          => 'Isto eliminará permanentemente todos os itens cifrados do cofre para que possa definir um novo PIN. Continuar?',
+		'ossnvault:empty'                  => 'O seu cofre está vazio. Clique em "Novo Item" acima para guardar a sua primeira entrada cifrada.',
+		'ossnvault:add:error'              => 'Não foi possível guardar o item. Introduza um título e um segredo.',
+		'ossnvault:edit:error'             => 'Não foi possível atualizar o item.',
+		'ossnvault:delete:error'           => 'Não foi possível eliminar o item.',
+		'ossnvault:reset:title'            => 'Repor e Limpar o Cofre?',
+		'ossnvault:reset:confirm:btn'      => 'Sim, Repor Cofre',
+		'ossnvault:export:title'           => 'Exportar CSV Não Cifrado?',
+		'ossnvault:export:confirm:btn'     => 'Transferir CSV',
+);
+ossn_register_languages('pt', $pt);

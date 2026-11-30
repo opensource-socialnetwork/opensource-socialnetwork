@@ -1,0 +1,70 @@
+<?php
+/**
+ * Open Source Social Network
+ *
+ * @package   Open Source Social Network (OSSN)
+ * @author    OSSN Core Team <info@openteknik.com>
+ * @copyright (C) OpenTeknik LLC
+ * @license   Open Source Social Network License (OSSN LICENSE)  http://www.opensource-socialnetwork.org/licence
+ * @link      https://www.opensource-socialnetwork.org/
+ */
+$zh = array(
+		'ossnvault:menu'                   => '保险库',
+		'ossnvault:title'                  => '保险库',
+		'ossnvault:subtitle:items'         => '项',
+		'ossnvault:subtitle:encrypted'     => '浏览器端到端加密 (AES-256)',
+		'ossnvault:privacy:badge'          => '零知识加密',
+		'ossnvault:privacy:note:setup'     => '您的机密信息在保存前会直接在浏览器中使用 AES-256 加密。您的保险库 PIN 永远不会离开您的设备——这意味着网站管理员和服务器人员都无法查看您的条目。请妥善备份您的 PIN，因为忘记的 PIN 必须清空保险库才能重置。',
+		'ossnvault:privacy:note:unlock'    => '受客户端 AES-256 加密保护。您的保险库 PIN 在浏览器本地处理，绝不会传输到服务器或存储在服务器上。',
+		'ossnvault:privacy:note:banner'    => '客户端 AES-256 加密已启用——机密信息和备注仅在您的浏览器中解密。',
+		'ossnvault:setup:heading'          => '创建您的保险库 PIN / 口令',
+		'ossnvault:setup:subheading'       => '选择一个个人 PIN 或口令（至少 4 个字符）来锁定并加密您的保险库。',
+		'ossnvault:setup:pin'              => '输入保险库 PIN 或口令',
+		'ossnvault:setup:confirm'          => '确认保险库 PIN 或口令',
+		'ossnvault:setup:btn'              => '创建并解锁保险库',
+		'ossnvault:setup:mismatch'         => 'PIN 不匹配。请在两个字段中输入相同的 PIN。',
+		'ossnvault:setup:short'            => '请为您的保险库 PIN 输入至少 4 个字符。',
+		'ossnvault:setup:error'            => '无法初始化保险库。',
+		'ossnvault:unlock:heading'         => '保险库已锁定',
+		'ossnvault:unlock:subheading'      => '输入您的保险库 PIN 或口令以解密并查看已保存的条目。',
+		'ossnvault:unlock:pin'             => '输入保险库 PIN 或口令',
+		'ossnvault:unlock:btn'             => '解锁保险库',
+		'ossnvault:unlock:wrong'           => '保险库 PIN 不正确。请重试。',
+		'ossnvault:https:warning'          => 'Web Crypto API 需要安全的 HTTPS 连接（或 localhost）才能加密和解密保险库项目。',
+		'ossnvault:lock'                   => '锁定',
+		'ossnvault:export'                 => '导出 CSV',
+		'ossnvault:export:confirm'         => '您的保险库项目将在浏览器中本地解密，并下载为明文 CSV 文件。请安全保管该文件，使用完毕后将其删除。是否继续？',
+		'ossnvault:add:toggle'             => '新建项目',
+		'ossnvault:add'                    => '保存到保险库',
+		'ossnvault:title:placeholder'      => '标题 / 服务名称 *（例如 Gmail、Server Root）',
+		'ossnvault:username:placeholder'   => '用户名、邮箱或网址（可选）',
+		'ossnvault:secret:placeholder'     => '密码、PIN 或密钥 *',
+		'ossnvault:tags:placeholder'       => '标签（输入后按 Enter 或逗号，例如 工作、银行、2fa）',
+		'ossnvault:note:placeholder'       => '其他详细信息、恢复码或安全备注（已加密，可选）...',
+		'ossnvault:generate'               => '生成强密码',
+		'ossnvault:search:placeholder'     => '按标题、用户名或标签搜索...',
+		'ossnvault:filter:all'             => '全部',
+		'ossnvault:filter:favorites'       => '收藏',
+		'ossnvault:copy:secret'            => '复制密码',
+		'ossnvault:copy:username'          => '复制用户名',
+		'ossnvault:copied'                 => '已复制！',
+		'ossnvault:reveal'                 => '显示',
+		'ossnvault:hide'                   => '隐藏',
+		'ossnvault:has:notes'              => '加密备注',
+		'ossnvault:favorite'               => '收藏',
+		'ossnvault:edit'                   => '编辑',
+		'ossnvault:save'                   => '保存更改',
+		'ossnvault:cancel'                 => '取消',
+		'ossnvault:delete'                 => '删除',
+		'ossnvault:reset:link'             => '忘记 PIN？重置并清空保险库',
+		'ossnvault:reset:confirm'          => '这将永久删除保险库中所有已加密的项目，以便您设置新的 PIN。是否继续？',
+		'ossnvault:empty'                  => '您的保险库为空。点击上方的“新建项目”保存您的第一个加密条目。',
+		'ossnvault:add:error'              => '无法保存项目。请输入标题和密钥。',
+		'ossnvault:edit:error'             => '无法更新项目。',
+		'ossnvault:delete:error'           => '无法删除项目。',
+		'ossnvault:reset:title'            => '重置并清空保险库？',
+		'ossnvault:reset:confirm:btn'      => '是，重置保险库',
+		'ossnvault:export:title'           => '导出未加密的 CSV？',
+		'ossnvault:export:confirm:btn'     => '下载 CSV',
+);
+ossn_register_languages('zh', $zh);
