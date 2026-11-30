@@ -83,7 +83,7 @@ if (file_exists($shortcuts_file)) {
 				<?php } ?>
 
 				<!-- Collapsible Main Links (Hidden until "See More" is clicked) -->
-				<div class="fbui-links-collapsible" id="fbui-links-collapse-wrapper">
+				<div class="fbui-links-collapsible" id="fbui-links-collapse-wrapper">                  
 					<?php if(com_is_active('Bookmarks')){ ?>
 					<li>
 						<a href="<?php echo $site_url; ?>bookmarks">
@@ -122,6 +122,26 @@ if (file_exists($shortcuts_file)) {
 						</a>
 					</li>
 					<?php } ?>
+					<?php if(com_is_active('OssnAddressBook')){ ?>
+					<li>
+						<a href="<?php echo $site_url; ?>addressbook">
+							<div class="fbui-sidebar-icon icon-addressbook">
+								<i class="fa-solid fa-address-book me-0"></i>
+							</div>
+							<span class="fbui-sidebar-label"><?php echo ossn_print('ossnaddressbook:menu');?></span>
+						</a>
+					</li>
+					<?php } ?> 
+					<?php if(com_is_active('OssnVault')){ ?>
+					<li>
+						<a href="<?php echo $site_url; ?>vault">
+							<div class="fbui-sidebar-icon icon-vault">
+								<i class="fa-solid fa-vault me-0"></i>
+							</div>
+							<span class="fbui-sidebar-label"><?php echo ossn_print('ossnvault:menu');?></span>
+						</a>
+					</li>
+					<?php } ?>                                         
 					<?php if(com_is_active('OssnTodos')){ ?>
 					<li>
 						<a href="<?php echo ossn_site_url('todos'); ?>">
@@ -132,6 +152,16 @@ if (file_exists($shortcuts_file)) {
 						</a>
 					</li>
 					<?php } ?>
+					<?php if(com_is_active('OssnExpenses')){ ?>
+					<li>
+						<a href="<?php echo ossn_site_url('expensemanagement/dashboard'); ?>">
+							<div class="fbui-sidebar-icon icon-expensemanagement">
+								<i class="fa-solid fa-receipt me-0"></i>
+							</div>
+							<span class="fbui-sidebar-label"><?php echo ossn_print('expensemanagement');?></span>
+						</a>
+					</li>
+					<?php } ?>                    
 					<?php if(com_is_active('MarketPlace')){ ?>
 					<li>
 						<a href="<?php echo $site_url; ?>marketplace/list">

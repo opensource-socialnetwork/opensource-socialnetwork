@@ -5,6 +5,8 @@ OSSN - OPEN SOURCE SOCIAL NETWORK v10.3
 - [B] Enforce post access level and group membership on comment and like actions #2652
 - [B] Groups member page no remove member option #2650
 - [B] Check getFriends in wall post have no page_limit? #2648
+- [E] Added OssnVault, OssnGoLive, OssnAddressBook,  OssnTodos
+- [E] Added OssnExpenses (Expense Management)
 
 OSSN - OPEN SOURCE SOCIAL NETWORK v10.2
 - [B] Critical PHP Code Injection / RCE in Dynamic Cache Settings #2644
