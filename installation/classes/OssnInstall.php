@@ -367,12 +367,16 @@ class OssnInstallation extends stdClass {
 		}
 
 		/**
-		 * Connect to database;
-		 * @last edit: $arsalanshah
-		 * @Reason: Initial;
+		 * Connect to database
+		 * [E] reuse db connection in installation #2657
+		 * 
+		 * return object
 		 */
 		public function dbconnect() {
-				$connect = new mysqli($this->dbhost, $this->dbusername, $this->dbpassword, $this->dbname, $this->dbport);
+				static $connect = null;
+				if($connect === null) {
+						$connect = new mysqli($this->dbhost, $this->dbusername, $this->dbpassword, $this->dbname, $this->dbport);
+				}
 				return $connect;
 		}
 
