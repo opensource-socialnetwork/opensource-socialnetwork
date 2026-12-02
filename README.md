@@ -1,4 +1,4 @@
-Open Source Social Network [10.3]
+Open Source Social Network [10.4-dev]
 ======================================
 [![Open Source Love](https://badges.frapsoft.com/os/v2/open-source.svg?v=102)](https://www.opensource-socialnetwork.org/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://www.opensource-socialnetwork.org/)
@@ -84,7 +84,7 @@ Front-End Features
 | Captcha | Site Announcements | Greetings | 
 | Login as | Progressive Web App | Microsoft Active Directory Login |
 | Giphy Integeration | Many free components of community website | Live Streaming |
-| To-List | Address Book |
+| To-List | Address Book | Password Manager / Vault |
 
 Backend Features
 =================
