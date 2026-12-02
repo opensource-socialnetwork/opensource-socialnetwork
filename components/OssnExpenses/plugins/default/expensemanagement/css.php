@@ -22,10 +22,6 @@
 	margin-right:0;	
 }
 
-.expense-tools-container .fa {
-	margin-right:0;	
-}
-
 .expense-add-container .input-icon-wrapper::before {
     position: absolute;
     top: 50%;
@@ -347,7 +343,8 @@ div.ui-datepicker-header a.ui-datepicker-next {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
+    flex-wrap: nowrap;
 }
 
 .em-add-page .widget-heading i.fa:not(.em-print-btn i) {
@@ -432,7 +429,6 @@ div.ui-datepicker-header a.ui-datepicker-next {
     color: inherit !important;
     margin: 0 !important;
 }
-
 
 /* Right Column: Date-Grouped List */
 .em-count-pill {
@@ -694,6 +690,7 @@ div.ui-datepicker-header a.ui-datepicker-next {
 .em-form-wrapper .expense-form-item {
     display: flex;
     flex-wrap: wrap;
+
     gap: 10px;
     margin: 0 !important;
     padding: 10px;
@@ -776,13 +773,6 @@ div.ui-datepicker-header a.ui-datepicker-next {
     height: 36px;
     padding: 0 18px;
 }
-.em-add-page .widget-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: nowrap;
-}
 
 .em-heading-actions {
     display: inline-flex;
@@ -810,4 +800,126 @@ div.ui-datepicker-header a.ui-datepicker-next {
 .em-print-btn i {
     color: #fff !important;
     margin: 0 !important;
+}
+
+/* =========================================================
+   Dark Mode Support (.white-darkmode)
+   ========================================================= */
+.white-darkmode .em-dashboard {
+    --em-bg: #18191a;
+    --em-surface: #242526;
+    --em-border: #3a3b3c;
+    --em-text: #e4e6eb;
+    --em-muted: #b0b3b8;
+    --em-subtle: #8a8d91;
+    --em-primary: #3b82f6;
+    --em-primary-soft: rgba(59, 130, 246, 0.16);
+    --em-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.white-darkmode .em-add-page,
+.white-darkmode .em-form-wrapper {
+    --em-bg: #18191a;
+    --em-surface: #242526;
+    --em-border: #3a3b3c;
+    --em-text: #e4e6eb;
+    --em-muted: #b0b3b8;
+    --em-icon: #b0b3b8;
+    --em-accent-bg: #2d2f31;
+    --em-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.white-darkmode .em-header-bar,
+.white-darkmode .em-add-page .widget-heading,
+.white-darkmode .em-form-wrapper .widget-heading {
+    background: linear-gradient(135deg, #242526 0%, #1f2021 100%);
+    border-bottom-color: #3a3b3c;
+}
+
+.white-darkmode .em-year-form select {
+    border-color: #3a3b3c;
+    background-color: #18191a;
+    color: #e4e6eb;
+}
+
+.white-darkmode .em-card-header {
+    border-bottom-color: #3a3b3c;
+}
+
+.white-darkmode .expense-month.is-current {
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.22) 0%, #242526 100%);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+}
+
+.white-darkmode .expense-month-faded {
+    background: #1c1d1e;
+}
+
+.white-darkmode .expense-month-faded:hover {
+    background: #242526;
+}
+
+.white-darkmode .expense-add-container .input-icon-wrapper::before {
+    color: #8a8d91;
+}
+
+.white-darkmode .em-search-group {
+    border-color: #3a3b3c;
+    background: #18191a;
+}
+
+.white-darkmode .em-search-group:focus-within {
+    background: #1f2021;
+    border-color: #606770;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.white-darkmode .em-search-group .expense-search-list {
+    border-left-color: #3a3b3c !important;
+    background: #2d2f31;
+    color: #e4e6eb !important;
+}
+
+.white-darkmode .em-search-group .expense-search-list:hover {
+    background: #3a3b3c;
+    color: #ffffff !important;
+}
+
+.white-darkmode .em-date-header {
+    color: #e4e6eb;
+}
+
+.white-darkmode .em-item-row {
+    border-bottom-color: #323436;
+}
+
+.white-darkmode .em-item-row:hover {
+    background: #2c2d2f;
+}
+
+.white-darkmode .em-item-time {
+    color: #9ca3af;
+}
+
+.white-darkmode .em-empty-state {
+    border-color: #3a3b3c;
+}
+
+.white-darkmode .em-form-wrapper .em-form-date-box input[type="text"],
+.white-darkmode .em-form-wrapper .expense-input {
+    border-color: #3a3b3c !important;
+    background: #18191a !important;
+    color: #e4e6eb !important;
+}
+
+.white-darkmode .em-form-wrapper .em-form-date-box input[type="text"]:focus,
+.white-darkmode .em-form-wrapper .expense-input:focus {
+    background: #1f2021 !important;
+    border-color: #606770 !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
+}
+
+.white-darkmode .em-form-wrapper .expense-input::placeholder,
+.white-darkmode .em-search-group input[type="text"]::placeholder {
+    color: #8a8d91;
 }

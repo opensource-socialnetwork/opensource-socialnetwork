@@ -9,10 +9,10 @@
  * @link      https://www.opensource-socialnetwork.org/
  */
 $expense       = new OssnExpenses;
-$year          = input('year', '', date('Y'));
-$user_guid     = ossn_loggedin_user()->guid;
+$year          = (int) input('year', '', date('Y'));
+$user_guid     = (int) ossn_loggedin_user()->guid;
 $current_month = date('m');
-$current_year  = date('Y');
+$current_year  = (int) date('Y');
 
 $months_map = [
     '01' => 'jan', '02' => 'feb', '03' => 'mar', '04' => 'apr',
@@ -32,12 +32,13 @@ $highest_month = [
 $active_months = 0;
 
 foreach ($months_map as $num => $key) {
-    $status      = $expense->getMonthStatus($user_guid, $num, $year);
-    $raw_total   = $expense->getTotal($user_guid, $num, $year);
+    $month_int   = (int) $num;
+    $status      = $expense->getMonthStatus($user_guid, $month_int, $year);
+    $raw_total   = $expense->getTotal($user_guid, $month_int, $year);
     $label       = ossn_print("em:month:{$key}");
     $numeric_val = (float) preg_replace('/[^0-9.-]/', '', (string) $raw_total);
 
-    $is_current = ($current_month === $num && (string) $year === (string) $current_year);
+    $is_current = ($current_month === $num && $year === $current_year);
     $is_faded   = (!$status && !$is_current);
 
     if ($numeric_val > 0) {
@@ -62,12 +63,13 @@ foreach ($months_map as $num => $key) {
         'total'      => $raw_total,
         'is_faded'   => $is_faded,
         'is_current' => $is_current,
+        'url'        => ossn_site_url("expensemanagement/view/{$num}/{$year}"),
     ];
 }
 
 $monthly_avg     = $active_months > 0 ? ($annual_total / $active_months) : 0.0;
-$safe_year       = ($year);
-$safe_peak_month = ($highest_month['name']);
+$safe_year       = $year;
+$safe_peak_month = $highest_month['name'];
 
 $annual_sub_text = ossn_print('em:annual:sub', array($active_months));
 $peak_sub_text   = ossn_print('em:highest:spend:sub', array('<strong>' . $safe_peak_month . '</strong>'));
@@ -89,7 +91,7 @@ $tooltip_prefix  = ossn_print('em:chart:tooltip:total');
             echo ossn_plugin_view('input/dropdown', array(
                 'id'      => 'em-year-select',
                 'name'    => 'year',
-                'value'   => (int) $year,
+                'value'   => $safe_year,
                 'options' => $expense->getYears($user_guid),
             ));
             ?>
@@ -111,7 +113,7 @@ $tooltip_prefix  = ossn_print('em:chart:tooltip:total');
 
         <div class="em-kpi-card is-warning">
             <div class="em-kpi-label"><?php echo ossn_print('em:highest:spend'); ?></div>
-            <div class="em-kpi-value"><?php echo ($highest_month['formatted']); ?></div>
+            <div class="em-kpi-value"><?php echo $highest_month['formatted']; ?></div>
             <div class="em-kpi-sub"><?php echo $peak_sub_text; ?></div>
         </div>
     </div>
@@ -146,14 +148,21 @@ $tooltip_prefix  = ossn_print('em:chart:tooltip:total');
                     $classes .= ' is-current';
                 }
                 ?>
-                <div class="<?php echo $classes; ?>" data-year="<?php echo $safe_year; ?>" data-month="<?php echo ($m['num']); ?>">
+                <div
+                    class="<?php echo $classes; ?>"
+                    data-year="<?php echo $safe_year; ?>"
+                    data-month="<?php echo $m['num']; ?>"
+                    data-url="<?php echo $m['url']; ?>"
+                    role="link"
+                    tabindex="0"
+                >
                     <div class="em-month-top">
-                        <span class="expense-month-title"><?php echo ($m['label']); ?></span>
+                        <span class="expense-month-title"><?php echo $m['label']; ?></span>
                         <?php if ($m['is_current']): ?>
                             <span class="em-badge-current"><?php echo ossn_print('em:badge:current'); ?></span>
                         <?php endif; ?>
                     </div>
-                    <div class="expense-month-total"><?php echo ($m['total']); ?></div>
+                    <div class="expense-month-total"><?php echo $m['total']; ?></div>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -162,9 +171,35 @@ $tooltip_prefix  = ossn_print('em:chart:tooltip:total');
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    var yearSelect = document.getElementById('em-year-select');
+    var yearForm   = document.getElementById('expense-select-year');
+    if (yearSelect && yearForm) {
+        yearSelect.addEventListener('change', function() {
+            yearForm.submit();
+        });
+    }
+
+    document.querySelectorAll('.expense-month[data-url]').forEach(function(card) {
+        card.addEventListener('click', function() {
+            var targetUrl = card.getAttribute('data-url');
+            if (targetUrl) {
+                window.location.href = targetUrl;
+            }
+        });
+        card.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.click();
+            }
+        });
+    });
+
     var canvas = document.getElementById('ossnExpenseChart');
     if (!canvas || typeof Chart === 'undefined') return;
 
+    var isDark        = document.body.classList.contains('white-darkmode') || document.documentElement.classList.contains('white-darkmode');
+    var tickColor     = isDark ? '#b0b3b8' : '#64748b';
+    var gridColor     = isDark ? '#3a3b3c' : '#f1f5f9';
     var labels        = <?php echo json_encode($chart_labels, JSON_UNESCAPED_UNICODE); ?>;
     var values        = <?php echo json_encode($chart_values); ?>;
     var datasetLabel  = <?php echo json_encode($dataset_label, JSON_UNESCAPED_UNICODE); ?>;
@@ -172,8 +207,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var ctx = canvas.getContext('2d');
     var barGradient = ctx.createLinearGradient(0, 0, 0, 280);
-    barGradient.addColorStop(0, 'rgba(37, 99, 235, 0.9)');
-    barGradient.addColorStop(1, 'rgba(59, 130, 246, 0.35)');
+    barGradient.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.9)' : 'rgba(37, 99, 235, 0.9)');
+    barGradient.addColorStop(1, isDark ? 'rgba(59, 130, 246, 0.35)' : 'rgba(59, 130, 246, 0.35)');
 
     new Chart(ctx, {
         type: 'bar',
@@ -183,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 label: datasetLabel,
                 data: values,
                 backgroundColor: barGradient,
-                hoverBackgroundColor: 'rgba(29, 78, 216, 0.95)',
+                hoverBackgroundColor: isDark ? 'rgba(96, 165, 250, 0.95)' : 'rgba(29, 78, 216, 0.95)',
                 borderRadius: 8,
                 borderSkipped: false,
                 maxBarThickness: 44
@@ -195,7 +230,7 @@ document.addEventListener('DOMContentLoaded', function() {
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#0f172a',
+                    backgroundColor: isDark ? '#242526' : '#0f172a',
                     titleColor: '#f8fafc',
                     bodyColor: '#e2e8f0',
                     padding: 12,
@@ -216,16 +251,16 @@ document.addEventListener('DOMContentLoaded', function() {
                 x: {
                     grid: { display: false },
                     ticks: {
-                        color: '#64748b',
+                        color: tickColor,
                         font: { weight: '600', size: 12 }
                     }
                 },
                 y: {
                     beginAtZero: true,
                     border: { display: false },
-                    grid: { color: '#f1f5f9' },
+                    grid: { color: gridColor },
                     ticks: {
-                        color: '#64748b',
+                        color: tickColor,
                         font: { size: 12 }
                     }
                 }
@@ -235,8 +270,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     var index = elements[0].index;
                     var monthNum = String(index + 1).padStart(2, '0');
                     var monthCard = document.querySelector('.expense-month[data-month="' + monthNum + '"]');
-                    if (monthCard) {
-                        monthCard.click();
+                    var targetUrl = monthCard ? monthCard.getAttribute('data-url') : null;
+                    if (targetUrl) {
+                        window.location.href = targetUrl;
                     }
                 }
             }
