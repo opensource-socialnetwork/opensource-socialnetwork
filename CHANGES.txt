@@ -7,6 +7,7 @@ OSSN - OPEN SOURCE SOCIAL NETWORK v10.3
 - [B] Check getFriends in wall post have no page_limit? #2648
 - [E] Added OssnVault, OssnGoLive, OssnAddressBook,  OssnTodos
 - [E] Added OssnExpenses (Expense Management)
+- [E] reuse db connection in installation #2657
 
 OSSN - OPEN SOURCE SOCIAL NETWORK v10.2
 - [B] Critical PHP Code Injection / RCE in Dynamic Cache Settings #2644
