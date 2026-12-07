@@ -9,9 +9,9 @@
  * @link      https://www.opensource-socialnetwork.org/
  */
 
-$guid  = input('guid');
-$type  = input('type');
-$acl   = input('acl');
+$guid = input('guid');
+$type = input('type');
+$acl  = input('acl');
 
 $ctype = false;
 
@@ -71,10 +71,10 @@ $comments = $comments->GetComments($guid, $ctype);
 $list     = '';
 if($comments) {
 		foreach ($comments as $comment) {
-            	$comment->allow_comment_like = true;
-            	if($acl == 'no'){
-            	    $comment->allow_comment_like = false;
-           	 	}			
+				$comment->allow_comment_like = true;
+				if($acl == 'no') {
+						$comment->allow_comment_like = false;
+				}
 				$data['comment'] = get_object_vars($comment);
 				$list .= ossn_comment_view($data);
 		}
