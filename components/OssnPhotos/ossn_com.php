@@ -51,7 +51,8 @@ function ossn_photos_initialize() {
 		ossn_add_hook('photo:view', 'album:controls', 'ossn_album_photo_menu');
 		ossn_add_hook('cover:view', 'profile:controls', 'ossn_album_cover_photo_menu');
 		ossn_add_hook('wall:template', 'album:photos:wall', 'ossn_photos_wall');
-
+		ossn_add_hook('comments', 'all:access', 'ossn_photos_comments_all_access');
+	
 		//[B] Wrong Notifications because of 'notification:participants' #1822
 		ossn_add_hook('notification:participants', 'like:entity:file:profile:photo', 'ossn_profile_photo_cover_like_participants_deny');
 		ossn_add_hook('notification:participants', 'like:entity:file:profile:cover', 'ossn_profile_photo_cover_like_participants_deny');
@@ -94,6 +95,42 @@ function ossn_photos_initialize() {
 				ossn_register_callback('comment', 'before:created', 'ossn_photos_like_comment_permission_check');
 				ossn_register_callback('like', 'before:created', 'ossn_photos_like_comment_permission_check');
 		}
+}
+/**
+ * Validate whether the current viewer can list comments for a photo or album.
+ *
+ * Enforces friends-only access rules on album photos (`file:ossn:aphoto`) and
+ * photo albums (`ossn:album`) when listing all comments.
+ *
+ * @param string $hook   The hook name (`comments`).
+ * @param string $type   The hook type (`all:access`).
+ * @param bool   $return Current access decision from prior hook listeners.
+ * @param array  $params Hook parameters containing `ctype` and prefetched `target`.
+ *
+ * @return bool False if access should be denied, otherwise the existing `$return` value.
+ */
+function ossn_photos_comments_all_access($hook, $type, $return, $params) {
+		if(empty($params['ctype']) || empty($params['target'])) {
+				return $return;
+		}
+		$target = $params['target'];
+
+		if($params['ctype'] == 'entity' && isset($target->subtype) && $target->subtype == 'file:ossn:aphoto') {
+				$album = ossn_get_object($target->owner_guid);
+				if($album && $album->subtype == 'ossn:album' && $album->access == OSSN_FRIENDS) {
+						if(!ossn_validate_access_friends($album->owner_guid)) {
+								return false;
+						}
+				}
+		}
+
+		if($params['ctype'] == 'object' && isset($target->subtype) && $target->subtype == 'ossn:album') {
+				if($target->access == OSSN_FRIENDS && !ossn_validate_access_friends($target->owner_guid)) {
+						return false;
+				}
+		}
+
+		return $return;
 }
 /**
  * Redirect URI for album photo like or comment like
