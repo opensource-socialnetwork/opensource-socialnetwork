@@ -2996,7 +2996,7 @@ label {
 	gap: 8px;
 }
 
-/* Desktop Circle 'f' Logo */
+/* Desktop Circle 'S' Logo */
 .fbui-logo-icon {
 	width: 40px;
 	height: 40px;
@@ -3014,7 +3014,12 @@ label {
 	box-shadow: none;
 	border: none;
 }
-
+.fbui-topbar-left img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
 .fbui-logo-icon span {
 	color: #ffffff;
 	background: transparent;
