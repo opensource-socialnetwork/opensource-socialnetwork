@@ -48,14 +48,12 @@ if(!empty($anotation)) {
 }
 
 $can_like = !empty($subject) && !empty($type);
-$target   = null;
 
 if($can_like && $type == 'post') {
 		$can_like = false;
 		if(com_is_active('OssnWall')) {
 				$wall     = new OssnWall();
 				$wallpost = $wall->GetPost($subject);
-				$target   = $wallpost;
 
 				// ossn_wall_can_view_post() covers regular post visibility and closed-group viewing,
 				// but allows non-members on open groups. Enforce approved group membership for all groups.
@@ -72,35 +70,6 @@ if($can_like && $type == 'post') {
 						}
 				}
 		}
-} elseif($can_like && $type == 'entity') {
-		$target = ossn_get_entity($subject);
-		if(!$target) {
-				$can_like = false;
-		}
-} elseif($can_like && $type == 'object') {
-		$target = ossn_get_object($subject);
-		if(!$target) {
-				$can_like = false;
-		}
-}
-
-if($can_like) {
-		$hook_params = array(
-				'guid'          => $subject,
-				'type'          => $type,
-				'target'        => $target,
-				'reaction_type' => $reaction_type,
-				'user_guid'     => $user_guid,
-		);
-		if($type == 'post') {
-				$hook_params['post'] = $target;
-		} elseif($type == 'entity') {
-				$hook_params['entity'] = $target;
-		} elseif($type == 'object') {
-				$hook_params['object'] = $target;
-		}
-
-		$can_like = ossn_call_hook('likes', 'can:like', $hook_params, $can_like);
 }
 
 if(!$can_like) {
