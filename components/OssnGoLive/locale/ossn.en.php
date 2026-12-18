@@ -7,14 +7,6 @@
 
 $english = array(
 		'golive'                                        => 'Go Live',
-		'golive:admin:legend'                           => 'Cloudflare Stream Credentials',
-		'golive:admin:account:id'                       => 'Cloudflare Account ID',
-		'golive:admin:account:id:placeholder'           => 'Enter your 32-character Account ID',
-		'golive:admin:api:token'                        => 'Cloudflare Stream API Token (Bearer Token)',
-		'golive:admin:api:token:placeholder'            => 'Enter your Cloudflare API Token',
-		'golive:admin:api:token:note'                   => 'Ensure your token has permissions for Stream: Edit and Account: Read.',
-		'golive:error:credentials'                      => 'Cloudflare Stream credentials are not configured in the admin panel.',
-		'golive:error:cloudflare'                       => 'Failed to connect to Cloudflare Stream API. Please verify your credentials.',
 		'golive:wall:announcement'                      => 'is live now! Tune in to watch the broadcast.',
 		'golive:choose'                                 => 'Go Live Now',
 		'golive:choose:title'                           => 'Go Live via Browser',
@@ -38,9 +30,6 @@ $english = array(
 		'golive:started:livestream'                     => 'started a live broadcast.',
 		'golive:is:live'                                => 'is live now.',
 		'golive:stream:ended'                           => 'This live stream has ended.',
-		'golive:admin:cloudflare:subdomain'             => 'Cloudflare Stream Subdomain',
-		'golive:admin:cloudflare:subdomain:placeholder' => 'customer-xxxx',
-		'golive:admin:cloudflare:subdomain:note'        => 'Enter your Cloudflare Stream customer subdomain (e.g., customer-xyz).',
 		'ossn:notifications:golive'                     => '%s started live broadcast.',
 		'golive:admin:legend'                           => 'Cloudflare Live Streaming Setup',
 		'golive:admin:account:id'                       => 'Cloudflare Account ID',
@@ -51,15 +40,12 @@ $english = array(
 		'golive:admin:cloudflare:subdomain'             => 'Live Streaming Subdomain',
 		'golive:admin:cloudflare:subdomain:placeholder' => 'live.yourdomain.com',
 		'golive:admin:cloudflare:subdomain:note'        => 'The custom web address where your live broadcasts will be ingested and hosted.',
-		'golive:admin:notice:webrtc_views'              =>
-		'Direct browser streaming does not support live viewer counts. Viewer tracking will become available in future releases when utilizing external software integration.',
+		'golive:admin:notice:webrtc_views'              => 'Direct browser streaming does not support live viewer counts. Viewer tracking will become available in future releases when utilizing external software integration.',
 		// Friendly Guide Strings
 		'golive:admin:guide:title'                      => 'Need help setting up your keys?',
 		'golive:admin:guide:step1'                      => 'Find your Account ID: Log in to your Cloudflare dashboard and copy the 32-character ID found on the right-hand side of your main account overview page.',
-		'golive:admin:guide:step2'                      =>
-		'Create a Secure API Token: Go to your Cloudflare Profile > API Tokens > Create Token. Select "Create Custom Token", and give it permissions for Cloudflare Stream (Edit) and Stream Live Inputs (Edit). Never share or use your master global key here.',
-		'golive:admin:guide:step3'                      =>
-		'Set up your Subdomain: Create a DNS record on your domain (like live.yourdomain.com) and make sure it is proxied through Cloudflare (orange cloud enabled) for secure video streaming.',
+		'golive:admin:guide:step2'                      => 'Create a Secure API Token: Go to your Cloudflare Profile > API Tokens > Create Token. Select "Create Custom Token", and give it permissions for Cloudflare Stream (Edit) and Stream Live Inputs (Edit). Never share or use your master global key here.',
+		'golive:admin:guide:step3'                      => 'Set up your Subdomain: Create a DNS record on your domain (like live.yourdomain.com) and make sure it is proxied through Cloudflare (orange cloud enabled) for secure video streaming.',
 		'golive:status:offline'                         => 'OFFLINE',
 		'golive:status:live'                            => 'LIVE',
 		'golive:error:camera:notready'                  => 'Camera stream is not ready yet.',
@@ -75,5 +61,7 @@ $english = array(
 		'golive:error:settings:missing'                 => 'Cloudflare Account ID or API Token is missing. Please configure them in the admin panel.',
 		'golive:error:cloudflare:failed'                => 'Failed to connect to Cloudflare Stream. Please check your credentials.',
 		'golive:error:exception'                        => 'A server error occurred while communicating with Cloudflare',
+		'golive:error:credentials'                      => 'Cloudflare Stream credentials are not configured in the admin panel.',
+		'golive:error:cloudflare'                       => 'Failed to connect to Cloudflare Stream API. Please verify your credentials.',
 );
 ossn_register_languages('en', $english);
