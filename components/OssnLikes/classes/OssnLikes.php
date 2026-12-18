@@ -31,6 +31,16 @@ class OssnLikes extends OssnDatabase {
 						if(!$annotation) {
 								return false;
 						}
+						$hook_params = array(
+								'type'          => 'annotation',
+								'annotation'    => $annotation,
+								'guid'          => $subject_id,
+								'user_guid'     => (int) $guid,
+								'reaction_type' => $reaction_type,
+						);
+						if(!ossn_call_hook('likes', 'can:like', $hook_params, true)) {
+								return false;
+						}
 						ossn_trigger_callback('like', 'before:created', array(
 								'type'       => 'annotation',
 								'annotation' => $annotation,
@@ -39,6 +49,16 @@ class OssnLikes extends OssnDatabase {
 				if($type == 'post' || $type == 'object') {
 						$object = ossn_get_object($subject_id);
 						if(!$object) {
+								return false;
+						}
+						$hook_params = array(
+								'type'          => $type,
+								'object'        => $object,
+								'guid'          => $subject_id,
+								'user_guid'     => (int) $guid,
+								'reaction_type' => $reaction_type,
+						);
+						if(!ossn_call_hook('likes', 'can:like', $hook_params, true)) {
 								return false;
 						}
 						ossn_trigger_callback('like', 'before:created', array(
@@ -51,15 +71,39 @@ class OssnLikes extends OssnDatabase {
 						if(!$entity) {
 								return false;
 						}
+						$hook_params = array(
+								'type'          => 'entity',
+								'entity'        => $entity,
+								'guid'          => $subject_id,
+								'user_guid'     => (int) $guid,
+								'reaction_type' => $reaction_type,
+						);
+						if(!ossn_call_hook('likes', 'can:like', $hook_params, true)) {
+								return false;
+						}
 						ossn_trigger_callback('like', 'before:created', array(
 								'type'   => 'entity',
 								'entity' => $entity,
 						));
 				}
 				if(!$this->isLiked($subject_id, $guid, $type)) {
-						$this->statement("INSERT INTO ossn_likes (`subject_id`, `guid`, `type`, `subtype`)
-					           VALUES('{$subject_id}', '{$guid}', '{$type}', '{$reaction_type}');");
-						if($this->execute()) {
+						$params = array(
+								'into'   => 'ossn_likes',
+								'names'  => array(
+										'subject_id',
+										'guid',
+										'type',
+										'subtype',
+								),
+								'values' => array(
+										(int) $subject_id,
+										(int) $guid,
+										$type,
+										$reaction_type,
+								),
+						);
+						if($this->insert($params)) {
+								$params                 = array();
 								$params['subject_guid'] = $subject_id;
 								$params['owner_guid']   = $guid;
 								$params['type']         = "like:{$type}";
@@ -81,12 +125,12 @@ class OssnLikes extends OssnDatabase {
 		 */
 		public function isLiked($subject_id, $guid, $type = 'post') {
 				return $this->select(array(
-						'from' => 'ossn_likes',
+						'from'   => 'ossn_likes',
 						'wheres' => array(
 								OssnDatabase::wheres('subject_id', '=', $subject_id),
 								OssnDatabase::wheres('guid', '=', $guid),
 								OssnDatabase::wheres('type', '=', $type),
-						 ),
+						),
 				));
 		}
 
