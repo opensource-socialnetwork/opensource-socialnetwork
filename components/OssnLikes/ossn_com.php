@@ -59,6 +59,54 @@ function ossn_likes() {
 		ossn_add_hook('post', 'likes:entity', 'ossn_post_likes_entity');
 		ossn_add_hook('post', 'likes:object', 'ossn_post_likes_object');
 		ossn_add_hook('likes', 'can:like', 'ossn_likes_can_like_annotation_check');
+		ossn_add_hook('likes', 'can:like', 'ossn_likes_can_like_post_check');
+}
+/**
+ * Validate wall post visibility and group membership before allowing post likes.
+ *
+ * Ensures that when a user reacts to a wall post (`type == 'post'`), the post
+ * exists, is viewable by the user, and—for group posts—that the user is an
+ * approved member of the group (or an administrator).
+ *
+ * @param string $hook   Hook name ('likes').
+ * @param string $type   Hook type ('can:like').
+ * @param bool   $return Current permission decision.
+ * @param array  $params Hook parameters containing 'type', 'guid', and 'user_guid'.
+ *
+ * @return bool True if allowed, false to block the like action.
+ */
+function ossn_likes_can_like_post_check($hook, $type, $return, $params) {
+		if(!$return || empty($params['type']) || $params['type'] != 'post') {
+				return $return;
+		}
+
+		if(!com_is_active('OssnWall')) {
+				return false;
+		}
+
+		$post_guid = isset($params['guid']) ? (int) $params['guid'] : 0;
+		if($post_guid <= 0) {
+				return false;
+		}
+
+		$wall     = new OssnWall();
+		$wallpost = $wall->GetPost($post_guid);
+		if(!$wallpost || !ossn_wall_can_view_post($wallpost)) {
+				return false;
+		}
+
+		if($wallpost->type == 'group') {
+				if(!com_is_active('OssnGroups')) {
+						return false;
+				}
+				$user_guid = isset($params['user_guid']) ? (int) $params['user_guid'] : (int) ossn_loggedin_user()->guid;
+				$group     = ossn_get_group_by_guid($wallpost->owner_guid);
+				if(!$group || (!ossn_isAdminLoggedin() && !$group->isMember($group->guid, $user_guid))) {
+						return false;
+				}
+		}
+
+		return $return;
 }
 /**
  * Validate parent post visibility and group membership before allowing annotation likes.
