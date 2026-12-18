@@ -560,16 +560,49 @@ function ossn_comment_page($pages) {
 		$page = $pages[0];
 		switch ($page) {
 		case 'image':
-				$comment = ossn_get_comment($pages[1]);
-				if(!empty($pages[1]) && !empty($pages[2]) && $comment) {
-						$file = $comment->getPhotoFile();
-						if(!$file) {
-								ossn_error_page();
-						}
-						$file->output();
-				} else {
+				$comment_guid = $pages[1];
+				$comment      = ossn_get_comment($comment_guid);
+				if(empty($comment_guid) || !$comment) {
 						ossn_error_page();
+						return;
 				}
+
+				$ctype        = str_replace('comments:', '', $comment->type);
+				$subject_guid = $comment->subject_guid;
+				$target       = false;
+
+				if($ctype === 'post' && com_is_active('OssnWall')) {
+						$wall   = new OssnWall();
+						$target = $wall->GetPost($subject_guid);
+						if(!$target || !ossn_wall_can_view_post($target)) {
+								ossn_error_page();
+								return;
+						}
+				} elseif($ctype === 'entity') {
+						$target = ossn_get_entity($subject_guid);
+				} elseif($ctype === 'object') {
+						$target = ossn_get_object($subject_guid);
+				}
+
+				$hook_params = array(
+						'guid'   => $subject_guid,
+						'type'   => $ctype,
+						'ctype'  => $ctype,
+						'target' => $target,
+				);
+
+				$allowed = ossn_call_hook('comments', 'all:access', $hook_params, true);
+				if($allowed === false) {
+						ossn_error_page();
+						return;
+				}
+
+				$file = $comment->getPhotoFile();
+				if(!$file) {
+						ossn_error_page();
+						return;
+				}
+				$file->output();
 				break;
 		case 'attachment':
 				header('Content-Type: application/json');
