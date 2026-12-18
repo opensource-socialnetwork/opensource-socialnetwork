@@ -17,7 +17,7 @@ if(!ossn_isLoggedin() || !$user || empty($user->guid)) {
 		echo json_encode(array(
 				'process' => 0,
 		));
-		exit;
+		exit();
 }
 
 $user_guid   = (int) $user->guid;
@@ -39,7 +39,7 @@ if(!$object) {
 		echo json_encode(array(
 				'process' => 0,
 		));
-		exit;
+		exit();
 }
 
 $hook_params = array(
@@ -58,7 +58,7 @@ if($can_comment === false) {
 		echo json_encode(array(
 				'process' => 0,
 		));
-		exit;
+		exit();
 }
 
 //comment text
@@ -75,7 +75,7 @@ if($OssnComment->PostComment($object_guid, $user_guid, $comment, 'object')) {
 						'comment' => $data,
 						'process' => 1,
 				));
-				exit;
+				exit();
 		}
 } else {
 		if(!ossn_is_xhr()) {
@@ -85,6 +85,6 @@ if($OssnComment->PostComment($object_guid, $user_guid, $comment, 'object')) {
 				echo json_encode(array(
 						'process' => 0,
 				));
-				exit;
+				exit();
 		}
 }
