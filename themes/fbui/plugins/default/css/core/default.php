@@ -361,7 +361,6 @@ a {
     margin-top: 10px;
 }
 
-.ossn-layout-media .like-share,
 .ossn-layout-media .comments-list {
     margin-left: -10px;
     margin-right: -10px;
