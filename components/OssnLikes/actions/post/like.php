@@ -23,7 +23,7 @@ if(!ossn_isLoggedin() || !$user || empty($user->guid)) {
 		exit();
 }
 
-$user_guid = (int)$user->guid;
+$user_guid = (int) $user->guid;
 $is_admin  = ossn_isAdminLoggedin();
 
 $OssnLikes = new OssnLikes();
@@ -37,39 +37,70 @@ $subject = null;
 $type    = null;
 
 if(!empty($anotation)) {
-		$subject = $anotation;
+		$subject = (int) $anotation;
 		$type    = 'post';
 }
 if(!empty($entity)) {
-		$subject = $entity;
+		$subject = (int) $entity;
 		$type    = 'entity';
 }
 if(!empty($object)) {
-		$subject = $object;
+		$subject = (int) $object;
 		$type    = 'object';
 }
 
 $can_like = !empty($subject) && !empty($type);
+$target   = null;
 
 if($can_like && $type == 'post') {
 		$can_like = false;
 		$wall     = new OssnWall();
 		$wallpost = $wall->GetPost($subject);
+		$target   = $wallpost;
 
-		if($wallpost) {
+		// ossn_wall_can_view_post() is a deny-list check and still allows non-members
+		// on open groups, so enforce approved group membership for any group post.
+		if($wallpost && ossn_wall_can_view_post($wallpost)) {
 				if($wallpost->type == 'group') {
-						$group = ossn_get_group_by_guid($wallpost->owner_guid);
-						if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
-								$can_like = true;
+						if(com_is_active('OssnGroups')) {
+								$group = ossn_get_group_by_guid($wallpost->owner_guid);
+								if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
+										$can_like = true;
+								}
 						}
 				} else {
-						if($is_admin || $wallpost->owner_guid == $user_guid || $wallpost->access == OSSN_PUBLIC) {
-								$can_like = true;
-						} elseif($wallpost->access == OSSN_FRIENDS && ossn_user_is_friend($wallpost->owner_guid, $user_guid)) {
-								$can_like = true;
-						}
+						$can_like = true;
 				}
 		}
+} elseif($can_like && $type == 'entity') {
+		$target = ossn_get_entity($subject);
+		if(!$target) {
+				$can_like = false;
+		}
+} elseif($can_like && $type == 'object') {
+		$target = ossn_get_object($subject);
+		if(!$target) {
+				$can_like = false;
+		}
+}
+
+if($can_like) {
+		$hook_params = array(
+				'guid'          => $subject,
+				'type'          => $type,
+				'target'        => $target,
+				'reaction_type' => $reaction_type,
+				'user_guid'     => $user_guid,
+		);
+		if($type == 'post') {
+				$hook_params['post'] = $target;
+		} elseif($type == 'entity') {
+				$hook_params['entity'] = $target;
+		} elseif($type == 'object') {
+				$hook_params['object'] = $target;
+		}
+
+		$can_like = ossn_call_hook('likes', 'can:like', $hook_params, $can_like);
 }
 
 if(!$can_like) {
