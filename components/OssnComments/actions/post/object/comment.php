@@ -42,25 +42,6 @@ if(!$object) {
 		exit();
 }
 
-$hook_params = array(
-		'guid'      => $object_guid,
-		'type'      => 'object',
-		'object'    => $object,
-		'user_guid' => $user_guid,
-);
-
-$can_comment = ossn_call_hook('comment', 'can:comment', $hook_params, true);
-if($can_comment === false) {
-		if(!ossn_is_xhr()) {
-				redirect(REF);
-		}
-		header('Content-Type: application/json');
-		echo json_encode(array(
-				'process' => 0,
-		));
-		exit();
-}
-
 //comment text
 $comment = input('comment');
 if($OssnComment->PostComment($object_guid, $user_guid, $comment, 'object')) {
