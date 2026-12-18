@@ -44,6 +44,15 @@ class OssnComments extends OssnAnnotation {
 						if(!$postc) {
 								return false;
 						}
+						$hook_params = array(
+								'type'      => $type,
+								'object'    => $postc,
+								'guid'      => $subject_id,
+								'user_guid' => (int) $guid,
+						);
+						if(!ossn_call_hook('comment', 'can:comment', $hook_params, true)) {
+								return false;
+						}
 						ossn_trigger_callback('comment', 'before:created', array(
 								'type'   => $type,
 								'object' => $postc,
@@ -53,6 +62,15 @@ class OssnComments extends OssnAnnotation {
 				if($type == 'entity') {
 						$entityc = ossn_get_entity($subject_id);
 						if(!$entityc) {
+								return false;
+						}
+						$hook_params = array(
+								'type'      => 'entity',
+								'entity'    => $entityc,
+								'guid'      => $subject_id,
+								'user_guid' => (int) $guid,
+						);
+						if(!ossn_call_hook('comment', 'can:comment', $hook_params, true)) {
 								return false;
 						}
 						ossn_trigger_callback('comment', 'before:created', array(
@@ -74,7 +92,7 @@ class OssnComments extends OssnAnnotation {
 				$comment = str_replace(array("\r\n", "\r"), "\n", $comment);
 				$comment = preg_replace('/\n{3,}/', "\n\n", $comment);
 				$comment = trim($comment);
-				
+
 				$this->subject_guid = $subject_id;
 				$this->owner_guid   = $guid;
 				$this->type         = "comments:{$type}";
