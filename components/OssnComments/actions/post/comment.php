@@ -28,26 +28,29 @@ $image       = input('comment-attachment');
 if(!empty($image)) {
 		$OssnComment->comment_image = $image;
 }
-//post on which comment is going to be posted
-$post     = (int) input('post');
-$wall     = new OssnWall();
-$wallpost = $wall->GetPost($post);
 
+$post        = (int) input('post');
+$wallpost    = null;
 $can_comment = false;
 
 // ossn_wall_can_view_post() covers regular post visibility (public, friends, author, admin)
 // and closed-group (OSSN_PRIVATE) viewing, but it returns true for open/public groups to non-members.
 // In all groups (open or closed), only approved group members or admins are allowed to comment.
-if($wallpost && ossn_wall_can_view_post($wallpost)) {
-		if($wallpost->type == 'group') {
-				if(com_is_active('OssnGroups')) {
-						$group = ossn_get_group_by_guid($wallpost->owner_guid);
-						if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
-								$can_comment = true;
+if(com_is_active('OssnWall')) {
+		$wall     = new OssnWall();
+		$wallpost = $wall->GetPost($post);
+
+		if($wallpost && ossn_wall_can_view_post($wallpost)) {
+				if($wallpost->type == 'group') {
+						if(com_is_active('OssnGroups')) {
+								$group = ossn_get_group_by_guid($wallpost->owner_guid);
+								if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
+										$can_comment = true;
+								}
 						}
+				} else {
+						$can_comment = true;
 				}
-		} else {
-				$can_comment = true;
 		}
 }
 
@@ -55,6 +58,7 @@ $hook_params = array(
 		'guid'      => $post,
 		'type'      => 'post',
 		'post'      => $wallpost,
+		'target'    => $wallpost,
 		'user_guid' => $user_guid,
 );
 
