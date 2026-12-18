@@ -298,24 +298,16 @@ function ossn_wall_can_view_post($post) {
 		//re-opened on 27-06-2021 thanks to Haydar Alkaduhimi for reporting it.
 		//fixing again on 18-09-2021 user can not view own post.
 		//fixing admins can not view friends only post if they are not friends October 20th 2024  #2403
-		if(isset($post->access)) {
-				if($post->access == OSSN_PRIVATE) {
-						if(!ossn_isLoggedin() || (!ossn_isAdminLoggedin() && $loggedin->guid != $post->poster_guid)) {
-								return false;
-						}
-				} elseif($post->access == OSSN_FRIENDS) {
-						if(
-								(isset($post->access) && $post->access == OSSN_FRIENDS && !ossn_isLoggedin()) ||
-								(!ossn_isAdminLoggedin() &&
-										ossn_isLoggedin() &&
-										$loggedin->guid != $post->poster_guid &&
-										$post->access == OSSN_FRIENDS &&
-										ossn_isLoggedin() &&
-										!ossn_user_is_friend($loggedin->guid, $post->poster_guid))
-						) {
-								return false;
-						}
-				}
+		if(
+				(isset($post->access) && $post->access == OSSN_FRIENDS && !ossn_isLoggedin()) ||
+				(!ossn_isAdminLoggedin() &&
+						ossn_isLoggedin() &&
+						$loggedin->guid != $post->poster_guid &&
+						$post->access == OSSN_FRIENDS &&
+						ossn_isLoggedin() &&
+						!ossn_user_is_friend($loggedin->guid, $post->poster_guid))
+		) {
+				return false;
 		}
 		//[B] Close group post is accessible when not loggedin #1997
 		if($post->type == 'group' && com_is_active('OssnGroups')) {
