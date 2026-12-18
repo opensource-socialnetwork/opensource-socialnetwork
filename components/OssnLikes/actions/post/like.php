@@ -39,12 +39,10 @@ $type    = null;
 if(!empty($anotation)) {
 		$subject = (int) $anotation;
 		$type    = 'post';
-}
-if(!empty($entity)) {
+} elseif(!empty($entity)) {
 		$subject = (int) $entity;
 		$type    = 'entity';
-}
-if(!empty($object)) {
+} elseif(!empty($object)) {
 		$subject = (int) $object;
 		$type    = 'object';
 }
@@ -54,22 +52,24 @@ $target   = null;
 
 if($can_like && $type == 'post') {
 		$can_like = false;
-		$wall     = new OssnWall();
-		$wallpost = $wall->GetPost($subject);
-		$target   = $wallpost;
+		if(com_is_active('OssnWall')) {
+				$wall     = new OssnWall();
+				$wallpost = $wall->GetPost($subject);
+				$target   = $wallpost;
 
-		// ossn_wall_can_view_post() is a deny-list check and still allows non-members
-		// on open groups, so enforce approved group membership for any group post.
-		if($wallpost && ossn_wall_can_view_post($wallpost)) {
-				if($wallpost->type == 'group') {
-						if(com_is_active('OssnGroups')) {
-								$group = ossn_get_group_by_guid($wallpost->owner_guid);
-								if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
-										$can_like = true;
+				// ossn_wall_can_view_post() covers regular post visibility and closed-group viewing,
+				// but allows non-members on open groups. Enforce approved group membership for all groups.
+				if($wallpost && ossn_wall_can_view_post($wallpost)) {
+						if($wallpost->type == 'group') {
+								if(com_is_active('OssnGroups')) {
+										$group = ossn_get_group_by_guid($wallpost->owner_guid);
+										if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
+												$can_like = true;
+										}
 								}
+						} else {
+								$can_like = true;
 						}
-				} else {
-						$can_like = true;
 				}
 		}
 } elseif($can_like && $type == 'entity') {
