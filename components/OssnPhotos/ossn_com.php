@@ -52,7 +52,7 @@ function ossn_photos_initialize() {
 		ossn_add_hook('cover:view', 'profile:controls', 'ossn_album_cover_photo_menu');
 		ossn_add_hook('wall:template', 'album:photos:wall', 'ossn_photos_wall');
 		ossn_add_hook('comments', 'all:access', 'ossn_photos_comments_all_access');
-	
+
 		//[B] Wrong Notifications because of 'notification:participants' #1822
 		ossn_add_hook('notification:participants', 'like:entity:file:profile:photo', 'ossn_profile_photo_cover_like_participants_deny');
 		ossn_add_hook('notification:participants', 'like:entity:file:profile:cover', 'ossn_profile_photo_cover_like_participants_deny');
@@ -185,33 +185,45 @@ function ossn_notification_like_album_redirect_uri($hook, $type, $return, $param
  * @access private
  */
 function ossn_photos_like_comment_permission_check($callback, $type, $params) {
-		if(isset($params['type']) && $params['type'] == 'entity') {
+		if(empty($params['type'])) {
+				return;
+		}
+
+		$album = null;
+
+		if($params['type'] == 'object') {
+				if(isset($params['object']) && $params['object']->subtype == 'ossn:album') {
+						$album = $params['object'];
+				}
+		} elseif($params['type'] == 'entity') {
 				if(isset($params['entity']) && isset($params['entity']->subtype) && $params['entity']->subtype == 'file:ossn:aphoto') {
-						$album = ossn_get_object($params['entity']->owner_guid);
-						if($album && $album->subtype == 'ossn:album') {
-								$user          = new OssnUser();
-								$loggedin_guid = ossn_loggedin_user()->guid;
-								//[B] User can not comment on friend only, own album photo #2039
-								if($album->access == OSSN_FRIENDS && $loggedin_guid != $album->owner_guid && !$user->isFriend($album->owner_guid, $loggedin_guid)) {
-										if(!ossn_is_xhr()) {
-												redirect(REF);
-										} else {
-												header('Content-Type: application/json');
-												if($callback == 'comment') {
-														echo json_encode(array(
-																'process' => 0,
-														));
-												}
-												if($callback == 'like') {
-														echo json_encode(array(
-																'done'      => 0,
-																'container' => false,
-																'button'    => ossn_print('ossn:like'),
-														));
-												}
-												exit();
-										}
+						$parent = ossn_get_object($params['entity']->owner_guid);
+						if($parent && $parent->subtype == 'ossn:album') {
+								$album = $parent;
+						}
+				}
+		}
+
+		if($album) {
+				$loggedin_guid = ossn_loggedin_user()->guid;
+				if($album->access == OSSN_FRIENDS && $loggedin_guid != $album->owner_guid && !ossn_user_is_friend($album->owner_guid, $loggedin_guid)) {
+						if(!ossn_is_xhr()) {
+								redirect(REF);
+						} else {
+								header('Content-Type: application/json');
+								if($callback == 'comment') {
+										echo json_encode(array(
+												'process' => 0,
+										));
 								}
+								if($callback == 'like') {
+										echo json_encode(array(
+												'done'      => 0,
+												'container' => false,
+												'button'    => ossn_print('ossn:like'),
+										));
+								}
+								exit();
 						}
 				}
 		}
@@ -562,7 +574,7 @@ function ossn_album_page_handler($album) {
 								exit();
 						}
 				} else {
-					ossn_error_page();	
+						ossn_error_page();
 				}
 				break;
 		case 'getcover':
