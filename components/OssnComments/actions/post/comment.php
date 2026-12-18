@@ -24,45 +24,41 @@ $user_guid   = (int) $user->guid;
 $is_admin    = ossn_isAdminLoggedin();
 $OssnComment = new OssnComments();
 $image       = input('comment-attachment');
-//comment image check if is attached or not
 if(!empty($image)) {
 		$OssnComment->comment_image = $image;
 }
 
-$post        = (int) input('post');
-$wallpost    = null;
-$can_comment = false;
+$post = (int) input('post');
+$type = input('type');
+if(empty($type)) {
+		$type = 'post';
+}
+
+$can_comment = $post > 0;
 
 // ossn_wall_can_view_post() covers regular post visibility (public, friends, author, admin)
-// and closed-group (OSSN_PRIVATE) viewing, but it returns true for open/public groups to non-members.
-// In all groups (open or closed), only approved group members or admins are allowed to comment.
-if(com_is_active('OssnWall')) {
-		$wall     = new OssnWall();
-		$wallpost = $wall->GetPost($post);
+// and closed-group (OSSN_PRIVATE) viewing, but allows non-members on open groups.
+if($can_comment && $type == 'post') {
+		$can_comment = false;
+		if(com_is_active('OssnWall')) {
+				$wall     = new OssnWall();
+				$wallpost = $wall->GetPost($post);
 
-		if($wallpost && ossn_wall_can_view_post($wallpost)) {
-				if($wallpost->type == 'group') {
-						if(com_is_active('OssnGroups')) {
-								$group = ossn_get_group_by_guid($wallpost->owner_guid);
-								if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
-										$can_comment = true;
+				if($wallpost && ossn_wall_can_view_post($wallpost)) {
+						if($wallpost->type == 'group') {
+								if(com_is_active('OssnGroups')) {
+										$group = ossn_get_group_by_guid($wallpost->owner_guid);
+										if($group && ($is_admin || $group->isMember($group->guid, $user_guid))) {
+												$can_comment = true;
+										}
 								}
+						} else {
+								$can_comment = true;
 						}
-				} else {
-						$can_comment = true;
 				}
 		}
 }
 
-$hook_params = array(
-		'guid'      => $post,
-		'type'      => 'post',
-		'post'      => $wallpost,
-		'target'    => $wallpost,
-		'user_guid' => $user_guid,
-);
-
-$can_comment = ossn_call_hook('comment', 'can:comment', $hook_params, $can_comment);
 if(!$can_comment) {
 		if(!ossn_is_xhr()) {
 				redirect(REF);
@@ -74,30 +70,29 @@ if(!$can_comment) {
 		exit();
 }
 
-//comment text
-$comment = input('comment');
-if($OssnComment->PostComment($post, $user_guid, $comment)) {
+$comment    = input('comment');
+$comment_id = $OssnComment->PostComment($post, $user_guid, $comment, $type);
+
+if($comment_id) {
 		$vars            = array();
-		$vars['comment'] = (array) ossn_get_comment($OssnComment->getCommentId());
+		$vars['comment'] = (array) ossn_get_comment($comment_id);
 		$data            = ossn_comment_view($vars);
 		if(!ossn_is_xhr()) {
 				redirect(REF);
-		} else {
-				header('Content-Type: application/json');
-				echo json_encode(array(
-						'comment' => $data,
-						'process' => 1,
-				));
-				exit();
 		}
-} else {
-		if(!ossn_is_xhr()) {
-				redirect(REF);
-		} else {
-				header('Content-Type: application/json');
-				echo json_encode(array(
-						'process' => 0,
-				));
-				exit();
-		}
+		header('Content-Type: application/json');
+		echo json_encode(array(
+				'comment' => $data,
+				'process' => 1,
+		));
+		exit();
 }
+
+if(!ossn_is_xhr()) {
+		redirect(REF);
+}
+header('Content-Type: application/json');
+echo json_encode(array(
+		'process' => 0,
+));
+exit();
