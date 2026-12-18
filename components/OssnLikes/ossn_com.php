@@ -58,8 +58,55 @@ function ossn_likes() {
 		ossn_add_hook('post', 'likes', 'ossn_post_likes');
 		ossn_add_hook('post', 'likes:entity', 'ossn_post_likes_entity');
 		ossn_add_hook('post', 'likes:object', 'ossn_post_likes_object');
+		ossn_add_hook('likes', 'can:like', 'ossn_likes_can_like_annotation_check');
 }
+/**
+ * Validate parent post visibility and group membership before allowing annotation likes.
+ *
+ * Ensures that when a user likes a wall post comment (`comments:post`), the parent
+ * post exists, is viewable by the user, and—for group posts—that the user is an
+ * approved member of the group (or an administrator).
+ *
+ * @param string $hook   Hook name ('likes').
+ * @param string $type   Hook type ('can:like').
+ * @param bool   $return Current permission decision.
+ * @param array  $params Hook parameters containing 'type', 'annotation', and 'user_guid'.
+ *
+ * @return bool True if allowed, false to block the like action.
+ */
+function ossn_likes_can_like_annotation_check($hook, $type, $return, $params) {
+		if(!$return || empty($params['type']) || $params['type'] != 'annotation') {
+				return $return;
+		}
 
+		$comment = isset($params['annotation']) ? $params['annotation'] : null;
+		if(!$comment || empty($comment->type) || $comment->type != 'comments:post') {
+				return $return;
+		}
+
+		if(!com_is_active('OssnWall')) {
+				return false;
+		}
+
+		$wall     = new OssnWall();
+		$wallpost = $wall->GetPost($comment->subject_guid);
+		if(!$wallpost || !ossn_wall_can_view_post($wallpost)) {
+				return false;
+		}
+
+		if($wallpost->type == 'group') {
+				if(!com_is_active('OssnGroups')) {
+						return false;
+				}
+				$user_guid = isset($params['user_guid']) ? (int) $params['user_guid'] : (int) ossn_loggedin_user()->guid;
+				$group     = ossn_get_group_by_guid($wallpost->owner_guid);
+				if(!$group || (!ossn_isAdminLoggedin() && !$group->isMember($group->guid, $user_guid))) {
+						return false;
+				}
+		}
+
+		return $return;
+}
 /**
  * Add a like menu item in post
  *
