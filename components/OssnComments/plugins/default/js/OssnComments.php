@@ -55,7 +55,9 @@ Ossn.ExecuteCommentPipeline = function(targetUrl, $container, typeKey, callbackN
 					 * Caps consecutive newlines at 2, trimming away 3 or more.
 					 */
 					plainText = plainText.replace(/\n{3,}/g, '\n\n');
-
+					
+					//remove old textaarea fiest
+					$form.find("textarea[name='comment']").remove();
 					$form.append("<textarea name='comment' class='hidden'></textarea>");
 					$form.find('textarea[name="comment"]').text(plainText); // Safe text binding escape
 					$form.submit();
