@@ -125,73 +125,17 @@ class OssnObject extends OssnEntities {
 				if(empty($this->object_guid)) {
 						return false;
 				}
-				//caching
-				$cache = new OssnDynamicCaching();
-				if($cache->isAvailableEnabled()) {
-						try {
-								$data = $cache->handler()->get("OssnObject->getObjectById():guid={$this->object_guid}");
-								return arrayObject($data, get_class($this));
-						} catch (OssnDynamicCacheKeyNotExists $e) {
-								//key doesn't exists so we will just fetch and store at end
-								//because if found it return in first step otherwise below step is excuted in both cases
-								//catching it because we don't want to terminate process
-						}
-				}
-				$params['from']   = 'ossn_object as o';
-				$params['params'] = array(
-						'o.guid',
-						'o.time_created',
-						'o.time_updated',
-						'o.owner_guid',
-						'o.description',
-						'o.title',
-						'o.type',
-						'o.subtype',
-				);
 
-				$params['wheres'] = array(
-						array(
-								'name'     => 'o.guid',
-								'operator' => '=',
-								'value'    => $this->object_guid,
-						),
-				);
-				//there is no need to order as its will fetch only one record
 				unset($this->order_by);
 
-				$object = $this->select($params);
-				if($object) {
-						$this->owner_guid = $object->guid;
-						$this->subtype    = '';
-						$this->type       = 'object';
-						$entities         = $this->get_entities();
+				$items = $this->fetchObjectsByGuids(array((int) $this->object_guid));
+				$guid  = (int) $this->object_guid;
 
-						if($entities) {
-								$fileds = array();
-								foreach ($entities as $entity) {
-										$fields[$entity->subtype] = $entity->value;
-								}
-								$object_array = get_object_vars($object);
-								if(is_array($object_array)) {
-										$data = array_merge($object_array, $fields);
-								}
-								if(!empty($fields)) {
-										$result = arrayObject($data, get_class($this));
-										if($cache->isAvailableEnabled()) {
-												$cache->handler()->store("OssnObject->getObjectById():guid={$this->object_guid}", $result);
-										}
-										return $result;
-								}
-						}
-						$object = arrayObject($object, get_class($this));
-						if($cache->isAvailableEnabled()) {
-								$cache->handler()->store("OssnObject->getObjectById():guid={$this->object_guid}", $object);
-						}
-						return $object;
+				if(isset($items[$guid])) {
+						return $items[$guid];
 				}
 				return false;
 		}
-
 		/**
 		 * Get newly created object
 		 *
@@ -330,19 +274,18 @@ class OssnObject extends OssnEntities {
 		/**
 		 * Search object by its title, description etc
 		 *
-		 * @param string  $params['search_type']	true(default) to performs matching on a per-character basis false for performs matching on exact value.
-		 * @param string  $params['subtype']		Valid object subtype
-		 * @param string  $param['type']			Valid object type
-		 * @param string  $param['title']			Valid object title
-		 * @param string  $param['description']		Valid object description
-		 * @param int     $param['owner_guid']  	A valid owner guid, which results integer value
-		 * @param array   $param['entities_pairs']  A entities pairs options, must be array
-		 * @param boolean $param['count']			True if you wanted to count search items.
-		 * @param init    $param['limit']			Result limit default, Default is 10 values
-		 * @param string  $param['order_by']		To show result in sepcific order. Default is Assending
+		 * @param string  $params['search_type']    true(default) to performs matching on a per-character basis false for performs matching on exact value.
+		 * @param string  $params['subtype']        Valid object subtype
+		 * @param string  $params['type']           Valid object type
+		 * @param string  $params['title']          Valid object title
+		 * @param string  $params['description']    Valid object description
+		 * @param int     $params['owner_guid']     A valid owner guid, which results integer value
+		 * @param array   $params['entities_pairs'] A entities pairs options, must be array
+		 * @param boolean $params['count']          True if you wanted to count search items.
+		 * @param int     $params['limit']          Result limit default, Default is 10 values
+		 * @param string  $params['order_by']       To show result in specific order. Default is Ascending
 		 *
-		 * @reutrn array|boolean
-		 *
+		 * @return array|boolean
 		 */
 		public function searchObject(array $params = array()) {
 				self::initAttributes();
@@ -463,19 +406,12 @@ class OssnObject extends OssnEntities {
 						foreach ($options['entities_pairs'] as $key => $pair) {
 								$comparator = empty($pair['comparator']) ? '=' : $pair['comparator'];
 								if(!empty($pair['name']) && isset($pair['value']) && !empty($comparator)) {
-										//[E] slashes doesn't required for entites pairs search #2508
-										//if(!empty($pair['value'])) {
-										//		$pair['value'] = addslashes($pair['value']);
-										//}
 										$wheres[] = "e{$key}.type='object'";
 										$wheres[] = "e{$key}.subtype='{$pair['name']}'";
 
-										//old query like in single line string
 										if(isset($pair['wheres']) && !empty($pair['wheres'])) {
 												$wheres[] = str_replace('[this].', "emd{$key}.", $pair['wheres']);
 										} else {
-												//$wheres_pairs[] = "emd{$key}.value {$comparator} '{$pair['value']}'";
-												//v8.8 uses prepared wheres
 												$wheres[] = OssnDatabase::wheres("emd{$key}.value", $comparator, $pair['value']);
 										}
 
@@ -537,14 +473,115 @@ class OssnObject extends OssnEntities {
 				//load fetch query after count condition #1316
 				$this->get = $this->select($params, true);
 				if($this->get) {
-						foreach ($this->get as $object) {
-								$this->object_guid = $object->guid;
-								$objects[]         = $this->getObjectById();
+						$guids = array();
+						foreach($this->get as $row) {
+								if(isset($row->guid) && (int) $row->guid > 0) {
+										$guids[] = (int) $row->guid;
+								}
 						}
-						return $objects;
+
+						$byGuid = $this->fetchObjectsByGuids($guids);
+						if(!empty($byGuid)) {
+								return array_values($byGuid);
+						}
 				}
 				return false;
 		}
+		/**
+		 * Load hydrated OssnObject instances for one or more GUIDs.
+		 *
+		 * Checks OssnDynamicCaching first, fetches missing base rows and entity
+		 * metadata in batches, hydrates via hydrate(), and preserves input order.
+		 *
+		 * @param array $guids Object GUIDs
+		 *
+		 * @return array Map of [guid => OssnObject]
+		 */
+		protected function fetchObjectsByGuids(array $guids) {
+				$cleanGuids = array();
+				foreach($guids as $guid) {
+						$id = (int) $guid;
+						if($id > 0) {
+								$cleanGuids[$id] = $id;
+						}
+				}
+
+				if(empty($cleanGuids)) {
+						return array();
+				}
+
+				$orderedGuids = array_values($cleanGuids);
+				$cache        = new OssnDynamicCaching();
+				$cacheActive  = $cache->isAvailableEnabled();
+				$resolved     = array();
+				$missingIds   = array();
+
+				foreach($orderedGuids as $guid) {
+						if($cacheActive) {
+								try {
+										$cached = $cache->handler()->get("OssnObject->getObjectById():guid={$guid}");
+										if($cached instanceof OssnObject) {
+												$resolved[$guid] = $cached;
+												continue;
+										}
+										$resolved[$guid] = $this->hydrate((array) $cached, array());
+										continue;
+								} catch (OssnDynamicCacheKeyNotExists $e) {
+										// Cache miss; queue GUID for batch fetch.
+								}
+						}
+						$missingIds[] = $guid;
+				}
+				if(!empty($missingIds)) {
+						$rowsByGuid = array();
+						$chunks     = array_chunk($missingIds, 100);
+						foreach($chunks as $chunk) {
+								$arg = array(
+										'from'   => 'ossn_object AS o',
+										'params' => array(
+												'o.guid',
+												'o.time_created',
+												'o.time_updated',
+												'o.owner_guid',
+												'o.description',
+												'o.title',
+												'o.type',
+												'o.subtype',
+										),
+										'wheres' => array(
+												OssnDatabase::wheres('o.guid', 'IN', $chunk),				  
+										),
+								);
+								$rows   = $this->select($arg, true);
+								if($rows) {
+										foreach($rows as $row) {
+												$rowsByGuid[(int) $row->guid] = $row;
+										}
+								}
+						}
+						$metaMap = $this->fetchMetadataBatched('object', $missingIds);
+						foreach($missingIds as $guid) {
+								if(isset($rowsByGuid[$guid])) {
+										$rowMeta         = isset($metaMap[$guid]) ? $metaMap[$guid] : array();
+										$item            = $this->hydrate($rowsByGuid[$guid], $rowMeta);
+										$resolved[$guid] = $item;
+
+										if($cacheActive) {
+												$cache->handler()->store("OssnObject->getObjectById():guid={$guid}", $item);
+										}
+								}
+						}
+				}
+
+				$objects = array();
+				foreach($orderedGuids as $guid) {
+						if(isset($resolved[$guid])) {
+								$objects[$guid] = $resolved[$guid];
+						}
+				}
+
+				return $objects;
+		}		
 		/**
 		 * A object save function
 		 *

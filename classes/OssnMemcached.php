@@ -45,7 +45,7 @@ class OssnMemcached implements MemoryCaching {
 		 */
 		public function store($key, $value) {
 				if(empty($key)) {
-						return false;
+						throw new InvalidArgumentException('Cache key cannot be empty');
 				}
 				$key = "{$this->namespace_key}{$key}";
 				//we are using apcu_store not add because this will overwrite
@@ -62,7 +62,7 @@ class OssnMemcached implements MemoryCaching {
 		 */
 		public function get($key) {
 				if(empty($key)) {
-						return false;
+						throw new InvalidArgumentException('Cache key cannot be empty');
 				}
 				$key  = "{$this->namespace_key}{$key}";
 				$data = $this->memcached->get($key);
@@ -82,7 +82,7 @@ class OssnMemcached implements MemoryCaching {
 		 */
 		public function delete($key) {
 				if(empty($key)) {
-						return false;
+						throw new InvalidArgumentException('Cache key cannot be empty');
 				}
 				$key = "{$this->namespace_key}{$key}";
 				return $this->memcached->delete($key);

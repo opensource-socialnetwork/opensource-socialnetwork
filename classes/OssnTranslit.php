@@ -43,7 +43,17 @@ class OssnTranslit {
 	static public function urlize($string, $separator = '-') {
 		// Iñtërnâtiônàlizætiøn, AND 日本語!
 		if(empty($string)){
-			return $string;	
+			return $string;
+		}
+		if(!is_string($string)){
+			$string = (string) $string;
+		}
+		if($separator !== '-' && $separator !== '_'){
+			$separator = '-';
+		}
+		// Decode entities once so &amp; / &#039; do not become literal slug tokens.
+		if(function_exists('html_entity_decode')){
+			$string = html_entity_decode($string, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 		}
 		// try to force combined chars because the translit map and others expect it
 		if (self::hasNormalizerSupport()) {
@@ -55,8 +65,8 @@ class OssnTranslit {
 		// Internationalization, AND 日本語!
 		$string = self::transliterateAscii($string);
 
-		// allow HTML tags in titles
-		$string = preg_replace('~<([a-zA-Z][^>]*)>~', ' $1 ', $string);
+		// Strip HTML tags instead of turning tag names/attributes into slug words.
+		$string = strip_tags($string);
 
 		// more substitutions
 		// @todo put these somewhere else
@@ -97,14 +107,22 @@ class OssnTranslit {
 
 		// ['internationalization', 'and', '日本語']
 		$words = preg_split($pattern, $string, -1, PREG_SPLIT_NO_EMPTY);
+		if(!is_array($words) || empty($words)){
+			return '';
+		}
 
 		// ['internationalization', 'and', '%E6%97%A5%E6%9C%AC%E8%AA%9E']
 		$words = array_map('urlencode', $words);
 
 		// internationalization-and-%E6%97%A5%E6%9C%AC%E8%AA%9E
-		return implode($separator, $words);
-	}
+		$slug = implode($separator, $words);
 
+		$quoted = preg_quote($separator, '~');
+		$slug   = preg_replace('~' . $quoted . '+~', $separator, $slug);
+		$slug   = trim($slug, $separator);
+
+		return $slug;
+	}
 	/**
 	 * Transliterate Western multibyte chars to ASCII
 	 *

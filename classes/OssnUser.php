@@ -27,6 +27,143 @@ class OssnUser extends OssnEntities {
 				$this->data = new stdClass();
 		}
 		/**
+		 * Delete cache keys for the current user object without breaking write flows.
+		 *
+		 * @return void
+		 */
+		protected function invalidateUserCache() {
+				$cache = new OssnDynamicCaching();
+				if(!$cache->isAvailableEnabled()) {
+						return;
+				}
+				$handler = $cache->handler();
+				if(!is_object($handler)) {
+						return;
+				}
+
+				$keys = array();
+				if(isset($this->guid) && (int) $this->guid > 0) {
+						$guid   = (int) $this->guid;
+						$keys[] = "ossn_user_by_guid({$guid})";
+				}
+				if(isset($this->username) && !empty($this->username)) {
+						$keys[] = "ossn_user_by_username({$this->username})";
+				}
+				if(isset($this->old_email) && !empty($this->old_email)) {
+						$keys[] = 'ossn_user_by_email(' . strtolower($this->old_email) . ')';
+				}
+				if(isset($this->email) && !empty($this->email)) {
+						$keys[] = 'ossn_user_by_email(' . strtolower($this->email) . ')';
+				}
+
+				foreach (array_unique($keys) as $key) {
+						try {
+								$handler->delete($key);
+						} catch (Exception $e) {
+								// Ignore missing keys or transient cache errors during writes.
+						}
+				}
+		}
+		/**
+		 * Batch-load users and their entity metadata in chunks.
+		 *
+		 * @param array $guids User GUIDs
+		 *
+		 * @return array|false Map of [guid => OssnUser] or false
+		 */
+		public function fetchUsersByGuids(array $guids) {
+				$cleanGuids = array();
+				foreach ($guids as $guid) {
+						$guid = (int) $guid;
+						if($guid > 0) {
+								$cleanGuids[$guid] = $guid;
+						}
+				}
+				if(empty($cleanGuids)) {
+						return false;
+				}
+
+				$usersByGuid = array();
+				$missing     = array();
+				$cache       = new OssnDynamicCaching();
+				$cacheActive = $cache->isAvailableEnabled();
+				$handler     = false;
+				if($cacheActive) {
+						$handler = $cache->handler();
+				}
+
+				foreach ($cleanGuids as $guid) {
+						$key = "ossn_user_by_guid({$guid})";
+						if($cacheActive && is_object($handler)) {
+								try {
+										$cached = $handler->get($key);
+										if(is_object($cached) || is_array($cached)) {
+												$hydrated = $this->hydrate($cached);
+												if(is_object($hydrated)) {
+														$hydrated->data     = new stdClass();
+														$usersByGuid[$guid] = $hydrated;
+														continue;
+												}
+										}
+								} catch (OssnDynamicCacheKeyNotExists $e) {
+										// Cache miss; fetch from database.
+								} catch (Exception $e) {
+										// Fall back to database on backend errors.
+								}
+						}
+						$missing[] = $guid;
+				}
+
+				if(!empty($missing)) {
+						$chunks  = array_chunk($missing, 100);
+						$metaMap = $this->fetchMetadataBatched('user', $missing);
+						foreach ($chunks as $chunk) {
+								$arg = array(
+										'from'   => 'ossn_users',
+										'wheres' => array(
+												OssnDatabase::wheres('guid', 'IN', $chunk),
+										),
+								);
+								$rows = $this->select($arg, true);
+
+								if($rows) {
+										foreach ($rows as $row) {
+												if(!is_object($row) || !isset($row->guid)) {
+														continue;
+												}
+												$guid               = (int) $row->guid;
+												$record             = (array) $row;
+												$record['fullname'] = "{$row->first_name} {$row->last_name}";
+												if($metaMap && isset($metaMap[$guid]) && is_array($metaMap[$guid])) {
+														foreach ($metaMap[$guid] as $subtype => $value) {
+																$record[$subtype] = $value;
+														}
+												}
+												$hydrated = $this->hydrate($record);
+												if(is_object($hydrated)) {
+														$hydrated->data     = new stdClass();
+														$usersByGuid[$guid] = $hydrated;
+												}
+
+												if($cacheActive && is_object($handler)) {
+														try {
+																$handler->set("ossn_user_by_guid({$guid})", $record);
+														} catch (Exception $e) {
+																// Ignore cache write failures.
+														}
+												}
+										}
+								}
+						}
+				}
+
+				if(empty($usersByGuid)) {
+						return false;
+				}
+
+				return $usersByGuid;
+		}
+		/**
 		 * Add user to system.
 		 *
 		 * @return boolean
@@ -194,12 +331,12 @@ class OssnUser extends OssnEntities {
 		/**
 		 * Get user with its entities.
 		 *
-		 * @return object
+		 * @return object|false
 		 */
 		public function getUser() {
 				$user = false;
-				//[B] case insensitive emails and username issues during login or signup #1726
 				if(!empty($this->email)) {
+						$params           = array();
 						$params['from']   = 'ossn_users';
 						$params['wheres'] = array(
 								array(
@@ -211,6 +348,7 @@ class OssnUser extends OssnEntities {
 						$user = $this->select($params);
 				}
 				if(empty($user) && !empty($this->username)) {
+						$params           = array();
 						$params['from']   = 'ossn_users';
 						$params['wheres'] = array(
 								array(
@@ -222,12 +360,13 @@ class OssnUser extends OssnEntities {
 						$user = $this->select($params);
 				}
 				if(empty($user) && !empty($this->guid)) {
+						$params           = array();
 						$params['from']   = 'ossn_users';
 						$params['wheres'] = array(
 								array(
 										'name'     => 'guid',
 										'operator' => '=',
-										'value'    => $this->guid,
+										'value'    => (int) $this->guid,
 								),
 						);
 						$user = $this->select($params);
@@ -235,20 +374,21 @@ class OssnUser extends OssnEntities {
 				if(!$user) {
 						return false;
 				}
-				$user->fullname   = "{$user->first_name} {$user->last_name}";
-				$this->owner_guid = $user->guid;
-				$this->type       = 'user';
-				$entities         = $this->get_entities();
-				if(empty($entities)) {
-						$metadata       = arrayObject($user, get_class($this));
-						$metadata->data = new stdClass();
-						return ossn_call_hook('user', 'get', false, $metadata);
+
+				$guid               = (int) $user->guid;
+				$record             = (array) $user;
+				$record['fullname'] = "{$user->first_name} {$user->last_name}";
+
+				$metaMap = $this->fetchMetadataBatched('user', array(
+						$guid,
+				));
+				if(isset($metaMap[$guid]) && is_array($metaMap[$guid])) {
+						foreach ($metaMap[$guid] as $subtype => $value) {
+								$record[$subtype] = $value;
+						}
 				}
-				foreach ($entities as $entity) {
-						$fields[$entity->subtype] = $entity->value;
-				}
-				$data           = array_merge(get_object_vars($user), $fields);
-				$metadata       = arrayObject($data, get_class($this));
+
+				$metadata       = $this->hydrate($record);
 				$metadata->data = new stdClass();
 				return ossn_call_hook('user', 'get', false, $metadata);
 		}
@@ -435,7 +575,9 @@ class OssnUser extends OssnEntities {
 		/**
 		 * Get user friends requests.
 		 *
-		 * @return object
+		 * @param int|string $user User GUID
+		 *
+		 * @return array|false
 		 */
 		public function getFriendRequests($user = '') {
 				if(isset($this->guid)) {
@@ -445,29 +587,40 @@ class OssnUser extends OssnEntities {
 				$vars = array(
 						'from'   => 'ossn_relationships',
 						'wheres' => array(
-								array(
-										'name'       => 'relation_to',
-										'comparator' => '=',
-										'value'      => $user,
-										'separator'  => 'AND',
-								),
-								array(
-										'name'       => 'type',
-										'comparator' => '=',
-										'value'      => 'friend:request',
-								),
+								OssnDatabase::wheres('relation_to', '=', $user, 'AND'),
+								OssnDatabase::wheres('type', '=', 'friend:request'),
 						),
 				);
 				$from = $this->select($vars, true);
 				if(!is_object($from)) {
 						return false;
 				}
+
+				$guids = array();
 				foreach ($from as $fr) {
+						if(!is_object($fr) || !isset($fr->relation_from)) {
+								continue;
+						}
 						if(!$this->isFriend($user, $fr->relation_from)) {
-								$uss[] = ossn_user_by_guid($fr->relation_from);
+								$guids[] = (int) $fr->relation_from;
 						}
 				}
-				if(isset($uss)) {
+				if(empty($guids)) {
+						return false;
+				}
+
+				$loaded = $this->fetchUsersByGuids($guids);
+				if(!$loaded) {
+						return false;
+				}
+
+				$uss = array();
+				foreach ($guids as $guid) {
+						if(isset($loaded[$guid])) {
+								$uss[] = $loaded[$guid];
+						}
+				}
+				if(!empty($uss)) {
 						return $uss;
 				}
 				return false;
@@ -503,16 +656,8 @@ class OssnUser extends OssnEntities {
 						),
 						'wheres'   => array(
 								//"(r1.relation_from = '{$guid}' AND r2.relation_to = '{$guid}')", //replace with loggedin user ID,
-								array(
-										'name'       => 'r1.relation_from',
-										'comparator' => '=',
-										'value'      => $guid,
-								),
-								array(
-										'name'       => 'r2.relation_to',
-										'comparator' => '=',
-										'value'      => $guid,
-								),
+								OssnDatabase::wheres('r1.relation_from', '=', $guid),
+								OssnDatabase::wheres('r2.relation_to', '=', $guid),
 						),
 						'distinct' => true,
 				);
@@ -806,7 +951,7 @@ class OssnUser extends OssnEntities {
 						unset($params['params']);
 						unset($params['limit']);
 						unset($params['order_by']);
-						
+
 						$count           = array();
 						$count['params'] = array(
 								"count({$distinct}u.guid) as total",
@@ -816,10 +961,25 @@ class OssnUser extends OssnEntities {
 				}
 				$users = $this->select($params, true);
 				if($users) {
+						$guids = array();
 						foreach ($users as $user) {
-								$result[] = ossn_user_by_guid($user->guid);
+								if(is_object($user) && isset($user->guid)) {
+										$guids[] = (int) $user->guid;
+								}
 						}
-						return $result;
+
+						$loaded = $this->fetchUsersByGuids($guids);
+						if($loaded) {
+								$result = array();
+								foreach ($guids as $guid) {
+										if(isset($loaded[$guid])) {
+												$result[] = ossn_call_hook('user', 'get', false, $loaded[$guid]);
+										}
+								}
+								if(!empty($result)) {
+										return $result;
+								}
+						}
 				}
 				return false;
 		}
