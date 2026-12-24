@@ -65,11 +65,12 @@ class OssnAnnotation extends OssnEntities {
 		/**
 		 * Attach batched entity metadata onto already-fetched annotation rows.
 		 *
-		 * @param array|object|false $rows Fetched annotation row(s) or stdClass row collection
+		 * @param array|object|false $rows         Row(s) or stdClass row collection from ossn_annotations
+		 * @param array              $requestedIds Optional annotation IDs to fill from cache if missing in $rows
 		 *
-		 * @return array|false
+		 * @return array|false Map of [id => OssnAnnotation] or false
 		 */
-		protected function attachAnnotationEntitiesBatch($rows) {
+		protected function attachAnnotationEntitiesBatch($rows, array $requestedIds = array()) {
 				if(empty($rows)) {
 						return false;
 				}
@@ -92,28 +93,74 @@ class OssnAnnotation extends OssnEntities {
 						}
 				}
 
-				$ids = array();
-				foreach ($normalizedRows as $annotation) {
-						if(is_object($annotation) && isset($annotation->id)) {
-								$id = (int) $annotation->id;
-								if($id > 0) {
-										$ids[] = $id;
-								}
-						}
-				}
-				if(empty($ids)) {
-						return false;
-				}
-
-				$uniqueIds   = array_values(array_unique($ids));
-				$metaMap     = $this->fetchMetadataBatched('annotation', $uniqueIds);
-				$annotations = array();
-
+				$rowsById = array();
 				foreach ($normalizedRows as $annotation) {
 						if(!is_object($annotation) || !isset($annotation->id)) {
 								continue;
 						}
-						$id    = (int) $annotation->id;
+						$id = (int) $annotation->id;
+						if($id <= 0) {
+								continue;
+						}
+						$rowsById[$id] = $annotation;
+				}
+
+				if(empty($rowsById)) {
+						return false;
+				}
+
+				$cleanIds = array();
+				foreach ($requestedIds as $id) {
+						$id = (int) $id;
+						if($id > 0) {
+								$cleanIds[$id] = $id;
+						}
+				}
+
+				$annotationsById = array();
+				$missing         = array();
+
+				$cache       = new OssnDynamicCaching();
+				$cacheActive = $cache->isAvailableEnabled();
+				$handler     = false;
+				if($cacheActive) {
+						$handler = $cache->handler();
+				}
+
+				foreach ($cleanIds as $id) {
+						if(isset($rowsById[$id])) {
+								continue;
+						}
+						if($cacheActive && is_object($handler)) {
+								try {
+										$cached = $handler->get("ossn_annotation_by_id({$id})");
+										if(is_object($cached) || is_array($cached)) {
+												$hydrated = $this->hydrate($cached);
+												if(is_object($hydrated)) {
+														$annotationsById[$id] = $hydrated;
+														continue;
+												}
+										}
+								} catch (OssnDynamicCacheKeyNotExists $e) {
+										// Cache miss.
+								} catch (Exception $e) {
+										// Ignore cache read errors.
+								}
+						}
+						$missing[] = $id;
+				}
+
+				$allIds = array_values(array_unique(array_merge(array_keys($rowsById), $missing)));
+				if(empty($allIds)) {
+						if(empty($annotationsById)) {
+								return false;
+						}
+						return $annotationsById;
+				}
+
+				$metaMap = $this->fetchMetadataBatched('annotation', $allIds);
+
+				foreach ($rowsById as $id => $annotation) {
 						$merge = array();
 						if(isset($annotation->type) && isset($annotation->value)) {
 								$merge[$annotation->type] = $annotation->value;
@@ -128,16 +175,25 @@ class OssnAnnotation extends OssnEntities {
 										$merge[$subtype] = $value;
 								}
 						}
+
 						$hydrated = $this->hydrate($merge);
 						if(is_object($hydrated)) {
-								$annotations[] = $hydrated;
+								$annotationsById[$id] = $hydrated;
+						}
+
+						if($cacheActive && is_object($handler)) {
+								try {
+										$handler->set("ossn_annotation_by_id({$id})", $merge);
+								} catch (Exception $e) {
+										// Ignore cache write failures.
+								}
 						}
 				}
 
-				if(empty($annotations)) {
+				if(empty($annotationsById)) {
 						return false;
 				}
-				return $annotations;
+				return array_values($annotationsById);
 		}
 
 		/**
@@ -411,6 +467,19 @@ class OssnAnnotation extends OssnEntities {
 		 *
 		 * @return array|int|false
 		 */
+		/**
+		 * Search annotation by its type, owner etc
+		 *
+		 * @param array   $params A valid options in format:
+		 * @param string  $params['search_type'] true(default) to performs matching on a per-character basis ,  false to performs matching on exact value.
+		 * @param string  $params['type']  Valid annotation type
+		 * @param integer $params['subject_guid']  A valid subject guid, which results integer value
+		 * @param integer $params['owner_guid'] A valid owner guid, which results integer value
+		 * @param integer $params['limit'] Result limit default, Default is 20 values
+		 * @param string  $params['order_by']  To show result in sepcific order. There is no default order.
+		 *
+		 * @return array|int|false
+		 */
 		public function searchAnnotation(array $params = array()) {
 				self::initAttributes();
 				if(empty($params)) {
@@ -448,18 +517,21 @@ class OssnAnnotation extends OssnEntities {
 						$options['limit'] = $getlimit;
 				}
 
+				$requestedIds = array();
 				if(!empty($options['annotation_id'])) {
-						$wheres[] = "a.id='{$options['annotation_id']}'";
+						$annotationId   = (int) $options['annotation_id'];
+						$requestedIds[] = $annotationId;
+						$wheres[]       = OssnDatabase::wheres('a.id', '=', $annotationId);
 				}
 				if(!empty($options['type'])) {
-						$wheres[] = "a.type='{$options['type']}'";
-						$wheres[] = "e.subtype='{$options['type']}'";
+						$wheres[] = OssnDatabase::wheres('a.type', '=', $options['type']);
+						$wheres[] = OssnDatabase::wheres('e.subtype', '=', $options['type']);
 				}
 				if(!empty($options['owner_guid'])) {
-						$wheres[] = "a.owner_guid ='{$options['owner_guid']}'";
+						$wheres[] = OssnDatabase::wheres('a.owner_guid', '=', (int) $options['owner_guid']);
 				}
 				if(!empty($options['subject_guid'])) {
-						$wheres[] = "a.subject_guid ='{$options['subject_guid']}'";
+						$wheres[] = OssnDatabase::wheres('a.subject_guid', '=', (int) $options['subject_guid']);
 				}
 
 				if(isset($options['entities_pairs']) && is_array($options['entities_pairs'])) {
@@ -470,7 +542,7 @@ class OssnAnnotation extends OssnEntities {
 								}
 								if(!empty($pair['name']) && isset($pair['value']) && !empty($comparator)) {
 										$wheres[] = "e{$key}.type='annotation'";
-										$wheres[] = "e{$key}.subtype='{$pair['name']}'";
+										$wheres[] = OssnDatabase::wheres("e{$key}.subtype", '=', $pair['name']);
 
 										if(isset($pair['wheres']) && !empty($pair['wheres'])) {
 												$wheres[] = str_replace('[this].', "emd{$key}.", $pair['wheres']);
@@ -546,7 +618,7 @@ class OssnAnnotation extends OssnEntities {
 						);
 						$count    = array_merge($params, $count);
 						$countRow = $this->select($count, false);
-						if(isset($countRow->total)) {
+						if(is_object($countRow) && isset($countRow->total)) {
 								return (int) $countRow->total;
 						}
 						return 0;
@@ -554,65 +626,7 @@ class OssnAnnotation extends OssnEntities {
 				//load fetch query after count condition #1316
 				$result_annotations = $this->select($params, true);
 				if($result_annotations) {
-						return $this->attachAnnotationEntitiesBatch($result_annotations);
-				}
-				return false;
-		}
-		/**
-		 * Can change
-		 * Check if user can change the requested item or not
-		 *
-		 * @param object $user User
-		 * @return boolean
-		 */
-		public function canChange($user = '') {
-				if(empty($user)) {
-						$user = ossn_loggedin_user();
-				}
-				$allowed = false;
-				if(isset($user->guid) && $user instanceof OssnUser) {
-						if((isset($this->owner_guid) && $this->owner_guid == $user->guid) || ossn_isAdminLoggedin()) {
-								$allowed = true;
-						}
-				}
-				return ossn_call_hook('user', 'can:change', $this, $allowed);
-		}
-		/**
-		 * A annotation save method
-		 *
-		 * @return boolean
-		 */
-		public function save() {
-				if(isset($this->id) && !empty($this->id)) {
-						$params['table'] = 'ossn_annotations as a';
-						$params['names'] = array(
-								'owner_guid',
-								'subject_guid',
-								'time_updated',
-						);
-						$params['values'] = array(
-								$this->owner_guid,
-								$this->subject_guid,
-								time(),
-						);
-						$params['wheres'] = array(
-								OssnDatabase::wheres('a.id', '=', $this->id),
-						);
-						if($this->update($params)) {
-								if(isset($this->data)) {
-										$owner_self = $this->owner_guid;
-										$type_self  = $this->type;
-
-										$this->type       = 'annotation';
-										$this->owner_guid = $this->id;
-										parent::save();
-
-										$this->owner_guid = $owner_self;
-										$this->type       = $type_self;
-								}
-								$this->invalidateAnnotationCache($this->id);
-								return true;
-						}
+						return $this->attachAnnotationEntitiesBatch($result_annotations, $requestedIds);
 				}
 				return false;
 		}
