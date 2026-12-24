@@ -467,19 +467,6 @@ class OssnAnnotation extends OssnEntities {
 		 *
 		 * @return array|int|false
 		 */
-		/**
-		 * Search annotation by its type, owner etc
-		 *
-		 * @param array   $params A valid options in format:
-		 * @param string  $params['search_type'] true(default) to performs matching on a per-character basis ,  false to performs matching on exact value.
-		 * @param string  $params['type']  Valid annotation type
-		 * @param integer $params['subject_guid']  A valid subject guid, which results integer value
-		 * @param integer $params['owner_guid'] A valid owner guid, which results integer value
-		 * @param integer $params['limit'] Result limit default, Default is 20 values
-		 * @param string  $params['order_by']  To show result in sepcific order. There is no default order.
-		 *
-		 * @return array|int|false
-		 */
 		public function searchAnnotation(array $params = array()) {
 				self::initAttributes();
 				if(empty($params)) {
@@ -627,6 +614,64 @@ class OssnAnnotation extends OssnEntities {
 				$result_annotations = $this->select($params, true);
 				if($result_annotations) {
 						return $this->attachAnnotationEntitiesBatch($result_annotations, $requestedIds);
+				}
+				return false;
+		}
+		/**
+		 * Can change
+		 * Check if user can change the requested item or not
+		 *
+		 * @param object $user User
+		 * @return boolean
+		 */
+		public function canChange($user = '') {
+				if(empty($user)) {
+						$user = ossn_loggedin_user();
+				}
+				$allowed = false;
+				if(isset($user->guid) && $user instanceof OssnUser) {
+						if((isset($this->owner_guid) && $this->owner_guid == $user->guid) || ossn_isAdminLoggedin()) {
+								$allowed = true;
+						}
+				}
+				return ossn_call_hook('user', 'can:change', $this, $allowed);
+		}
+		/**
+		 * A annotation save method
+		 *
+		 * @return boolean
+		 */
+		public function save() {
+				if(isset($this->id) && !empty($this->id)) {
+						$params['table'] = 'ossn_annotations as a';
+						$params['names'] = array(
+								'owner_guid',
+								'subject_guid',
+								'time_updated',
+						);
+						$params['values'] = array(
+								$this->owner_guid,
+								$this->subject_guid,
+								time(),
+						);
+						$params['wheres'] = array(
+								OssnDatabase::wheres('a.id', '=', $this->id),
+						);
+						if($this->update($params)) {
+								if(isset($this->data)) {
+										$owner_self = $this->owner_guid;
+										$type_self  = $this->type;
+
+										$this->type       = 'annotation';
+										$this->owner_guid = $this->id;
+										parent::save();
+
+										$this->owner_guid = $owner_self;
+										$this->type       = $type_self;
+								}
+								$this->invalidateAnnotationCache($this->id);
+								return true;
+						}
 				}
 				return false;
 		}
