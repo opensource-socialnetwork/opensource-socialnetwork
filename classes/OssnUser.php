@@ -65,105 +65,6 @@ class OssnUser extends OssnEntities {
 				}
 		}
 		/**
-		 * Batch-load users and their entity metadata in chunks.
-		 *
-		 * @param array $guids User GUIDs
-		 *
-		 * @return array|false Map of [guid => OssnUser] or false
-		 */
-		public function fetchUsersByGuids(array $guids) {
-				$cleanGuids = array();
-				foreach ($guids as $guid) {
-						$guid = (int) $guid;
-						if($guid > 0) {
-								$cleanGuids[$guid] = $guid;
-						}
-				}
-				if(empty($cleanGuids)) {
-						return false;
-				}
-
-				$usersByGuid = array();
-				$missing     = array();
-				$cache       = new OssnDynamicCaching();
-				$cacheActive = $cache->isAvailableEnabled();
-				$handler     = false;
-				if($cacheActive) {
-						$handler = $cache->handler();
-				}
-
-				foreach ($cleanGuids as $guid) {
-						$key = "ossn_user_by_guid({$guid})";
-						if($cacheActive && is_object($handler)) {
-								try {
-										$cached = $handler->get($key);
-										if(is_object($cached) || is_array($cached)) {
-												$hydrated = $this->hydrate($cached);
-												if(is_object($hydrated)) {
-														$hydrated->data     = new stdClass();
-														$usersByGuid[$guid] = $hydrated;
-														continue;
-												}
-										}
-								} catch (OssnDynamicCacheKeyNotExists $e) {
-										// Cache miss; fetch from database.
-								} catch (Exception $e) {
-										// Fall back to database on backend errors.
-								}
-						}
-						$missing[] = $guid;
-				}
-
-				if(!empty($missing)) {
-						$chunks  = array_chunk($missing, 100);
-						$metaMap = $this->fetchMetadataBatched('user', $missing);
-						foreach ($chunks as $chunk) {
-								$arg = array(
-										'from'   => 'ossn_users',
-										'wheres' => array(
-												OssnDatabase::wheres('guid', 'IN', $chunk),
-										),
-								);
-								$rows = $this->select($arg, true);
-
-								if($rows) {
-										foreach ($rows as $row) {
-												if(!is_object($row) || !isset($row->guid)) {
-														continue;
-												}
-												$guid               = (int) $row->guid;
-												$record             = (array) $row;
-												$record['fullname'] = "{$row->first_name} {$row->last_name}";
-												if($metaMap && isset($metaMap[$guid]) && is_array($metaMap[$guid])) {
-														foreach ($metaMap[$guid] as $subtype => $value) {
-																$record[$subtype] = $value;
-														}
-												}
-												$hydrated = $this->hydrate($record);
-												if(is_object($hydrated)) {
-														$hydrated->data     = new stdClass();
-														$usersByGuid[$guid] = $hydrated;
-												}
-
-												if($cacheActive && is_object($handler)) {
-														try {
-																$handler->set("ossn_user_by_guid({$guid})", $record);
-														} catch (Exception $e) {
-																// Ignore cache write failures.
-														}
-												}
-										}
-								}
-						}
-				}
-
-				if(empty($usersByGuid)) {
-						return false;
-				}
-
-				return $usersByGuid;
-		}
-		/**
 		 * Add user to system.
 		 *
 		 * @return boolean
@@ -810,6 +711,143 @@ class OssnUser extends OssnEntities {
 				}
 				return false;
 		}
+		/**
+		 * Attach batched entity metadata onto already-fetched ossn_users rows.
+		 *
+		 * @param array|object|false $rows           Row(s) or stdClass row collection from ossn_users
+		 * @param array              $requestedGuids Optional GUIDs to fill from cache if missing in $rows
+		 *
+		 * @return array|false Map of [guid => OssnUser] or false
+		 */
+		protected function attachUserEntitiesBatch($rows, array $requestedGuids = array()) {
+				if(empty($rows)) {
+						return false;
+				}
+
+				$normalizedRows = array();
+				if(is_array($rows)) {
+						$normalizedRows = $rows;
+				} elseif(is_object($rows)) {
+						if(isset($rows->guid)) {
+								$normalizedRows = array(
+										$rows,
+								);
+						} else {
+								$vars = get_object_vars($rows);
+								foreach ($vars as $val) {
+										if(is_object($val)) {
+												$normalizedRows[] = $val;
+										}
+								}
+						}
+				}
+
+				$rowsByGuid = array();
+				foreach ($normalizedRows as $row) {
+						if(!is_object($row) || !isset($row->guid)) {
+								continue;
+						}
+						$guid = (int) $row->guid;
+						if($guid <= 0) {
+								continue;
+						}
+						$rowsByGuid[$guid] = $row;
+				}
+
+				if(empty($rowsByGuid)) {
+						return false;
+				}
+
+				$cleanGuids = array();
+				foreach ($requestedGuids as $guid) {
+						$guid = (int) $guid;
+						if($guid > 0) {
+								$cleanGuids[$guid] = $guid;
+						}
+				}
+
+				$usersByGuid = array();
+				$missing     = array();
+
+				$cache       = new OssnDynamicCaching();
+				$cacheActive = $cache->isAvailableEnabled();
+				$handler     = false;
+				if($cacheActive) {
+						$handler = $cache->handler();
+				}
+
+				foreach ($cleanGuids as $guid) {
+						if(isset($rowsByGuid[$guid])) {
+								continue;
+						}
+						if($cacheActive && is_object($handler)) {
+								try {
+										$cached = $handler->get("ossn_user_by_guid({$guid})");
+										if(is_object($cached) || is_array($cached)) {
+												$hydrated = $this->hydrate($cached);
+												if(is_object($hydrated)) {
+														$hydrated->data     = new stdClass();
+														$usersByGuid[$guid] = $hydrated;
+														continue;
+												}
+										}
+								} catch (OssnDynamicCacheKeyNotExists $e) {
+										// Cache miss.
+								} catch (Exception $e) {
+										// Ignore cache read errors.
+								}
+						}
+						$missing[] = $guid;
+				}
+
+				$allGuids = array_values(array_unique(array_merge(array_keys($rowsByGuid), $missing)));
+				if(empty($allGuids)) {
+						if(empty($usersByGuid)) {
+								return false;
+						}
+						return $usersByGuid;
+				}
+
+				$metaMap = $this->fetchMetadataBatched('user', $allGuids);
+
+				foreach ($rowsByGuid as $guid => $row) {
+						$record    = (array) $row;
+						$firstName = '';
+						if(isset($row->first_name)) {
+								$firstName = $row->first_name;
+						}
+						$lastName = '';
+						if(isset($row->last_name)) {
+								$lastName = $row->last_name;
+						}
+						$record['fullname'] = "{$firstName} {$lastName}";
+
+						if($metaMap && isset($metaMap[$guid]) && is_array($metaMap[$guid])) {
+								foreach ($metaMap[$guid] as $subtype => $value) {
+										$record[$subtype] = $value;
+								}
+						}
+
+						$hydrated = $this->hydrate($record);
+						if(is_object($hydrated)) {
+								$hydrated->data     = new stdClass();
+								$usersByGuid[$guid] = $hydrated;
+						}
+
+						if($cacheActive && is_object($handler)) {
+								try {
+										$handler->set("ossn_user_by_guid({$guid})", $record);
+								} catch (Exception $e) {
+										// Ignore cache write failures.
+								}
+						}
+				}
+
+				if(empty($usersByGuid)) {
+						return false;
+				}
+				return $usersByGuid;
+		}
 
 		/**
 		 * Search users using a keyword or entities_pairs
@@ -828,13 +866,12 @@ class OssnUser extends OssnEntities {
 				if(empty($params)) {
 						return false;
 				}
-				//prepare default attributes
 				$default = array(
 						'keyword'        => false,
 						'order_by'       => false,
 						'distinct'       => false,
 						'offset'         => input('offset', '', 1),
-						'page_limit'     => ossn_call_hook('pagination', 'page_limit', false, 10), //call hook for page limit
+						'page_limit'     => ossn_call_hook('pagination', 'page_limit', false, 10),
 						'count'          => false,
 						'limit'          => false,
 						'entities_pairs' => false,
@@ -843,7 +880,7 @@ class OssnUser extends OssnEntities {
 				$options = array_merge($default, $params);
 				$wheres  = array();
 				$params  = array();
-				//validate offset values
+
 				if($options['limit'] !== false && $options['limit'] != 0 && $options['page_limit'] != 0) {
 						$offset_vals = ceil($options['limit'] / $options['page_limit']);
 						$offset_vals = abs($offset_vals);
@@ -852,16 +889,13 @@ class OssnUser extends OssnEntities {
 								return false;
 						}
 				}
-				//get only required result, don't bust your server memory
+
 				$getlimit = $this->generateLimit($options['limit'], $options['page_limit'], $options['offset']);
 				if($getlimit) {
 						$options['limit'] = $getlimit;
 				}
+
 				if(!empty($options['keyword'])) {
-						/*$wheres[] = "(CONCAT(u.first_name, ' ', u.last_name) LIKE '%{$options['keyword']}%' OR
-														  u.username LIKE '%{$options['keyword']}%' OR
-												*/
-						//group
 						$wheres[] = array(
 								'connector' => 'OR',
 								'group'     => array(
@@ -883,23 +917,17 @@ class OssnUser extends OssnEntities {
 								),
 						);
 				}
+
 				if(isset($options['entities_pairs']) && is_array($options['entities_pairs'])) {
 						foreach ($options['entities_pairs'] as $key => $pair) {
 								$comparator = empty($pair['comparator']) ? '=' : $pair['comparator'];
 								if(!empty($pair['name']) && isset($pair['value']) && !empty($comparator)) {
-										//[E] slashes doesn't required for entites pairs search #2508
-										//if(!empty($pair['value'])) {
-										//		$pair['value'] = addslashes($pair['value']);
-										//}
 										$wheres[] = "e{$key}.type='user'";
 										$wheres[] = "e{$key}.subtype='{$pair['name']}'";
 
-										//old query like in single line string
 										if(isset($pair['wheres']) && !empty($pair['wheres'])) {
 												$wheres[] = str_replace('[this].', "emd{$key}.", $pair['wheres']);
 										} else {
-												//$wheres_pairs[] = "emd{$key}.value {$comparator} '{$pair['value']}'";
-												//v8.8 uses prepared wheres
 												$wheres[] = OssnDatabase::wheres("emd{$key}.value", $comparator, $pair['value']);
 										}
 
@@ -924,64 +952,60 @@ class OssnUser extends OssnEntities {
 								$params['joins'][] = $jitem;
 						}
 				}
+
 				$distinct = '';
 				if($options['distinct'] === true) {
 						$distinct = 'DISTINCT ';
 				}
 				$params['from']   = 'ossn_users as u';
 				$params['params'] = array(
-						"{$distinct} u.guid",
-						'u.*',
+						"{$distinct}u.*",
 				);
-				$params['order_by'] = $options['order_by'];
+				$params['order_by'] = $options['order_by'] ?: 'u.guid ASC';
 				$params['limit']    = $options['limit'];
 
-				if(!$options['order_by']) {
-						$params['order_by'] = 'u.guid ASC';
-				}
 				if(isset($options['group_by']) && !empty($options['group_by'])) {
 						$params['group_by'] = $options['group_by'];
 				}
-				//override params
 				if(isset($options['params']) && !empty($options['params'])) {
 						$params['params'] = $options['params'];
 				}
 				$params['wheres'] = $wheres;
-				if($options['count'] === true) {
-						unset($params['params']);
-						unset($params['limit']);
-						unset($params['order_by']);
 
-						$count           = array();
+				if($options['count'] === true) {
+						unset($params['params'], $params['limit'], $params['order_by']);
+						$count           = $params;
 						$count['params'] = array(
 								"count({$distinct}u.guid) as total",
 						);
-						$count = array_merge($params, $count);
-						return $this->select($count)->total;
+						$row = $this->select($count, false);
+						return isset($row->total) ? (int) $row->total : 0;
 				}
-				$users = $this->select($params, true);
-				if($users) {
-						$guids = array();
-						foreach ($users as $user) {
-								if(is_object($user) && isset($user->guid)) {
-										$guids[] = (int) $user->guid;
-								}
-						}
 
-						$loaded = $this->fetchUsersByGuids($guids);
-						if($loaded) {
-								$result = array();
-								foreach ($guids as $guid) {
-										if(isset($loaded[$guid])) {
-												$result[] = ossn_call_hook('user', 'get', false, $loaded[$guid]);
-										}
-								}
-								if(!empty($result)) {
-										return $result;
-								}
+				$users = $this->select($params, true);
+				if(!$users) {
+						return false;
+				}
+
+				$guids  = array();
+				$result = array();
+				foreach ($users as $user) {
+						if(is_object($user) && isset($user->guid)) {
+								$guids[] = (int) $user->guid;
 						}
 				}
-				return false;
+
+				$loaded = $this->attachUserEntitiesBatch($users, $guids);
+				if(!$loaded) {
+						return false;
+				}
+
+				foreach ($guids as $guid) {
+						if(isset($loaded[$guid])) {
+								$result[] = ossn_call_hook('user', 'get', false, $loaded[$guid]);
+						}
+				}
+				return !empty($result) ? $result : false;
 		}
 
 		/**

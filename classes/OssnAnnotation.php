@@ -63,105 +63,83 @@ class OssnAnnotation extends OssnEntities {
 				}
 		}
 		/**
-		 * Batch-load annotations and their entity metadata in chunks.
+		 * Attach batched entity metadata onto already-fetched annotation rows.
 		 *
-		 * @param array $ids Annotation IDs
+		 * @param array|object|false $rows Fetched annotation row(s) or stdClass row collection
 		 *
-		 * @return array|false Map of [id => OssnAnnotation] or false
+		 * @return array|false
 		 */
-		public function fetchAnnotationsByIds(array $ids) {
-				$cleanIds = array();
-				foreach ($ids as $id) {
-						$id = (int) $id;
-						if($id > 0) {
-								$cleanIds[$id] = $id;
-						}
-				}
-				if(empty($cleanIds)) {
+		protected function attachAnnotationEntitiesBatch($rows) {
+				if(empty($rows)) {
 						return false;
 				}
 
-				$annotationsById = array();
-				$missing         = array();
-				$cache           = new OssnDynamicCaching();
-				$cacheActive     = $cache->isAvailableEnabled();
-				$handler         = false;
-				if($cacheActive) {
-						$handler = $cache->handler();
-				}
-
-				foreach ($cleanIds as $id) {
-						$key = "ossn_annotation_by_id({$id})";
-						if($cacheActive && is_object($handler)) {
-								try {
-										$cached = $handler->get($key);
-										if(is_object($cached) || is_array($cached)) {
-												$hydrated = $this->hydrate($cached);
-												if(is_object($hydrated)) {
-														$hydrated->data       = new stdClass();
-														$annotationsById[$id] = $hydrated;
-														continue;
-												}
-										}
-								} catch (OssnDynamicCacheKeyNotExists $e) {
-										// Cache miss; fetch from database.
-								} catch (Exception $e) {
-										// Fall back to database on backend errors.
-								}
-						}
-						$missing[] = $id;
-				}
-
-				if(!empty($missing)) {
-						$chunks  = array_chunk($missing, 100);
-						$metaMap = $this->fetchMetadataBatched('annotation', $missing);
-						foreach ($chunks as $chunk) {
-								$rows = $this->select(
-										array(
-												'from'   => 'ossn_annotations',
-												'wheres' => array(
-														OssnDatabase::wheres('id', 'IN', $chunk),
-												),
-										),
-										true
+				$normalizedRows = array();
+				if(is_array($rows)) {
+						$normalizedRows = $rows;
+				} elseif(is_object($rows)) {
+						if(isset($rows->id)) {
+								$normalizedRows = array(
+										$rows,
 								);
-
-								if($rows) {
-										foreach ($rows as $row) {
-												if(!is_object($row) || !isset($row->id)) {
-														continue;
-												}
-												$id     = (int) $row->id;
-												$record = (array) $row;
-												if($metaMap && isset($metaMap[$id]) && is_array($metaMap[$id])) {
-														foreach ($metaMap[$id] as $subtype => $value) {
-																$record[$subtype] = $value;
-														}
-												}
-												$hydrated = $this->hydrate($record);
-												if(is_object($hydrated)) {
-														$hydrated->data       = new stdClass();
-														$annotationsById[$id] = $hydrated;
-												}
-
-												if($cacheActive && is_object($handler)) {
-														try {
-																$handler->set("ossn_annotation_by_id({$id})", $record);
-														} catch (Exception $e) {
-																// Ignore cache write failures.
-														}
-												}
+						} else {
+								$vars = get_object_vars($rows);
+								foreach ($vars as $val) {
+										if(is_object($val)) {
+												$normalizedRows[] = $val;
 										}
 								}
 						}
 				}
 
-				if(empty($annotationsById)) {
+				$ids = array();
+				foreach ($normalizedRows as $annotation) {
+						if(is_object($annotation) && isset($annotation->id)) {
+								$id = (int) $annotation->id;
+								if($id > 0) {
+										$ids[] = $id;
+								}
+						}
+				}
+				if(empty($ids)) {
 						return false;
 				}
 
-				return $annotationsById;
+				$uniqueIds   = array_values(array_unique($ids));
+				$metaMap     = $this->fetchMetadataBatched('annotation', $uniqueIds);
+				$annotations = array();
+
+				foreach ($normalizedRows as $annotation) {
+						if(!is_object($annotation) || !isset($annotation->id)) {
+								continue;
+						}
+						$id    = (int) $annotation->id;
+						$merge = array();
+						if(isset($annotation->type) && isset($annotation->value)) {
+								$merge[$annotation->type] = $annotation->value;
+						}
+
+						$values = get_object_vars($annotation);
+						unset($values['value']);
+						$merge = array_merge($values, $merge);
+
+						if($metaMap && isset($metaMap[$id]) && is_array($metaMap[$id])) {
+								foreach ($metaMap[$id] as $subtype => $value) {
+										$merge[$subtype] = $value;
+								}
+						}
+						$hydrated = $this->hydrate($merge);
+						if(is_object($hydrated)) {
+								$annotations[] = $hydrated;
+						}
+				}
+
+				if(empty($annotations)) {
+						return false;
+				}
+				return $annotations;
 		}
+
 		/**
 		 * Create annotation;
 		 *
@@ -431,7 +409,7 @@ class OssnAnnotation extends OssnEntities {
 		 * @param integer $params['limit'] Result limit default, Default is 20 values
 		 * @param string  $params['order_by']  To show result in sepcific order. There is no default order.
 		 *
-		 * reutrn array|false;
+		 * @return array|int|false
 		 */
 		public function searchAnnotation(array $params = array()) {
 				self::initAttributes();
@@ -486,21 +464,17 @@ class OssnAnnotation extends OssnEntities {
 
 				if(isset($options['entities_pairs']) && is_array($options['entities_pairs'])) {
 						foreach ($options['entities_pairs'] as $key => $pair) {
-								$comparator = empty($pair['comparator']) ? '=' : $pair['comparator'];
+								$comparator = '=';
+								if(!empty($pair['comparator'])) {
+										$comparator = $pair['comparator'];
+								}
 								if(!empty($pair['name']) && isset($pair['value']) && !empty($comparator)) {
-										//[E] slashes doesn't required for entites pairs search #2508
-										//if(!empty($pair['value'])) {
-										//		$pair['value'] = addslashes($pair['value']);
-										//}
 										$wheres[] = "e{$key}.type='annotation'";
 										$wheres[] = "e{$key}.subtype='{$pair['name']}'";
 
-										//old query like in single line string
 										if(isset($pair['wheres']) && !empty($pair['wheres'])) {
 												$wheres[] = str_replace('[this].', "emd{$key}.", $pair['wheres']);
 										} else {
-												//$wheres_pairs[] = "emd{$key}.value {$comparator} '{$pair['value']}'";
-												//v8.8 uses prepared wheres
 												$wheres[] = OssnDatabase::wheres("emd{$key}.value", $comparator, $pair['value']);
 										}
 
@@ -570,52 +544,17 @@ class OssnAnnotation extends OssnEntities {
 						$count['params'] = array(
 								"count({$distinct}a.id) as total",
 						);
-						$count = array_merge($params, $count);
-						return $this->select($count)->total;
+						$count    = array_merge($params, $count);
+						$countRow = $this->select($count, false);
+						if(isset($countRow->total)) {
+								return (int) $countRow->total;
+						}
+						return 0;
 				}
 				//load fetch query after count condition #1316
 				$result_annotations = $this->select($params, true);
 				if($result_annotations) {
-						$ids = array();
-						foreach ($result_annotations as $annotation) {
-								if(is_object($annotation) && isset($annotation->id)) {
-										$ids[] = (int) $annotation->id;
-								}
-						}
-						if(empty($ids)) {
-								return false;
-						}
-
-						$metaMap     = $this->fetchMetadataBatched('annotation', $ids);
-						$annotations = array();
-
-						foreach ($result_annotations as $annotation) {
-								if(!is_object($annotation) || !isset($annotation->id)) {
-										continue;
-								}
-								$id    = (int) $annotation->id;
-								$merge = array();
-								if(isset($annotation->type) && isset($annotation->value)) {
-										$merge[$annotation->type] = $annotation->value;
-								}
-								if(isset($annotation->value)) {
-										unset($annotation->value);
-								}
-
-								$values = get_object_vars($annotation);
-								$merge  = array_merge($values, $merge);
-
-								if($metaMap && isset($metaMap[$id]) && is_array($metaMap[$id])) {
-										foreach ($metaMap[$id] as $subtype => $value) {
-												$merge[$subtype] = $value;
-										}
-								}
-								$annotations[] = $this->hydrate($merge);
-						}
-
-						if(!empty($annotations)) {
-								return $annotations;
-						}
+						return $this->attachAnnotationEntitiesBatch($result_annotations);
 				}
 				return false;
 		}
