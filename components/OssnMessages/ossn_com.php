@@ -12,17 +12,17 @@ define('__OSSN_MESSAGES__', ossn_route()->com . 'OssnMessages/');
 require_once __OSSN_MESSAGES__ . 'classes/OssnMessages.php';
 
 /**
- * Ossn messages
- * Get object into function
+ * Instantiate and return an OssnMessages service object.
  *
- * @return object
+ * @return OssnMessages
  */
 function OssnMessages() {
 		$OssnMessages = new OssnMessages();
 		return $OssnMessages;
 }
+
 /**
- * Initilize the the component
+ * Initialize the OssnMessages component, assets, actions, hooks, and callbacks.
  *
  * @return void
  */
@@ -35,6 +35,12 @@ function ossn_messages() {
 				ossn_register_action('message/send', __OSSN_MESSAGES__ . 'actions/message/send.php');
 				ossn_register_action('message/delete', __OSSN_MESSAGES__ . 'actions/message/delete.php');
 				ossn_register_action('message/delete_conversation', __OSSN_MESSAGES__ . 'actions/message/delete_conversation.php');
+				ossn_register_action('message/typing', __OSSN_MESSAGES__ . 'actions/message/typing.php');
+				ossn_register_action('message/react', __OSSN_MESSAGES__ . 'actions/message/react.php');
+				ossn_register_action('message/unreact', __OSSN_MESSAGES__ . 'actions/message/unreact.php');
+				ossn_register_action('message/search_recent', __OSSN_MESSAGES__ . 'actions/message/search_recent.php');
+				ossn_register_action('message/search_in_thread', __OSSN_MESSAGES__ . 'actions/message/search_in_thread.php');
+				ossn_register_action('message/contact/search', __OSSN_MESSAGES__ . 'actions/message/search_contact.php');
 
 				$user_loggedin = ossn_loggedin_user();
 				$icon          = ossn_site_url('components/OssnMessages/images/messages.png');
@@ -46,19 +52,190 @@ function ossn_messages() {
 						'icon'   => $icon,
 				));
 		}
-		//callbacks
+		// Register lifecycle callbacks and content filters.
 		ossn_register_callback('user', 'delete', 'ossn_user_messages_delete');
-		//add messages entity type
 		ossn_add_hook('entities', 'types', 'ossn_messages_entity_type');
-		//make links clickable
 		ossn_add_hook('message', 'print', 'ossn_linkify_messages_print');
 }
+
 /**
- * Ossn messages page handler
+ * Build the reaction summary and button HTML payload for a message.
  *
- * @param array $pages Pages
+ * @param int $msg_id        Message ID.
+ * @param int $loggedin_guid Current user GUID.
+ * @param int $done          Response status flag (1 or 0).
  *
- * @return mixed data
+ * @return array
+ */
+function ossn_message_reaction_payload($msg_id, $loggedin_guid, $done = 1) {
+		$OssnLikes        = new OssnLikes();
+		$likes            = $OssnLikes->GetLikes($msg_id, 'message');
+		$reaction_rows    = array();
+		$user_reaction    = '';
+		$user_reaction_id = 0;
+		$is_liked         = 0;
+
+		if($likes) {
+				foreach ($likes as $like) {
+						$rtype = 'like';
+						if(isset($like->subtype) && $like->subtype !== '') {
+								$rtype = (string) $like->subtype;
+						}
+
+						$reaction_id = 0;
+						if(isset($like->id)) {
+								$reaction_id = (int) $like->id;
+						}
+
+						$like_guid = 0;
+						if(isset($like->guid)) {
+								$like_guid = (int) $like->guid;
+						}
+
+						$reaction_rows[] = array(
+								'id'      => $reaction_id,
+								'guid'    => $like_guid,
+								'subtype' => $rtype,
+						);
+
+						if($like_guid === (int) $loggedin_guid) {
+								$is_liked         = 1;
+								$user_reaction    = $rtype;
+								$user_reaction_id = $reaction_id;
+						}
+				}
+		}
+
+		$reactions_html = '';
+		foreach ($reaction_rows as $row) {
+				$rtype       = $row['subtype'];
+				$reaction_id = $row['id'];
+				$like_guid   = $row['guid'];
+				$icon        = ossn_plugin_view('likes/reacted_icon', array(
+						'type' => $rtype,
+				));
+				$title  = ossn_print("ossn:msg:reaction:{$rtype}");
+				$dom_id = 'ossn-msg-reaction-' . $msg_id . '-' . $reaction_id;
+				if($reaction_id === 0) {
+						$dom_id = 'ossn-msg-reaction-' . $msg_id . '-' . $like_guid . '-' . $rtype;
+				}
+
+				$reactions_html .=
+						'<span class="ossn-msg-reaction-icon ossn-msg-reaction-' .
+						$rtype .
+						'" ' .
+						'id="' .
+						$dom_id .
+						'" ' .
+						'data-reaction-id="' .
+						$reaction_id .
+						'" ' .
+						'data-guid="' .
+						$like_guid .
+						'" ' .
+						'data-reaction="' .
+						$rtype .
+						'" ' .
+						'title="' .
+						$title .
+						'">' .
+						$icon .
+						'</span>';
+		}
+
+		$button_html = '<i class="fa fa-smile" aria-hidden="true"></i>';
+		if($is_liked && $user_reaction !== '') {
+				$button_html = ossn_plugin_view('likes/reacted_icon', array(
+						'type' => $user_reaction,
+				));
+		}
+
+		$done_flag = 0;
+		if($done) {
+				$done_flag = 1;
+		}
+
+		$has_reactions = 0;
+		if(!empty($reaction_rows)) {
+				$has_reactions = 1;
+		}
+
+		return array(
+				'done'           => $done_flag,
+				'message_id'     => (int) $msg_id,
+				'is_liked'       => $is_liked,
+				'reaction_id'    => $user_reaction_id,
+				'reaction_type'  => $user_reaction,
+				'has_reactions'  => $has_reactions,
+				'reactions_html' => $reactions_html,
+				'button_html'    => $button_html,
+		);
+}
+
+/**
+ * Check whether a user participates in a message and may react to it.
+ *
+ * @param object|false $message   Message record object.
+ * @param int          $user_guid User GUID to verify.
+ *
+ * @return bool
+ */
+function ossn_message_user_can_react($message, $user_guid) {
+		if(!$message || !is_object($message)) {
+				return false;
+		}
+		$guid        = (int) $user_guid;
+		$is_sent     = (int) $message->message_from === $guid;
+		$is_received = (int) $message->message_to === $guid;
+		if(!$is_sent && !$is_received) {
+				return false;
+		}
+		return true;
+}
+
+/**
+ * Format a Unix timestamp as a compact relative duration label.
+ *
+ * @param int $timestamp Unix epoch timestamp.
+ *
+ * @return string
+ */
+function ossn_msg_compact_time($timestamp) {
+		$timestamp = (int) $timestamp;
+		if($timestamp <= 0) {
+				return '';
+		}
+
+		$diff = time() - $timestamp;
+		if($diff < 0) {
+				$diff = 0;
+		}
+
+		if($diff < 60) {
+				return 'now';
+		}
+		if($diff < 3600) {
+				return floor($diff / 60) . 'm';
+		}
+		if($diff < 86400) {
+				return floor($diff / 3600) . 'h';
+		}
+		if($diff < 604800) {
+				return floor($diff / 86400) . 'd';
+		}
+		if($diff < 31536000) {
+				return floor($diff / 604800) . 'w';
+		}
+
+		return floor($diff / 31536000) . 'y';
+}
+
+/**
+ * Route and serve OssnMessages pages, modals, attachments, and XHR endpoints.
+ *
+ * @param array $pages URL path segments under `messages/`.
+ *
+ * @return void
  */
 function ossn_messages_page($pages) {
 		if(!ossn_isLoggedin()) {
@@ -83,24 +260,34 @@ function ossn_messages_page($pages) {
 						if(empty($user->guid)) {
 								ossn_error_page();
 						}
-						//[E] Stop user sending message to himself #1836
+						// Prevent users from opening a direct message thread with themselves (#1836).
 						if($user->username == ossn_loggedin_user()->username) {
 								redirect('messages/all');
 						}
 						$title = ossn_print('ossn:message:between', array(
 								$user->fullname,
 						));
-						$OssnMessages->markViewed($user->guid, ossn_loggedin_user()->guid);
-						$params['data']  = $OssnMessages->getWith(ossn_loggedin_user()->guid, $user->guid);
-						$params['count'] = $OssnMessages->getWith(ossn_loggedin_user()->guid, $user->guid, true);
+						$loggedin_guid = ossn_loggedin_user()->guid;
+						$OssnMessages->markViewed($user->guid, $loggedin_guid);
+						$params['data']  = $OssnMessages->getWith($loggedin_guid, $user->guid);
+						$params['count'] = $OssnMessages->getWith($loggedin_guid, $user->guid, true);
 						$params['user']  = $user;
 
-						$loggedin_guid          = ossn_loggedin_user()->guid;
-						$params['recent']       = $OssnMessages->recentChat($loggedin_guid);
-						$params['count_recent'] = $OssnMessages->recentChat($loggedin_guid, true);
+						$is_xhr_thread = input('xhr_thread') === '1';
+						if(!$is_xhr_thread) {
+								$params['recent']       = $OssnMessages->recentChat($loggedin_guid);
+								$params['count_recent'] = $OssnMessages->recentChat($loggedin_guid, true);
+						}
+
+						$view_html = ossn_plugin_view('messages/pages/view', $params);
+						if($is_xhr_thread) {
+								header('Content-Type: text/html; charset=UTF-8');
+								echo $view_html;
+								return;
+						}
 
 						$contents = array(
-								'content' => ossn_plugin_view('messages/pages/view', $params),
+								'content' => $view_html,
 						);
 						$content = ossn_set_page_layout('contents', $contents);
 						echo ossn_view_page($title, $content);
@@ -148,8 +335,7 @@ function ossn_messages_page($pages) {
 				if($file && $file->type == 'message' && $file->subtype == 'file:attachment') {
 						$message   = ossn_get_message($file->owner_guid);
 						$user_guid = ossn_loggedin_user()->guid;
-						//[B] Check file download in messages ownership checking #2641
-						// Check if logged-in user is either sender or recipient
+						// Verify the requester owns the message before streaming the attachment (#2641).
 						if($message && ($user_guid == $message->message_from || $user_guid == $message->message_to)) {
 								$file->output();
 						} else {
@@ -161,12 +347,178 @@ function ossn_messages_page($pages) {
 				break;
 		case 'xhr':
 				switch ($pages[1]) {
+				case 'polling':
+						header('Content-Type: application/json; charset=utf-8');
+						header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+
+						$loggedin = ossn_loggedin_user();
+						if(!$loggedin) {
+								echo json_encode(array(
+										'done'          => false,
+										'html'          => false,
+										'is_online'     => false,
+										'last_active'   => '',
+										'is_typing'     => false,
+										'unread_count'  => 0,
+										'latest_id'     => 0,
+										'recent_status' => false,
+										'rail_updates'  => array(),
+								));
+								exit();
+						}
+
+						$loggedin_id = (int) $loggedin->guid;
+						$username    = '';
+						if(isset($pages[2])) {
+								$username = trim((string) $pages[2]);
+						}
+						$friend = false;
+						if($username !== '') {
+								$friend = ossn_user_by_username($username);
+						}
+						$recent_guids = (string) input('recent_guids');
+						$since_id     = (int) input('since_id', '', 0);
+
+						$html        = '';
+						$is_online   = false;
+						$last_active = '';
+						$is_typing   = false;
+						$latest_id   = $since_id;
+						$peer_guid   = 0;
+
+						if($friend instanceof OssnUser) {
+								$peer_guid = (int) $friend->guid;
+								$messages  = $OssnMessages->getNew($peer_guid, $loggedin_id);
+								if($messages) {
+										foreach ($messages as $row) {
+												$msg_id  = (int) $row->id;
+												$message = ossn_get_message($msg_id);
+												if(!$message) {
+														continue;
+												}
+												if($msg_id > $latest_id) {
+														$latest_id = $msg_id;
+												}
+												$sender = $friend;
+												if((int) $message->message_from !== $peer_guid) {
+														$sender = $loggedin;
+												}
+												$params = array(
+														'instance'      => clone $message,
+														'message_id'    => $msg_id,
+														'view_type'     => 'messages/pages/view/with-xhr',
+														'user'          => $sender,
+														'loggedin_guid' => $loggedin_id,
+														'message'       => $message->message,
+												);
+												$html .= ossn_plugin_view('messages/templates/item', $params);
+										}
+										$OssnMessages->markViewed($peer_guid, $loggedin_id);
+								}
+								$is_online = (bool) $friend->isOnline(10);
+								$last_seen = 0;
+								if(isset($friend->last_activity)) {
+										$last_seen = (int) $friend->last_activity;
+								}
+								$last_active = '';
+								if(!$is_online) {
+										$last_active = ossn_msg_compact_time($last_seen);
+								}
+								$is_typing = (bool) $OssnMessages->getTypingStatus($peer_guid, $loggedin_id, 6);
+						}
+
+						$unread_count = (int) $OssnMessages->countUNREAD($loggedin_id);
+						$rail_updates = array();
+						$recent_rows  = $OssnMessages->recentChat($loggedin_id);
+
+						if(is_array($recent_rows)) {
+								foreach ($recent_rows as $item) {
+										$sender_guid = (int) $item->message_from;
+										$recip_guid  = (int) $item->message_to;
+										$other_guid  = $sender_guid;
+										if($sender_guid === $loggedin_id) {
+												$other_guid = $recip_guid;
+										}
+										if(!$other_guid || $other_guid === $loggedin_id) {
+												continue;
+										}
+
+										$other_user = ossn_user_by_guid($other_guid);
+										if(!$other_user) {
+												continue;
+										}
+
+										$msg_id    = (int) $item->id;
+										$is_unread = 0;
+										if((int) $item->message_to === $loggedin_id && ((int) $item->viewed === 0 || $item->viewed === null) && $other_guid !== $peer_guid) {
+												$is_unread = 1;
+										}
+										if($msg_id > $latest_id) {
+												$latest_id = $msg_id;
+										}
+
+										$ts          = (int) $item->time;
+										$time_label  = ossn_msg_compact_time($ts);
+										$snippet     = trim(strip_tags((string) $item->message));
+										$snippet     = html_entity_decode($snippet, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+										$snippet     = mb_substr($snippet, 0, 80, 'UTF-8');
+										$is_outgoing = 0;
+										if((int) $item->message_from === $loggedin_id) {
+												$is_outgoing = 1;
+										}
+										$seen = 0;
+										if($is_outgoing && (int) $item->viewed === 1) {
+												$seen = 1;
+										}
+										$online_flag = 0;
+										if($other_user->isOnline(10)) {
+												$online_flag = 1;
+										}
+										$rail_updates[] = array(
+												'guid'        => $other_guid,
+												'username'    => (string) $other_user->username,
+												'fullname'    => (string) $other_user->fullname,
+												'icon'        => $other_user->iconURL()->smaller,
+												'snippet'     => $snippet,
+												'time_label'  => $time_label,
+												'last_msg_id' => $msg_id,
+												'unread'      => $is_unread,
+												'is_outgoing' => $is_outgoing,
+												'seen'        => $seen,
+												'online'      => $online_flag,
+										);
+								}
+						}
+
+						$recent_status = false;
+						if($recent_guids !== '') {
+								$recent_status = $OssnMessages->onlineStatus($recent_guids);
+						}
+
+						echo json_encode(array(
+								'done'          => true,
+								'unread_count'  => $unread_count,
+								'latest_id'     => $latest_id,
+								'html'          => $html,
+								'is_online'     => $is_online,
+								'last_active'   => $last_active,
+								'is_typing'     => $is_typing,
+								'recent_status' => $recent_status,
+								'rail_updates'  => $rail_updates,
+						));
+						exit();
+						break;
 				case 'recent':
 						$loggedin_guid    = ossn_loggedin_user()->guid;
+						$filter           = strtolower((string) input('filter', '', 'all'));
 						$params           = array();
-						$params['recent'] = $OssnMessages->recentChat($loggedin_guid);
-						$params['count']  = $OssnMessages->recentChat($loggedin_guid, true);
-						echo ossn_plugin_view('messages/pages/view/recent', $params);
+						$params['recent'] = $OssnMessages->recentChat($loggedin_guid, false, $filter);
+						$params['count']  = $OssnMessages->recentChat($loggedin_guid, true, $filter);
+						$params['filter'] = 'all';
+						if($filter === 'unread') {
+								$params['filter'] = 'unread';
+						}
+						echo ossn_plugin_view('messages/partials/recent_items', $params);
 						break;
 				case 'notification':
 						$loggedin_guid    = ossn_loggedin_user()->guid;
@@ -195,21 +547,16 @@ function ossn_messages_page($pages) {
 				}
 				break;
 		case 'all':
-				$loggedin_guid    = ossn_loggedin_user()->guid;
-				$params['recent'] = $OssnMessages->recentChat($loggedin_guid);
-				if($params['recent']) {
-						$params['count_recent'] = $OssnMessages->recentChat($loggedin_guid, true);
-						//[E] Don't open the last message in messages/all #2283
-						$params['user']   = false;
-						$params['countm'] = false;
-						$contents         = array(
-								'content' => ossn_plugin_view('messages/pages/all', $params),
-						);
-				} else {
-						$contents = array(
-								'content' => ossn_plugin_view('messages/pages/messages-none'),
-						);
-				}
+				$loggedin_guid          = ossn_loggedin_user()->guid;
+				$params['recent']       = $OssnMessages->recentChat($loggedin_guid);
+				$params['count_recent'] = $OssnMessages->recentChat($loggedin_guid, true);
+				// Keep the thread pane empty on initial /messages/all load (#2283).
+				$params['user']   = false;
+				$params['countm'] = false;
+				$contents         = array(
+						'content' => ossn_plugin_view('messages/pages/view', $params),
+				);
+
 				$title   = ossn_print('messages');
 				$content = ossn_set_page_layout('contents', $contents);
 				echo ossn_view_page($title, $content);
@@ -218,16 +565,19 @@ function ossn_messages_page($pages) {
 				header('Content-Type: application/json; charset=utf-8');
 				$username = $pages[1];
 				$friend   = ossn_user_by_username($username);
-				if(!$friend) {
+				$loggedin = ossn_loggedin_user();
+				if(!$friend || !$loggedin) {
 						echo json_encode(array(
-								'html'      => false,
-								'is_online' => false,
+								'html'        => false,
+								'is_online'   => false,
+								'last_active' => '',
 						));
 						exit();
 				}
 				$recent_guids = input('recent_guids');
-				$guid         = $friend->guid;
-				$messages     = $OssnMessages->getNew($guid, ossn_loggedin_user()->guid);
+				$guid         = (int) $friend->guid;
+				$loggedin_id  = (int) $loggedin->guid;
+				$messages     = $OssnMessages->getNew($guid, $loggedin_id);
 				$html         = '';
 				if($messages) {
 						foreach ($messages as $message) {
@@ -235,41 +585,54 @@ function ossn_messages_page($pages) {
 								$params['instance']   = clone $message;
 								$params['message_id'] = $message->id;
 								$params['view_type']  = 'messages/pages/view/with-xhr';
-								//reduce loop for getting user again and again as its only the $friend or loggedin user
-								if($message->message_from != $guid) {
-										$user = ossn_loggedin_user();
+								// Reuse the already-loaded peer or current user instead of querying per row.
+								if((int) $message->message_from !== $guid) {
+										$user = $loggedin;
 								} else {
 										$user = $friend;
 								}
-								$params['user']    = $user;
-								$message           = $message->message;
-								$params['message'] = $message;
-								$html .= ossn_plugin_view('messages/templates/message-send', $params);
+								$params['user']          = $user;
+								$params['loggedin_guid'] = $loggedin_id;
+								$params['message']       = $message->message;
+								$html .= ossn_plugin_view('messages/templates/item', $params);
 						}
-						$OssnMessages->markViewed($guid, ossn_loggedin_user()->guid);
+						$OssnMessages->markViewed($guid, $loggedin_id);
 						$html .= '<script>Ossn.MessageplaySound();</script>';
 				}
+
+				$is_online = (bool) $friend->isOnline(10);
+				$last_seen = 0;
+				if(isset($friend->last_activity)) {
+						$last_seen = (int) $friend->last_activity;
+				}
+				$last_active = '';
+				if(!$is_online) {
+						$last_active = ossn_msg_compact_time($last_seen);
+				}
+				$is_typing = $OssnMessages->getTypingStatus($guid, $loggedin_id, 6);
+
 				echo json_encode(array(
 						'html'          => $html,
-						'is_online'     => $friend->isOnline(10),
+						'is_online'     => $is_online,
+						'last_active'   => $last_active,
+						'is_typing'     => $is_typing,
 						'recent_status' => $OssnMessages->onlineStatus($recent_guids),
 				));
 				break;
-
 		case 'getrecent':
 				$params['recent'] = $OssnMessages->recentChat(ossn_loggedin_user()->guid);
-				echo ossn_plugin_view('messages/templates/message-with', $params);
+				echo ossn_plugin_view('messages/pages/view/recent', $params);
 				break;
 		default:
 				ossn_error_page();
 				break;
 		}
 }
+
 /**
- * Print user messages
- * This will translate unix new lines to html line break
+ * Print a message body with hook filtering and line breaks.
  *
- * @param string $message Message
+ * @param string $message Raw message text.
  *
  * @return string
  */
@@ -277,12 +640,13 @@ function ossn_message_print($message) {
 		$message = ossn_call_hook('message', 'print', false, $message);
 		return nl2br($message);
 }
+
 /**
- * Delete user messages
+ * Delete all messages and typing records for a deleted user.
  *
- * @param string $callback Name of callback
- * @param string $type Callback type
- * @param array $params Arrays or Objects
+ * @param string $callback Callback event name.
+ * @param string $type     Callback event type.
+ * @param array  $params   Callback payload containing the user entity.
  *
  * @return void
  * @access private
@@ -293,11 +657,13 @@ function ossn_user_messages_delete($callback, $type, $params) {
 				$messages->deleteUser($params['entity']->guid);
 		}
 }
+
 /**
- * Get a message by id
+ * Fetch a single hydrated message record by ID.
  *
- * @param integer $id Message id
- * @return boolean|object
+ * @param int|false $id Message ID.
+ *
+ * @return object|false
  */
 function ossn_get_message($id = false) {
 		if(isset($id) && $id > 0) {
@@ -311,33 +677,38 @@ function ossn_get_message($id = false) {
 		}
 		return false;
 }
+
 /**
- * Linkify Messages
+ * Convert plain-text URLs in printed messages into links.
  *
- * @param string $callback message
- * @param string $type print
- * @param array  $return Message
+ * @param string $hook   Hook name.
+ * @param string $type   Hook type.
+ * @param string $return Message HTML or text being filtered.
+ * @param array  $params Additional hook parameters.
  *
+ * @return string
  * @access private
- * @return array
  */
 function ossn_linkify_messages_print($hook, $type, $return, $params) {
 		return linkify_chat($return);
 }
+
 /**
- * Add a entity type for messages
+ * Register the `message` entity class mapping.
  *
- * @param string $callback Name of callback
- * @param string $type Callback type
- * @param array $params Arrays or Objects
+ * @param string $hook   Hook name.
+ * @param string $type   Hook type.
+ * @param array  $return Existing entity type map.
+ * @param array  $params Additional hook parameters.
  *
- * @access private
  * @return array
+ * @access private
  */
 function ossn_messages_entity_type($hook, $type, $return, $params) {
 		$return['message'] = 'OssnMessages';
 		return $return;
 }
+
 /* File:        linkify.php
  * Version:     20101010_1000
  * Copyright:   (c) 2010 Jeff Roberson - http://jmrware.com
@@ -346,6 +717,13 @@ function ossn_messages_entity_type($hook, $type, $return, $params) {
  * Summary: This script linkifys http URLs on a page.
  *
  * Usage:   See example page: linkify.html
+ */
+/**
+ * Convert HTTP, HTTPS, and FTP URLs in text into anchor tags.
+ *
+ * @param string $text Input text to linkify.
+ *
+ * @return string
  */
 function linkify_chat($text) {
 		$url_pattern = '/# Rev:20100913_0900 github.com\/jmrware\/LinkifyURL

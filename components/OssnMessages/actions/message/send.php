@@ -36,7 +36,7 @@ if ($message_id = $send->send(ossn_loggedin_user()->guid, $to, $message)) {
 	$params['message'] = $message;
 	$params['instance'] = $instance;
 	$params['view_type'] = 'actions/send';
-	echo ossn_plugin_view('messages/templates/message-send', $params);
+	echo ossn_plugin_view('messages/templates/item', $params);
 } else {
 	echo 0;
 }

@@ -25,7 +25,7 @@ function ossn_giphy_init(){
 		if(ossn_giphy_api_key()){
 				ossn_load_js('ossn.giphy');
 				ossn_add_hook('comment:view', 'template:params', 'ossn_giphy_in_comments', 1);
-
+				
 				if(ossn_isLoggedin()){
 						ossn_register_action('giphy/search', OssnGiphy . 'actions/search.php');
 
@@ -33,11 +33,22 @@ function ossn_giphy_init(){
 						ossn_extend_view('comments/attachment/buttons', 'giphy/comment/button');
 				}
 		}
+		ossn_add_hook('message', 'print', 'ossn_giphy_message_print', 1);
+		
 		if(ossn_isAdminLoggedin()){
 				ossn_register_com_panel('OssnGiphy', 'settings');
 				ossn_register_action('giphy/admin/settings', OssnGiphy . 'actions/settings.php');
 		}
 }
+/** 
+ * Replaces giphy in messages
+ *
+ * return string
+ */
+function ossn_giphy_message_print($hook, $type, $return, $params){
+			return ossn_giphy_replace($return);
+}
+
 /**
  * Giphy API key
  *

@@ -86,6 +86,29 @@ class OssnLikes extends OssnDatabase {
 								'entity' => $entity,
 						));
 				}
+				if($type == 'message') {
+						if(!class_exists('OssnMessages')) {
+								return false;
+						}
+						$message  = ossn_get_message($subject_id);
+						if(!$message) {
+								return false;
+						}
+						$hook_params = array(
+								'type'          => 'message',
+								'message'       => $message,
+								'guid'          => $subject_id,
+								'user_guid'     => (int) $guid,
+								'reaction_type' => $reaction_type,
+						);
+						if(!ossn_call_hook('likes', 'can:like', $hook_params, true)) {
+								return false;
+						}
+						ossn_trigger_callback('like', 'before:created', array(
+								'type'    => 'message',
+								'message' => $message,
+						));
+				}				
 				if(!$this->isLiked($subject_id, $guid, $type)) {
 						$params = array(
 								'into'   => 'ossn_likes',
@@ -102,13 +125,14 @@ class OssnLikes extends OssnDatabase {
 										$reaction_type,
 								),
 						);
-						if($this->insert($params)) {
+						if($like_id = $this->insert($params)) {
 								$params                 = array();
 								$params['subject_guid'] = $subject_id;
 								$params['owner_guid']   = $guid;
 								$params['type']         = "like:{$type}";
+								$params['like_id']      = $like_id;
 								ossn_trigger_callback('like', 'created', $params);
-								return true;
+								return $like_id;
 						}
 				}
 				return false;

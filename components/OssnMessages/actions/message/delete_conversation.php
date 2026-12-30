@@ -9,77 +9,64 @@
  * @link      https://www.opensource-socialnetwork.org/
  */
 set_time_limit(0);
-$id     = input('id'); //user guid
+$id       = input('id'); //user guid
+$loggedin = ossn_loggedin_user();
+if(!$loggedin) {
+		echo 0;
+		exit();
+}
 $friend = ossn_user_by_guid($id);
 
 if(!$friend) {
 		echo 0;
 		exit();
 }
-$userguid = ossn_loggedin_user()->guid;
+$userguid = $loggedin->guid;
 $from     = $userguid;
 $to       = $friend->guid;
 
-
-//"((message_from='{$from}' AND message_to='{$to}' AND emd0.value='') OR (message_from='{$to}' AND message_to='{$from}' AND emd1.value=''))",
+//"((message_from='{$from}' AND message_to='{$to}' AND is_delete_from=0) OR (message_from='{$to}' AND message_to='{$from}' AND is_delete_to=0))",
 $wheres = array(
-    // Outer Group: This has the 'OR' connector, linking the two inner groups.
-    array(
-        'connector' => 'OR', 
-        'group'     => array(
-            
-            // 1. First Direction (Internal Connector: AND)
-            // Logic: (message_from = $from AND message_to = $to AND emd0.value = '')
-            array(
-                'connector' => 'AND',
-                'group'     => array(
-                    array('name' => 'message_from', 'comparator' => '=', 'value' => $from),
-                    array('name' => 'message_to',   'comparator' => '=', 'value' => $to),
-                    array('name' => 'emd0.value',   'comparator' => '=', 'value' => ""),
-                ),
-            ),
-            
-            // 2. Second Direction (Internal Connector: AND)
-            // Logic: OR (message_from = $to AND message_to = $from AND emd1.value = '')
-            array(
-                'connector' => 'AND',
-                'group'     => array(
-                    array('name' => 'message_from', 'comparator' => '=', 'value' => $to),    // Swapped
-                    array('name' => 'message_to',   'comparator' => '=', 'value' => $from),  // Swapped
-                    array('name' => 'emd1.value',   'comparator' => '=', 'value' => ""),
-                ),
-            ),
-        ),
-    ),
+		// Outer Group: This has the 'OR' connector, linking the two inner groups.
+		OssnDatabase::wheresGroup('OR', array(
+
+				// 1. First Direction (Internal Connector: AND)
+				// Logic: (message_from = $from AND message_to = $to AND is_delete_from = 0)
+				OssnDatabase::wheresGroup('AND', array(
+						OssnDatabase::wheres('message_from', '=', $from),
+						OssnDatabase::wheres('message_to', '=', $to),
+						OssnDatabase::wheres('is_delete_from', '=', 0),
+				)),
+
+				// 2. Second Direction (Internal Connector: AND)
+				// Logic: OR (message_from = $to AND message_to = $from AND is_delete_to = 0)
+				OssnDatabase::wheresGroup('AND', array(
+						OssnDatabase::wheres('message_from', '=', $to), // Swapped
+						OssnDatabase::wheres('message_to', '=', $from), // Swapped
+						OssnDatabase::wheres('is_delete_to', '=', 0),
+				)),
+		)),
 );
 $messages = new OssnMessages();
 $list     = $messages->searchMessages(array(
-		'wheres'         => $wheres,
-		'order_by'       => 'm.id DESC',
-		'offset'         => false,
-		'page_limit'     => false,
-		'entities_pairs' => array(
-				array(
-						'name'   => 'is_deleted_from',
-						'value'  => false,
-						'wheres' => '(emd0.value IS NOT NULL)',
-				),
-				array(
-						'name'   => 'is_deleted_to',
-						'value'  => false,
-						'wheres' => '(emd1.value IS NOT NULL)',
-				),
-		),
+		'wheres'     => $wheres,
+		'order_by'   => 'm.id DESC',
+		'offset'     => false,
+		'page_limit' => false,
 ));
 if($list) {
 		foreach($list as $message) {
+				$saved = false;
 				if($message->message_from == $userguid) {
-						$message->data->is_deleted_from = true;
-						$message->save();
+						$message->is_delete_from = 1;
+						$saved = $message->save();
 				}
 				if($message->message_to == $userguid) {
-						$message->data->is_deleted_to = true;
-						$message->save();
+						$message->is_delete_to = 1;
+						$saved = $message->save();
+				}
+				if($saved && !empty($message->is_delete_from) && !empty($message->is_delete_to)) {
+						$message->deleteMessage($message->id);
 				}
 		}
 }

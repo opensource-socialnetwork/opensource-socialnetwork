@@ -13,35 +13,24 @@ var OssnReactionSound = {
 	audio: null,
 	soundPath: null,
 
-	/**
-	 * Pre-loads the audio object into browser memory early
-	 */
-	init: function () {
+	init: function() {
 		if (!this.audio) {
 			this.soundPath = Ossn.site_url + 'components/OssnLikes/reaction.mp3';
-
 			this.audio = new Audio(this.soundPath);
-			this.audio.load(); // Forces the browser to download the file silently
+			this.audio.load();
 		}
 	},
 
-	/**
-	 * Plays the sound file instantly, resetting the track position for fast-clicks
-	 */
-	play: function () {
-		// Initialize if called before page load binds finish
+	play: function() {
 		if (!this.audio) {
 			this.init();
 		}
-
 		if (this.audio) {
 			try {
-				// Rewind track for rapid click pacing sequences
 				this.audio.currentTime = 0;
-
 				let playPromise = this.audio.play();
 				if (playPromise !== undefined) {
-					playPromise.catch(function (error) {
+					playPromise.catch(function(error) {
 						console.log("Audio playback blocked or interrupted:", error);
 					});
 				}
@@ -52,7 +41,7 @@ var OssnReactionSound = {
 	}
 };
 
-Ossn.register_callback('ossn', 'init', function () {
+Ossn.register_callback('ossn', 'init', function() {
 	OssnReactionSound.init();
 });
 
@@ -68,11 +57,16 @@ const OSSN_REACTION_TYPES = {
 	object: {
 		prefix: '#ossn-olike-',
 		pascal: 'Object'
+	},
+	message: {
+		prefix: '#ossn-mlike-',
+		pascal: 'Message'
 	}
 };
 
-Ossn.setReaction = function (type, id, action, reactionType = '') {
+var OSSN_LIKES_PANEL_HTML = '<div class="ossn-like-reactions-panel"> <li class="ossn-like-reaction-like"> <div class="emoji  emoji--like"> <div class="emoji__hand"> <div class="emoji__thumb"></div> </div> </div> </li> <li class="ossn-like-reaction-dislike"> <div class="emoji  emoji--dislike"> <div class="emoji__hand"> <div class="emoji__thumb"></div> </div> </div> </li> <li class="ossn-like-reaction-love"> <div class="emoji  emoji--love"> <div class="emoji__heart"></div> </div> </li> <li class="ossn-like-reaction-haha"> <div class="emoji  emoji--haha"> <div class="emoji__face"> <div class="emoji__eyes"></div> <div class="emoji__mouth"> <div class="emoji__tongue"></div> </div> </div> </div> </li> <li class="ossn-like-reaction-yay"> <div class="emoji  emoji--yay"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__mouth"></div> </div> </div> </li> <li class="ossn-like-reaction-wow"> <div class="emoji  emoji--wow"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__eyes"></div> <div class="emoji__mouth"></div> </div> </div> </li> <li class="ossn-like-reaction-sad"> <div class="emoji  emoji--sad"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__eyes"></div> <div class="emoji__mouth"></div> </div> </div> </li> <li class="ossn-like-reaction-angry"> <div class="emoji  emoji--angry"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__eyes"></div> <div class="emoji__mouth"></div> </div> </div> </li> </div>';
 
+Ossn.setReaction = function(type, id, action, reactionType = '') {
 	const config = OSSN_REACTION_TYPES[type];
 	if (!config) return;
 
@@ -91,16 +85,15 @@ Ossn.setReaction = function (type, id, action, reactionType = '') {
 
 	Ossn.PostRequest({
 		url: Ossn.site_url + 'action/post/' + action,
-		beforeSend: function () {
+		beforeSend: function() {
 			$(selector).html('<div class="ossn-loading"></div>');
 		},
 		params: queryParams,
-		callback: function (callback) {
+		callback: function(callback) {
 			if (callback['done'] !== 0) {
 				$(selector).html(callback['button']);
 
 				if (isLike) {
-					// Logic specific to LIKING an item
 					$(selector).attr('onClick', `Ossn.${config.pascal}Unlike(${id});`);
 					$(selector).removeAttr('data-reaction');
 
@@ -110,81 +103,82 @@ Ossn.setReaction = function (type, id, action, reactionType = '') {
 					$('.ossn-like-reactions-panel').remove();
 					$(selector).parent().removeClass('ossn-reaction-in-xhr');
 				} else {
-					// Logic specific to UNLIKING an item
 					$(selector).attr('data-reaction', `Ossn.${config.pascal}Like(${id}, "<<reaction_type>>");`);
 					$(selector).removeAttr('onclick');
-					$(selector).removeClass(function (index, className) {
+					$(selector).removeClass(function(index, className) {
 						return (className.match(/(^|\s)ossn-reacted-\S+/g) || []).join(' ');
 					});
 				}
 
-				// Shared reaction container updates
 				const $parent = $(selector).parent().parent().parent();
 				if (callback['container']) {
 					$parent.find('.menu-stats .like-share').remove();
 					$parent.find('.menu-stats').prepend(callback['container']);
 				} else if (!isLike) {
-					// Only unlike drops container explicitly if missing
 					$parent.find('.like-share').remove();
 				}
 			} else {
 				$(selector).html(Ossn.Print(action));
 			}
-		},
+		}
 	});
 };
-// Classic function wrappers for backward compatibility
-Ossn.PostUnlike = function (post) {
+
+Ossn.PostUnlike = function(post) {
 	Ossn.setReaction('post', post, 'unlike');
 };
 
-Ossn.PostLike = function (post, reaction_type) {
+Ossn.PostLike = function(post, reaction_type) {
 	if (reaction_type === undefined) {
 		reaction_type = '';
 	}
 	Ossn.setReaction('post', post, 'like', reaction_type);
 };
 
-Ossn.EntityUnlike = function (entity) {
+Ossn.EntityUnlike = function(entity) {
 	Ossn.setReaction('entity', entity, 'unlike');
 };
 
-Ossn.EntityLike = function (entity, reaction_type) {
+Ossn.EntityLike = function(entity, reaction_type) {
 	if (reaction_type === undefined) {
 		reaction_type = '';
 	}
 	Ossn.setReaction('entity', entity, 'like', reaction_type);
 };
 
-Ossn.ObjectUnlike = function (object_guid) {
+Ossn.ObjectUnlike = function(object_guid) {
 	Ossn.setReaction('object', object_guid, 'unlike');
 };
 
-Ossn.ObjectLike = function (object_guid, reaction_type) {
+Ossn.ObjectLike = function(object_guid, reaction_type) {
 	if (reaction_type === undefined) {
 		reaction_type = '';
 	}
 	Ossn.setReaction('object', object_guid, 'like', reaction_type);
 };
 
-Ossn.RegisterStartupFunction(function () {
-	$(document).ready(function () {
-		var $htmlreactions = '<div class="ossn-like-reactions-panel"> <li class="ossn-like-reaction-like"> <div class="emoji  emoji--like"> <div class="emoji__hand"> <div class="emoji__thumb"></div> </div> </div> </li> <li class="ossn-like-reaction-dislike"> <div class="emoji  emoji--dislike"> <div class="emoji__hand"> <div class="emoji__thumb"></div> </div> </div> </li> <li class="ossn-like-reaction-love"> <div class="emoji  emoji--love"> <div class="emoji__heart"></div> </div> </li> <li class="ossn-like-reaction-haha"> <div class="emoji  emoji--haha"> <div class="emoji__face"> <div class="emoji__eyes"></div> <div class="emoji__mouth"> <div class="emoji__tongue"></div> </div> </div> </div> </li> <li class="ossn-like-reaction-yay"> <div class="emoji  emoji--yay"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__mouth"></div> </div> </div> </li> <li class="ossn-like-reaction-wow"> <div class="emoji  emoji--wow"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__eyes"></div> <div class="emoji__mouth"></div> </div> </div> </li> <li class="ossn-like-reaction-sad"> <div class="emoji  emoji--sad"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__eyes"></div> <div class="emoji__mouth"></div> </div> </div> </li> <li class="ossn-like-reaction-angry"> <div class="emoji  emoji--angry"> <div class="emoji__face"> <div class="emoji__eyebrows"></div> <div class="emoji__eyes"></div> <div class="emoji__mouth"></div> </div> </div> </li> </div>';
-		$('body').on('click', function (e) {
-			$class = $(e.target).attr('class');
-			//console.log($class);
-			if ($class && !$(e.target).hasClass('post-control-like') && !$(e.target).hasClass('entity-menu-extra-like') && !$(e.target).hasClass('ossn-like-comment') && !$(e.target).hasClass('ossn-like-reactions-panel')) {
+/* =========================================================================
+   Section 1: Posts, Entities, Objects & Comments Likes
+   ========================================================================= */
+Ossn.RegisterStartupFunction(function() {
+	$(document).ready(function() {
+		$('body').on('click', function(e) {
+			var $target = $(e.target);
+			if (
+				!$target.closest('.post-control-like, .entity-menu-extra-like, .object-menu-extra-like, .ossn-like-comment, .ossn-like-reactions-panel').length
+			) {
 				$('.ossn-like-reactions-panel').remove();
 			}
 		});
-		$MenuReactions = function ($elem) {
+
+		$MenuReactions = function($elem) {
 			$parent = $($elem).parent();
-			$('.ossn-like-reactions-panel').remove(); //remove from all places , remove panel.
+			$('.ossn-like-reactions-panel').remove();
 			$onclick = $($elem).attr('data-reaction');
 			if (!$onclick || $parent.find('.ossn-like-reactions-panel').length > 0) {
 				return false;
 			}
-			$parent.append($htmlreactions);
+			$parent.append(OSSN_LIKES_PANEL_HTML);
 			$like = $onclick.replace("<<reaction_type>>", 'like');
 			$dislike = $onclick.replace("<<reaction_type>>", 'dislike');
 			$love = $onclick.replace("<<reaction_type>>", 'love');
@@ -203,82 +197,37 @@ Ossn.RegisterStartupFunction(function () {
 			$parent.find('.ossn-like-reaction-sad').attr('onclick', $sad);
 			$parent.find('.ossn-like-reaction-angry').attr('onclick', $angry);
 		};
-		$("body").on('mouseenter touchstart', '.post-control-like, .entity-menu-extra-like', function () {
+
+		$('body').on('mouseenter touchstart', '.post-control-like, .entity-menu-extra-like, .object-menu-extra-like', function() {
 			$MenuReactions($(this));
 		});
-		$("body").on('mouseenter touchstart', '.post-control-like, .object-menu-extra-like', function () {
-			$MenuReactions($(this));
-		});
-		/*** for comments ***/
-		$("body ").on('mouseenter touchstart', '.ossn-like-comment', function () {
+
+		$('body').on('mouseenter touchstart', '.ossn-like-comment', function() {
 			$parent = $(this).parent().parent();
-			$('.ossn-like-reactions-panel').remove(); //remove from all places , remove panel.
+			$('.ossn-like-reactions-panel').remove();
 			if ($(this).attr('data-type') == 'Unlike' || $parent.find('.ossn-like-reactions-panel').length > 0 || !$(this).attr('data-id')) {
 				return true;
 			}
-			$parent.append($htmlreactions);
-			$parent.find('.ossn-like-reaction-like')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'like')
-				.attr('data-id', $(this).attr('data-id'))
-				.attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
-			$parent.find('.ossn-like-reaction-dislike')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'dislike')
-				.attr('data-id', $(this).attr('data-id'))
-				.attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
-			$parent.find('.ossn-like-reaction-love')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'love')
-				.attr('data-id', $(this).attr('data-id'))
-				.attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
-
-			$parent.find('.ossn-like-reaction-haha')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'haha')
-				.attr('data-id', $(this).attr('data-id'))
-				.attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
-
-			$parent.find('.ossn-like-reaction-yay')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'yay')
-				.attr('data-id', $(this).attr('data-id')).
-			attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
-
-			$parent.find('.ossn-like-reaction-wow')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'wow')
-				.attr('data-id', $(this).attr('data-id'))
-				.attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
-
-			$parent.find('.ossn-like-reaction-sad')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'sad')
-				.attr('data-id', $(this).attr('data-id'))
-				.attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
-
-			$parent.find('.ossn-like-reaction-angry')
-				.addClass('ossn-like-comment-react')
-				.attr('data-reaction', 'angry')
-				.attr('data-id', $(this).attr('data-id'))
-				.attr('data-type', 'Like')
-				.attr('href', $(this).attr('href'));
+			$parent.append(OSSN_LIKES_PANEL_HTML);
+			var reactionList = ['like', 'dislike', 'love', 'haha', 'yay', 'wow', 'sad', 'angry'];
+			for (var i = 0; i < reactionList.length; i++) {
+				var r = reactionList[i];
+				$parent.find('.ossn-like-reaction-' + r)
+					.addClass('ossn-like-comment-react')
+					.attr('data-reaction', r)
+					.attr('data-id', $(this).attr('data-id'))
+					.attr('data-type', 'Like')
+					.attr('href', $(this).attr('href'));
+			}
 		});
-		$('body').on('click', '.ossn-like-comment-react, .ossn-like-comment', function (e) {
+
+		$('body').on('click', '.ossn-like-comment-react, .ossn-like-comment', function(e) {
 			e.preventDefault();
 			var $item = $(this);
 			var $type = $.trim($item.attr('data-type'));
 			var $guid = $.trim($item.attr('data-id'));
-
 			var $url = $item.attr('href');
-			if ($(this).attr('class') == 'ossn-like-comment' && $type == 'Like') {
+			if ($item.hasClass('ossn-like-comment') && !$item.hasClass('ossn-like-comment-react') && $type == 'Like') {
 				return false;
 			}
 
@@ -293,48 +242,25 @@ Ossn.RegisterStartupFunction(function () {
 				url: $url,
 				action: false,
 				params: '&reaction_type=' + $item.attr('data-reaction'),
-				beforeSend: function () {
+				beforeSend: function() {
 					$('#ossn-like-comment-' + $guid).html('<img src="' + Ossn.site_url + 'components/OssnComments/images/loading.gif" />');
 				},
-				callback: function (callback) {
+				callback: function(callback) {
 					if (callback['done'] == 1) {
 						$total_guid = Ossn.UrlParams('annotation', $url);
-						$total = $('.ossn-total-likes-' + $total_guid).attr('data-likes');
 						if ($type == 'Like') {
 							$('#ossn-like-comment-' + $total_guid).html(Ossn.Print('unlike'));
 							$('#ossn-like-comment-' + $total_guid).attr('data-type', 'Unlike');
-
 							var unlike = $url.replace("like", "unlike");
 							$('#ossn-like-comment-' + $total_guid).attr('href', unlike);
-
-							$total_likes = $total;
-
-							/**$total_likes++;
-                            $('.ossn-total-likes-' + $total_guid).attr('data-likes', $total_likes);
-                            $('.ossn-total-likes-' + $total_guid).html('<i class="fa fa-thumbs-up"></i>' + $total_likes); */
-							$('.ossn-like-reactions-panel').remove(); //remove from all places , remove panel.
+							$('.ossn-like-reactions-panel').remove();
 						}
 						if ($type == 'Unlike') {
 							$('#ossn-like-comment-' + $total_guid).html(Ossn.Print('like'));
 							$('#ossn-like-comment-' + $total_guid).attr('data-type', 'Like');
 							var like = $url.replace("unlike", "like");
-
 							$('#ossn-like-comment-' + $total_guid).attr('href', like);
-
-							/*if ($total > 1) {
-                                $like_remove = $total;
-                                0
-                                $like_remove--;
-                                $('.ossn-total-likes-' + $total_guid).attr('data-likes', $like_remove);
-                                $('.ossn-total-likes-' + $total_guid).html('<i class="fa fa-thumbs-up"></i>' + $like_remove);
-                            }
-                            if ($total == 1) {
-                                $('.ossn-total-likes-' + $total_guid).attr('data-likes', 0);
-                                $('.ossn-total-likes-' + $total_guid).html('');
-
-                            }*/
 						}
-						//update total likes
 						if (callback['container']) {
 							$('#comments-item-' + $total_guid).find('.ossn-likes-annotation-total').remove();
 							$('#comments-item-' + $total_guid).find('.ossn-reaction-list').remove();
@@ -353,8 +279,209 @@ Ossn.RegisterStartupFunction(function () {
 							Ossn.MessageBox('syserror/unknown');
 						}
 					}
-				},
+				}
 			});
+		});
+	});
+});
+
+/* =========================================================================
+   Section 2: Message Reactions (jQuery Portal, Unlikes Pass Through)
+   ========================================================================= */
+Ossn.RegisterStartupFunction(function() {
+	$(document).ready(function() {
+		var msgPortalTouchAt = 0;
+		var msgPortalOpenedAt = 0;
+		var msgActiveTriggerId = '';
+		var msgReactionTypes = ['like', 'dislike', 'love', 'haha', 'yay', 'wow', 'sad', 'angry'];
+
+		function ossnMsgRemovePortal() {
+			$('.ossn-msg-reaction-portal').remove();
+			$('.ossn-msg-reaction-wrap, .ossn-msg-row-actions').removeClass('is-open is-pinned');
+			msgActiveTriggerId = '';
+		}
+
+		function ossnMsgParseCall(callStr) {
+			var m = /Ossn\.MessageLike\(\s*(\d+)\s*,\s*['"]([^'"]+)['"]\s*\)/i.exec($.trim(callStr || ''));
+			return m ? {
+				id: parseInt(m[1], 10),
+				type: m[2]
+			} : null;
+		}
+
+		function ossnMsgIsReacted($btn) {
+			var attrLiked = $btn.attr('data-liked');
+			var onclickAttr = $btn.attr('onclick') || '';
+			return (
+				attrLiked === '1' ||
+				$btn.hasClass('is-reacted') ||
+				$btn.hasClass('ossn-msg-liked') ||
+				onclickAttr.indexOf('MessageUnlike') !== -1 ||
+				!$btn.attr('data-reaction')
+			);
+		}
+
+		function ossnMsgPositionPortal($btn, $portal) {
+			var $stream = $btn.closest('.ossn-msg-stream');
+			if (!$btn.length || !$portal.length || !$stream.length) {
+				return;
+			}
+			var streamEl = $stream[0];
+			var streamRect = streamEl.getBoundingClientRect();
+			var btnRect = $btn[0].getBoundingClientRect();
+			var pad = 8;
+			var gap = 8;
+
+			$portal.css({
+				position: 'absolute',
+				left: '0px',
+				top: '0px',
+				transform: 'scale(0.82)',
+				transformOrigin: 'bottom center',
+				zIndex: 9999
+			});
+
+			var rect = $portal[0].getBoundingClientRect();
+
+			// Convert viewport coords to scroll-content coords inside .ossn-msg-stream
+			var left = (btnRect.left - streamRect.left) + streamEl.scrollLeft + (btnRect.width / 2) - (rect.width / 2);
+			var top = (btnRect.top - streamRect.top) + streamEl.scrollTop - rect.height - gap;
+			var originY = 'bottom';
+
+			// Flip below if it would clip above the visible stream top
+			if ((btnRect.top - rect.height - gap) < (streamRect.top + pad)) {
+				top = (btnRect.bottom - streamRect.top) + streamEl.scrollTop + gap;
+				originY = 'top';
+			}
+
+			// Clamp horizontally inside visible stream width
+			var minLeft = streamEl.scrollLeft + pad;
+			var maxRight = streamEl.scrollLeft + streamEl.clientWidth - pad;
+			if (left + rect.width > maxRight) {
+				left = maxRight - rect.width;
+			}
+			if (left < minLeft) {
+				left = minLeft;
+			}
+
+			var btnCenterInStream = (btnRect.left - streamRect.left) + streamEl.scrollLeft + (btnRect.width / 2);
+			var originXRatio = rect.width > 0 ? Math.max(0, Math.min(1, (btnCenterInStream - left) / rect.width)) : 0.5;
+
+			$portal.css({
+				left: Math.round(left) + 'px',
+				top: Math.round(top) + 'px',
+				transform: 'scale(0.82)',
+				transformOrigin: originY + ' ' + Math.round(originXRatio * 100) + '%'
+			});
+		}
+
+		function ossnMsgOpenPortal($btn) {
+			var template = $btn.attr('data-reaction') || '';
+			if (!template) {
+				return;
+			}
+			var triggerId = $btn.attr('id') || '';
+			var $stream = $btn.closest('.ossn-msg-stream');
+			var $host = $stream.length ? $stream : $('body');
+			var $existing = $('.ossn-msg-reaction-portal').first();
+			var isSameOpen = triggerId && msgActiveTriggerId === triggerId && $existing.length > 0;
+
+			ossnMsgRemovePortal();
+			if (isSameOpen) {
+				return;
+			}
+
+			var $panel = $(OSSN_LIKES_PANEL_HTML).addClass('is-open');
+			for (var i = 0; i < msgReactionTypes.length; i++) {
+				var r = msgReactionTypes[i];
+				var parsed = ossnMsgParseCall(template.replace('<<reaction_type>>', r));
+				var $li = $panel.find('.ossn-like-reaction-' + r).removeAttr('onclick');
+				if (parsed) {
+					$li.attr({
+						'data-msg-id': parsed.id,
+						'data-reaction-type': parsed.type
+					});
+				}
+			}
+
+			var $portal = $('<div class="ossn-msg-reaction-portal is-open"></div>')
+				.attr('data-trigger-id', triggerId)
+				.append($panel);
+
+			$host.append($portal);
+			$btn.closest('.ossn-msg-reaction-wrap').addClass('is-open is-pinned');
+			$btn.closest('.ossn-msg-row-actions').addClass('is-open');
+			msgActiveTriggerId = triggerId;
+			msgPortalOpenedAt = Date.now();
+
+			requestAnimationFrame(function() {
+				ossnMsgPositionPortal($btn, $portal);
+			});
+		}
+
+		// Capture touchstart via jQuery-wrapped target for mobile tap timing
+		$(document).on('touchstart.ossnMsgPortal', function(e) {
+			var $t = $(e.target);
+			if ($t.closest('.ossn-msg-reaction-toggle, [id^="ossn-mlike-"], .ossn-msg-reaction-portal, .ossn-like-reactions-panel').length) {
+				msgPortalTouchAt = Date.now();
+			}
+		});
+
+		// Handle portal emoji selection and unreacted trigger opens; let unlike clicks pass through
+		$(document).on('click.ossnMsgPortal', function(e) {
+			var $t = $(e.target);
+			var $li = $t.closest('.ossn-msg-reaction-portal [class*="ossn-like-reaction-"]');
+			if ($li.length) {
+				e.preventDefault();
+				e.stopPropagation();
+				var msgId = parseInt($li.attr('data-msg-id') || '0', 10);
+				var rtype = $li.attr('data-reaction-type') || '';
+				ossnMsgRemovePortal();
+				if (msgId && rtype && typeof Ossn.MessageLike === 'function') {
+					Ossn.MessageLike(msgId, rtype);
+				}
+				return;
+			}
+
+			var $btn = $t.closest('.ossn-msg-reaction-toggle, [id^="ossn-mlike-"]');
+			if ($btn.length) {
+				if (!ossnMsgIsReacted($btn)) {
+					e.preventDefault();
+					e.stopPropagation();
+					ossnMsgOpenPortal($btn);
+				} else {
+					ossnMsgRemovePortal();
+				}
+				return;
+			}
+
+			if ($t.closest('.ossn-msg-reaction-portal').length) {
+				e.stopPropagation();
+				return;
+			}
+
+			if (Date.now() - msgPortalTouchAt < 350 || Date.now() - msgPortalOpenedAt < 120) {
+				return;
+			}
+
+			ossnMsgRemovePortal();
+		});
+
+		$(window).on('resize.ossnMsgPortal scroll.ossnMsgPortal', function() {
+			if (!msgActiveTriggerId) return;
+			var $btn = $('#' + msgActiveTriggerId);
+			var $portal = $('.ossn-msg-reaction-portal').first();
+			if (!$btn.length || !$portal.length) {
+				ossnMsgRemovePortal();
+				return;
+			}
+			ossnMsgPositionPortal($btn, $portal);
+		});
+
+		$(document).on('scroll.ossnMsgPortal', '.ossn-msg-stream', function() {
+			if (msgActiveTriggerId) {
+				ossnMsgRemovePortal();
+			}
 		});
 	});
 });
