@@ -59,15 +59,28 @@ function ossn_messages() {
 		ossn_add_hook('message', 'print', 'ossn_linkify_messages_print');
 }
 
-function ossn_message_item_cb($callback, $type, $params){
+/**
+ * Customize the per-message action menu via OSSN callback.
+ *
+ * Replaces the default "delete" item in the `messages/menu/item` menu so
+ * item-specific attributes (such as `data-id` and styling classes) are bound
+ * to the current message instance before rendering.
+ *
+ * @param string $callback Triggered callback name.
+ * @param string $type     Callback event type.
+ * @param array  $params   Menu context containing at least `instance` (message object).
+ *
+ * @return void
+ */
+function ossn_message_item_cb($callback, $type, $params) {
 		$message = $params['instance'];
 		ossn_unregister_menu('delete', 'messages/menu/item');
 		ossn_register_menu_item('messages/menu/item', array(
-				'name' => 'delete',
-				'text' => ossn_print('delete'),
-				'icon' => 'fa fa-trash',
+				'name'   => 'delete',
+				'text'   => ossn_print('delete'),
+				'icon'   => 'fa fa-trash',
 				'params' => array(
-						'class' => 'text-danger',
+						'class'   => 'text-danger',
 						'data-id' => $message->id,
 				),
 		));
@@ -258,7 +271,7 @@ function ossn_messages_page($pages) {
 		ossn_unload_js('ossn.chat');
 		ossn_unextend_view('ossn/page/footer', 'chat/chatbar');
 		ossn_load_js('ossn.messages');
-		
+
 		ossn_load_external_css('jquery.fancybox.min.css');
 		ossn_load_external_js('jquery.fancybox.min.js');
 

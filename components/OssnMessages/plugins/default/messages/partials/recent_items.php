@@ -67,17 +67,17 @@ $rail_filter = isset($params['filter']) ? $params['filter'] : 'all';
 				$status      = $peer_online ? 'ossn-recent-message-status-online' : 'ossn-recent-message-status-offline';
 				?>
 				<div data-guid="<?php echo $peer_guid; ?>"
-					 data-username="<?php echo htmlspecialchars($user->username, ENT_QUOTES, 'UTF-8'); ?>"
+					 data-username="<?php echo $user->username; ?>"
 					 data-unread="<?php echo $is_unread ? '1' : '0'; ?>"
 					 class="ossn-msg-conv-item ossn-recent-message-item user-item<?php echo $active_cls; ?> <?php echo $new_class; ?> <?php echo $status; ?>">
 					<div class="ossn-msg-avatar-wrap">
-						<img class="ossn-msg-avatar image user-icon-smaller" src="<?php echo $user->iconURL()->smaller; ?>" alt="<?php echo htmlspecialchars($user->fullname, ENT_QUOTES, 'UTF-8'); ?>" />
+						<img class="ossn-msg-avatar image user-icon-smaller" src="<?php echo $user->iconURL()->smaller; ?>" alt="<?php echo $user->fullname; ?>" />
 						<span class="ossn-msg-presence ossn-inmessage-status-circle" data-msg-presence-dot data-guid="<?php echo $peer_guid; ?>"></span>
 					</div>
 					<div class="ossn-msg-conv-meta data">
 						<div class="ossn-msg-conv-row">
 							<span class="ossn-msg-conv-name name"><?php echo strl($user->fullname, 20); ?></span>
-							<span class="ossn-msg-conv-time time time-created"><?php echo ossn_user_friendly_time($message->time); ?></span>
+							<span class="ossn-msg-conv-time time time-created"><?php echo ossn_msg_compact_time($message->time); ?></span>
 						</div>
 						<div class="ossn-msg-conv-preview reply"><?php echo $replied; ?></div>
 					</div>
