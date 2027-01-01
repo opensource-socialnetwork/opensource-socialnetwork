@@ -173,7 +173,9 @@ class OssnMessages extends OssnEntities {
 								if(str_contains($mimeType, 'image/')) {
 										$prefix = 'image:';
 								}
-								$attachmentName = $prefix . basename((string) $file->file['name']);
+								ossn_set_input('_msg_att_file_name', basename((string) $file->file['name']));
+								$file_name_att  = input('_msg_att_file_name');
+								$attachmentName = $prefix . $file_name_att;
 
 								$updateParams = array(
 										'table'  => 'ossn_messages',
