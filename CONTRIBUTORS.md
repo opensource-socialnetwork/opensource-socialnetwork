@@ -35,3 +35,4 @@ The following developers contributed to this project:
 - Andre
 - [John Henry](https://dejong.agency)
 - [Peter Wilfahrt (p-w)](https://github.com/p-w)
+- [Abdurrahman Bilal](https://github.com/lalss-dev) (PT Akar Mitra Integritas)
