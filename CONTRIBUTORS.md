@@ -30,9 +30,10 @@ The following developers contributed to this project:
 - [Ahmadreza Bashari](https://github.com/ahmadreza1383) (Persian Language)
 - Kgan (Vulnerability Reporter)
 - Jayaseelan Samuel (Tamil Language) <jetkingsam@gmail.com>
-- [Duc Anh Le](https://github.com/leediay153)
-- [Wu Wenhao](https://github.com/d3do-23)
+- [Duc Anh Le](https://github.com/leediay153) (Security Researcher)
+- [Wu Wenhao](https://github.com/d3do-23) (Security Researcher)
 - Andre
-- [John Henry](https://dejong.agency)
-- [Peter Wilfahrt (p-w)](https://github.com/p-w)
-- [Abdurrahman Bilal](https://github.com/lalss-dev) (PT Akar Mitra Integritas)
+- [John Henry](https://dejong.agency) (Security Researcher)
+- [Peter Wilfahrt (p-w)](https://github.com/p-w) (Security Researcher)
+- [Abdurrahman Bilal](https://github.com/lalss-dev) (PT Akar Mitra Integritas | Security Researcher)
+- [Ahmad Mubarak Alanazi](https://0x4161.github.io) (Security Researcher)
