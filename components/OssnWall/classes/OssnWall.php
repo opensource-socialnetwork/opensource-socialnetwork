@@ -104,7 +104,7 @@ class OssnWall extends OssnObject {
 								if(ossn_file_is_cdn_storage_enabled()) {
 										$this->OssnFile->setStore('cdn');
 								}
-								if(!$this->OssnFile->addFile()){
+								if(!$this->OssnFile->addFile()) {
 										$object = ossn_get_object($wallguid);
 										$object->deleteObject();
 										return false;
@@ -182,7 +182,7 @@ class OssnWall extends OssnObject {
 		public function GetUserPosts($user, $params = array()) {
 				if(isset($user->guid) && !empty($user->guid)) {
 						$friends = $user->getFriends($user->guid, array(
-								'page_limit' => false,													
+								'page_limit' => false,
 						));
 						//operator not supported for strings #999
 						$friend_guids = array();
@@ -230,11 +230,29 @@ class OssnWall extends OssnObject {
 		 *
 		 * @params $guid: Post guid
 		 *
-		 * @return object;
+		 * @return boolean|false
 		 */
 		public function GetPost($guid) {
-				$this->object_guid = $guid;
-				return $this->getObjectById();
+				if(empty($guid)) {
+						return false;
+				}
+				$guid = (int) $guid;
+				if($guid < 0) {
+						return false;
+				}
+				//[E] Enforce object subtype check in getPost #2670
+				$post = $this->searchObject(array(
+						'subtype'    => 'wall',
+						'limit'      => 1,
+						'page_limit' => 1,
+						'wheres'     => array(
+								OssnDatabase::wheres('o.guid', '=', $guid),
+						),
+				));
+				if($post) {
+						return $post[0];
+				}
+				return false;
 		}
 
 		/**
@@ -329,7 +347,7 @@ class OssnWall extends OssnObject {
 				$user = ossn_loggedin_user();
 				if(isset($user->guid) && !empty($user->guid)) {
 						$friends = $user->getFriends($user->guid, array(
-									'page_limit' => false,												
+								'page_limit' => false,
 						));
 						//operator not supported for strings #999
 						$friend_guids = array();
@@ -393,7 +411,7 @@ class OssnWall extends OssnObject {
 				$user = ossn_loggedin_user();
 				if(isset($user->guid) && !empty($user->guid)) {
 						$friends = $user->getFriends($user->guid, array(
-									'page_limit' => false,												
+								'page_limit' => false,
 						));
 						//operator not supported for strings #999
 						$friend_guids = array();
@@ -446,7 +464,7 @@ class OssnWall extends OssnObject {
 				$user = ossn_loggedin_user();
 				if(isset($user->guid) && !empty($user->guid)) {
 						$friends = $user->getFriends($user->guid, array(
-									'page_limit' => false,												
+								'page_limit' => false,
 						));
 						//operator not supported for strings #999
 						$friend_guids = array();
