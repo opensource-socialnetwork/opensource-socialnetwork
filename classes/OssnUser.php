@@ -431,10 +431,14 @@ class OssnUser extends OssnEntities {
 		public function Login() {
 				$login = $this->authenticate();
 				if($login && $login->activation == null) {
+						$hash = hash_hmac('sha256', $login->guid . ':' . $login->password . ':' . $login->type, (string) $login->salt);
+
 						unset($login->password);
 						unset($login->salt);
 
 						OssnSession::assign('OSSN_USER', $login);
+						OssnSession::assign('_OSSN_USER_HASH', $hash);
+
 						$this->update_last_login();
 
 						$vars         = array();
@@ -1318,7 +1322,9 @@ class OssnUser extends OssnEntities {
 		 */
 		public static function Logout() {
 				unset($_SESSION['OSSN_USER']);
-				$_SESSION['OSSN_USER'] = false;
+				unset($_SESSION['_OSSN_USER_HASH']);
+				$_SESSION['OSSN_USER']       = false;
+				$_SESSION['_OSSN_USER_HASH'] = false;
 				@session_destroy();
 		}
 		/**
@@ -1607,15 +1613,19 @@ class OssnUser extends OssnEntities {
 						$user = false;
 						if(is_int($userid)) {
 								$user = ossn_user_by_guid($userid);
-						}
-						if(filter_var($userid, FILTER_VALIDATE_EMAIL)) {
+						} elseif(filter_var($userid, FILTER_VALIDATE_EMAIL)) {
 								$user = ossn_user_by_email($userid);
-						}
-						if(is_string($userid)) {
+						} elseif(is_string($userid)) {
 								$user = ossn_user_by_username($userid);
 						}
 						if($user) {
+								$hash = hash_hmac('sha256', $user->guid . ':' . $user->password . ':' . $user->type, (string) $user->salt);
+
+								unset($user->password);
+								unset($user->salt);
+
 								OssnSession::assign('OSSN_USER', $user);
+								OssnSession::assign('_OSSN_USER_HASH', $hash);
 								return true;
 						}
 				}
