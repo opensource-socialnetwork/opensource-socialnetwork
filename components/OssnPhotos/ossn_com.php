@@ -441,11 +441,11 @@ function ossn_photos_page_handler($album) {
 						$photo['entity'] = $image;
 
 						//redirect user if photo is empty
-						if(empty($image->value)) {
+						if(empty($image->value) || $image->subtype != 'file:profile:photo') {
 								redirect();
 						}
 						$contents = array(
-								'title'   => 'Photos',
+								'title'   => ossn_print('photos'),
 								'content' => ossn_plugin_view('photos/pages/profile/photos/view', $photo),
 						);
 						//set page layout
@@ -463,7 +463,7 @@ function ossn_photos_page_handler($album) {
 						$photo['entity'] = $image;
 
 						//redirect user if photo is empty
-						if(empty($image->value)) {
+						if(empty($image->value) || $image->subtype != 'file:profile:cover') {
 								redirect();
 						}
 						//Fixed hardcoded photos of user widget title #1482
