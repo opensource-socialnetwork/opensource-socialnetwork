@@ -889,6 +889,12 @@ class OssnMessages extends OssnEntities {
 						return false;
 				}
 
+				if(com_is_active('OssnLikes')) {
+						$likes = new OssnLikes();
+						//deleteLikes deletes by subject guid
+						$likes->deleteLikes($message_id, 'message');
+				}
+
 				$deleteParams = array(
 						'from'   => 'ossn_messages',
 						'wheres' => array(
