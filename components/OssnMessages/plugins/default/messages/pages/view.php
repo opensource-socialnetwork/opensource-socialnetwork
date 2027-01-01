@@ -140,9 +140,11 @@ $search_friends_label = ossn_print('ossn:msg:search:friends');
 					</div>
 				</div>
 				<div class="ossn-msg-actions">
-					<button type="button" class="ossn-msg-icon-btn ossn-message-delete-conversation" data-guid="<?php echo (int)$friend_user->guid; ?>" title="<?php echo ossn_print('ossn:msg:delete:conversation'); ?>">
-						<i class="fas fa-trash-alt" aria-hidden="true"></i>
-					</button>
+                	<?php
+						echo ossn_plugin_view('messages/partials/thread_actions', array(
+								'instance' => $message,																
+						));
+					?>
 					<button type="button" class="ossn-msg-icon-btn" data-msg-drawer-toggle aria-expanded="false" title="<?php echo ossn_print('ossn:msg:info'); ?>">
 						<i class="fas fa-info-circle" aria-hidden="true"></i>
 					</button>
