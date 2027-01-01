@@ -21,7 +21,6 @@ $is_sent       = ((int)$message->message_from === $loggedin_guid);
 
 // Check whether the message was soft-deleted for the viewing user
 $deleted_for_viewer = false;
-// Check whether the message was soft-deleted for the viewing user
 if($is_sent && !empty($message->is_delete_from)) {
 	$deleted_for_viewer = true;
 } elseif(!$is_sent && !empty($message->is_delete_to)) {
@@ -38,7 +37,7 @@ if(isset($params['user']) && $params['user'] instanceof OssnUser) {
 	$peer_user = $params['user'];
 }
 
-$deleted   = !empty($message->is_deleted);
+$deleted = !empty($message->is_deleted);
 
 // Determine row and bubble alignment classes based on sender direction
 $row_direction_class = 'is-received';
@@ -60,7 +59,6 @@ $args = array(
 	'user'      => $peer_user,
 	'view_type' => 'messages/pages/view/with',
 );
-$delete_url = ossn_site_url("action/message/delete?id={$message->id}", true);
 $msg_id     = (int)$message->id;
 
 // Track current viewer's reaction state and all individual reaction rows
@@ -129,6 +127,9 @@ $bubble_reaction_class = '';
 if(!empty($reaction_rows)) {
 	$bubble_reaction_class = ' has-reactions';
 }
+ossn_trigger_callback('messages', 'item', array(
+		'instance' => $message,													 
+));
 ?>
 <div class="ossn-msg-bubble-row <?php echo $row_direction_class; ?>" id="message-item-<?php echo $msg_id; ?>" data-message-id="<?php echo $msg_id; ?>" data-sender-guid="<?php echo (int)$message->message_from; ?>">
 	<div class="ossn-msg-bubble-col">
@@ -154,7 +155,20 @@ if(!empty($reaction_rows)) {
 						</button>
 					</div>
 				<?php } ?>
-				<a class="ossn-message-delete ossn-msg-action-trigger" data-id="<?php echo $msg_id; ?>" data-href="<?php echo $delete_url; ?>" title="<?php echo ossn_print('delete'); ?>"><i class="fa fa-ellipsis-v" aria-hidden="true"></i></a>
+				<div class="dropdown ossn-msg-more-wrap">
+					<button type="button"
+					        class="ossn-msg-action-trigger dropdown-toggle"
+					        data-bs-toggle="dropdown"
+					        data-bs-boundary="viewport"
+					        aria-expanded="false">
+						<i class="fa fa-ellipsis-v" aria-hidden="true"></i>
+					</button>
+					<ul class="dropdown-menu <?php echo $is_sent ? 'dropdown-menu-end' : 'dropdown-menu-start'; ?>">
+                     	 <?php
+							echo ossn_view_menu('messages/menu/item', 'messages/menu/item'); 
+						?>
+					</ul>
+				</div>
 			</div>
 
 			<div class="ossn-msg-bubble <?php echo $bubble_class; ?> text<?php echo $deleted_class . $bubble_reaction_class; ?>">

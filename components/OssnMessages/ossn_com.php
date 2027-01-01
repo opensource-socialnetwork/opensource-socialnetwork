@@ -51,6 +51,7 @@ function ossn_messages() {
 						'parent' => 'links',
 						'icon'   => $icon,
 				));
+				ossn_register_callback('messages', 'item', 'ossn_message_item_cb');
 		}
 		// Register lifecycle callbacks and content filters.
 		ossn_register_callback('user', 'delete', 'ossn_user_messages_delete');
@@ -58,6 +59,19 @@ function ossn_messages() {
 		ossn_add_hook('message', 'print', 'ossn_linkify_messages_print');
 }
 
+function ossn_message_item_cb($callback, $type, $params){
+		$message = $params['instance'];
+		ossn_unregister_menu('delete', 'messages/menu/item');
+		ossn_register_menu_item('messages/menu/item', array(
+				'name' => 'delete',
+				'text' => ossn_print('delete'),
+				'icon' => 'fa fa-trash',
+				'params' => array(
+						'class' => 'text-danger',
+						'data-id' => $message->id,
+				),
+		));
+}
 /**
  * Build the reaction summary and button HTML payload for a message.
  *

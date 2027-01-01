@@ -1813,3 +1813,36 @@
 		opacity: 0.7;
 	}
 }
+.ossn-msg-shell .ossn-msg-more-wrap .dropdown-toggle::after {
+	display: none;
+}
+
+.ossn-msg-shell .ossn-msg-more-wrap .dropdown-menu {
+	min-width: 150px;
+	padding: 4px;
+	border-radius: var(--msg-radius-sm);
+	background: var(--msg-surface);
+	border: 1px solid var(--msg-border);
+	box-shadow: var(--msg-shadow);
+	z-index: 1060;
+}
+
+.ossn-msg-shell .ossn-msg-more-wrap .dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border-radius: 6px;
+	padding: 7px 10px;
+	color: var(--msg-text);
+	font-size: 13px;
+}
+
+.ossn-msg-shell .ossn-msg-more-wrap .dropdown-item:hover,
+.ossn-msg-shell .ossn-msg-more-wrap .dropdown-item:focus-visible {
+	background: var(--msg-surface-hover);
+	color: var(--msg-text);
+}
+
+.ossn-msg-shell .ossn-msg-more-wrap .dropdown-item.text-danger {
+	color: #dc2626;
+}
