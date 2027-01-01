@@ -29,7 +29,7 @@ function OssnMessages() {
 function ossn_messages() {
 		ossn_extend_view('css/ossn.default', 'css/message');
 		ossn_register_page('messages', 'ossn_messages_page');
-		ossn_extend_view('js/ossn.site', 'js/OssnMessages');
+		ossn_new_js('ossn.messages', 'js/OssnMessages');
 
 		if(ossn_isLoggedin()) {
 				ossn_register_action('message/send', __OSSN_MESSAGES__ . 'actions/message/send.php');
@@ -243,7 +243,8 @@ function ossn_messages_page($pages) {
 		}
 		ossn_unload_js('ossn.chat');
 		ossn_unextend_view('ossn/page/footer', 'chat/chatbar');
-
+		ossn_load_js('ossn.messages');
+		
 		ossn_load_external_css('jquery.fancybox.min.css');
 		ossn_load_external_js('jquery.fancybox.min.js');
 

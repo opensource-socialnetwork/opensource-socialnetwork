@@ -11,64 +11,65 @@
 header('Content-Type: application/json; charset=utf-8');
 $loggedin = ossn_loggedin_user();
 if(!$loggedin) {
-	echo json_encode(array(
-		'done'    => false,
-		'friends' => array(),
-	));
-	exit;
+		echo json_encode(array(
+				'done'    => false,
+				'friends' => array(),
+		));
+		exit();
 }
 
-$q      = trim((string)input('q'));
-$limit  = (int)input('limit', '', 25);
-$offset = (int)input('offset', '', 1);
+$q      = trim((string) input('q'));
+$limit  = (int) input('limit', '', 25);
+$offset = (int) input('offset', '', 1);
 if($limit < 1 || $limit > 50) {
-	$limit = 25;
+		$limit = 25;
 }
 if($offset < 1) {
-	$offset = 1;
+		$offset = 1;
 }
 
 $options = array(
-	'limit'     => $limit,
-	'offset'    => $offset,
-	'page_limit' => $limit,
+		'limit'      => $limit,
+		'offset'     => $offset,
+		'page_limit' => $limit,
 );
 
 if($q !== '') {
-	$like = '%' . $q . '%';
-	$options['wheres'] = array(
-		'(u.first_name LIKE :msg_q OR u.last_name LIKE :msg_q OR u.username LIKE :msg_q)',
-	);
-	$options['params'] = array(
-		':msg_q' => $like,
-	);
+		$like                    = '%' . $q . '%';
+		$options['wheres'] = array(
+				OssnDatabase::wheresGroup('OR', array(
+						OssnDatabase::wheres('u.first_name', 'LIKE', $like),
+						OssnDatabase::wheres('u.last_name', 'LIKE', $like),
+						OssnDatabase::wheres('u.username', 'LIKE', $like),
+				)),
+		);
 }
 
 $friends = $loggedin->getFriends($loggedin->guid, $options);
 $out     = array();
 
 if(is_array($friends)) {
-	foreach($friends as $friend) {
-		if(!$friend instanceof OssnUser) {
-			continue;
-		}
-		if((int)$friend->guid === (int)$loggedin->guid) {
-			continue;
-		}
+		foreach ($friends as $friend) {
+				if(!$friend instanceof OssnUser) {
+						continue;
+				}
+				if((int) $friend->guid === (int) $loggedin->guid) {
+						continue;
+				}
 
-		$is_online = (bool)$friend->isOnline(10);
-		$out[] = array(
-			'guid'     => (int)$friend->guid,
-			'username' => (string)$friend->username,
-			'fullname' => (string)$friend->fullname,
-			'icon'     => $friend->iconURL()->smaller,
-			'online'   => $is_online ? 1 : 0,
-		);
-	}
+				$is_online = (bool) $friend->isOnline(10);
+				$out[]     = array(
+						'guid'     => (int) $friend->guid,
+						'username' => (string) $friend->username,
+						'fullname' => (string) $friend->fullname,
+						'icon'     => $friend->iconURL()->smaller,
+						'online'   => $is_online ? 1 : 0,
+				);
+		}
 }
 
 echo json_encode(array(
-	'done'    => true,
-	'friends' => $out,
+		'done'    => true,
+		'friends' => $out,
 ));
-exit;
+exit();
